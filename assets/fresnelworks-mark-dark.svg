@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512">
+  <g fill="#F8F8F6">
+    <path d="M12 10 H52 L44 20 H12 Z"/>
+    <path d="M12 27 H41 L34 36 H12 Z"/>
+    <path d="M12 43 H24 V50 L17 56 H12 Z"/>
+  </g>
+  <polygon points="45,27 52,27 45,36 38,36" fill="#F59E0B"/>
+</svg>

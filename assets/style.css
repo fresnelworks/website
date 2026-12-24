@@ -1,0 +1,482 @@
+:root {
+  color-scheme: light dark;
+
+  --bg-light: #f8f8f5;
+  --bg-dark: #0f1013;
+  --surface-light: #ffffff;
+  --surface-dark: #16181d;
+  --surface-hover-light: #f2f2ee;
+  --surface-hover-dark: #1d2027;
+  --ink-light: #111215;
+  --ink-dark: #f4f4f2;
+  --muted-light: #5a5d66;
+  --muted-dark: #989ca8;
+  --subtle-light: #8a8d96;
+  --subtle-dark: #6d717d;
+  --border-light: rgba(17, 18, 21, 0.09);
+  --border-dark: rgba(255, 255, 255, 0.09);
+  --accent-light: #d97706;
+  --accent-dark: #f59e0b;
+
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-hover: var(--surface-hover-light);
+  --ink: var(--ink-light);
+  --muted: var(--muted-light);
+  --subtle: var(--subtle-light);
+  --border: var(--border-light);
+  --accent: var(--accent-light);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+
+  accent-color: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-hover: var(--surface-hover-dark);
+    --ink: var(--ink-dark);
+    --muted: var(--muted-dark);
+    --subtle: var(--subtle-dark);
+    --border: var(--border-dark);
+    --accent: var(--accent-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-hover: light-dark(var(--surface-hover-light), var(--surface-hover-dark));
+    --ink: light-dark(var(--ink-light), var(--ink-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --subtle: light-dark(var(--subtle-light), var(--subtle-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --accent: light-dark(var(--accent-light), var(--accent-dark));
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding-inline: 1.75rem;
+}
+
+/* Header */
+.site-header {
+  padding-block: 3rem 1rem;
+}
+
+.header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.brand-lockup .brand-works {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.brand-mark {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.brand-mark .prism-accent {
+  fill: var(--accent);
+}
+
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.site-nav a:hover {
+  color: var(--ink);
+}
+
+/* Main Intro */
+main {
+  flex: 1;
+}
+
+.hero {
+  padding-block: 3.25rem 2.75rem;
+}
+
+.hero h1 {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.hero p {
+  margin: 0;
+  max-width: 36rem;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.highlight-accent {
+  color: var(--ink);
+  background: linear-gradient(transparent 68%, color-mix(in srgb, var(--accent) 26%, transparent) 68%);
+  padding-inline: 2px;
+}
+
+/* Section Heading */
+.section-label {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+/* Applications List (appmakes.io clarity, elevated) */
+.app-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.app-item + .app-item {
+  border-top: 1px solid var(--border);
+}
+
+.app-card {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 1.15rem;
+  padding: 1.3rem 0.65rem;
+  margin-inline: -0.65rem;
+  border-radius: 12px;
+  transition: background-color 180ms ease;
+}
+
+.app-card:hover {
+  background: var(--surface-hover);
+}
+
+.app-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.app-icon--muxbench {
+  background: linear-gradient(135deg, #19293d, #0f6b8f);
+}
+
+.app-icon--veildesk {
+  background: linear-gradient(135deg, #22252e, #444959);
+}
+
+.app-icon--aria2flow {
+  background: linear-gradient(135deg, #1c52c2, #178cdb);
+}
+
+.app-meta {
+  min-width: 0;
+}
+
+.app-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.app-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.14rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.pill--accent {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+.app-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.app-arrow {
+  color: var(--subtle);
+  transition: transform 180ms ease, color 180ms ease;
+}
+
+.app-card:hover .app-arrow {
+  color: var(--ink);
+  transform: translate(2px, -2px);
+}
+
+.app-card--internal:hover .app-arrow {
+  transform: translateX(3px);
+}
+
+/* Homebrew & Utility Strip */
+.tap-section {
+  padding-block: 2.6rem 1.5rem;
+}
+
+.code-figure {
+  margin: 0;
+}
+
+.code-figure pre {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.65;
+  overflow-x: auto;
+  color: var(--ink);
+}
+
+.code-comment {
+  color: var(--subtle);
+}
+
+/* Product Subpage (Aria2Flow) */
+.product-hero {
+  padding-block: 2.75rem 2.25rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-bottom: 0.9rem;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.6rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 9px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.btn:hover {
+  background: var(--surface-hover);
+}
+
+.btn--primary {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.btn--primary:hover {
+  opacity: 0.9;
+  background: var(--ink);
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin-block: 2rem 2.5rem;
+}
+
+.feature-box {
+  padding: 1.15rem 1.2rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.feature-box h2 {
+  margin: 0 0 0.35rem;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.feature-box p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.prose {
+  padding-block: 2rem 2.5rem;
+}
+
+.prose h1 {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.6vw, 2.2rem);
+  letter-spacing: -0.03em;
+}
+
+.prose h2 {
+  margin: 2rem 0 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.prose p,
+.prose li {
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.prose ul {
+  padding-left: 1.2rem;
+}
+
+/* Footer */
+.site-footer {
+  margin-top: auto;
+  padding-block: 2.5rem 3rem;
+}
+
+.footer-inner {
+  border-top: 1px solid var(--border);
+  padding-top: 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem 1.5rem;
+  font-size: 0.84rem;
+  color: var(--subtle);
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.15rem;
+}
+
+.footer-nav a:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 560px) {
+  .site-header {
+    padding-block: 2rem 0.5rem;
+  }
+
+  .app-card {
+    grid-template-columns: 44px minmax(0, 1fr) 20px;
+    gap: 0.85rem;
+  }
+
+  .app-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+  }
+}

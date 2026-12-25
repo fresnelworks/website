@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeilDesk Browser Demo — Test Offline</title>
+<meta name="description" content="Client-side contract and financial redaction demo. Turn off Wi-Fi to verify zero network requests.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root {
+  --bg: #ffffff; --surface: #f4f4f4; --ink: #111111; --muted: #5a5e66;
+  --accent: #1a4be0; --accent-soft: rgba(26, 75, 224, 0.09);
+  --warn: #b45309; --warn-soft: rgba(180, 83, 9, 0.1);
+  --line: rgba(17, 17, 17, 0.12);
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.55 var(--font-sans); }
+header { border-bottom: 1px solid var(--line); padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; color: var(--ink); font-size: 16px; }
+.mark { width: 24px; height: 24px; border-radius: 4px; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 500; }
+nav { display: flex; align-items: center; gap: 14px; font-size: 14px; }
+nav a { color: var(--ink); text-decoration: none; }
+nav a:hover { color: var(--accent); }
+main { max-width: 1240px; margin: 0 auto; padding: 28px 24px 64px; display: grid; gap: 22px; }
+h1 { margin: 0; font-size: clamp(24px, 3vw, 34px); font-weight: 500; letter-spacing: -0.025em; }
+.sub { margin: 6px 0 0; color: var(--muted); max-width: 68ch; }
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+.btn-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+button, .file-btn { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 5px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: 500 14px/1 var(--font-sans); cursor: pointer; }
+button:hover, .file-btn:hover { background: #ececec; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.primary:hover { background: #143bb5; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-vault { display: grid; grid-template-columns: 320px 1fr; gap: 16px; align-items: start; }
+.panel { border: 1px solid var(--line); border-radius: 6px; padding: 14px; background: #fff; display: flex; flex-direction: column; gap: 10px; }
+.panel label { font-size: 13px; font-weight: 600; color: var(--muted); }
+textarea { width: 100%; min-height: 220px; padding: 12px; border: 1px solid var(--line); border-radius: 5px; font: 400 13px/1.6 var(--font-mono); color: var(--ink); resize: vertical; }
+.entity-list { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; }
+.entity-card { border: 1px solid var(--line); border-radius: 5px; padding: 8px 10px; font-size: 13px; display: grid; gap: 3px; }
+.token { font-family: var(--font-mono); font-size: 12px; color: var(--accent); font-weight: 600; }
+.badge-fuzzy { font-size: 11px; padding: 2px 6px; border-radius: 4px; background: var(--warn-soft); color: var(--warn); font-weight: 600; }
+.badge-exact { font-size: 11px; padding: 2px 6px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.status { padding: 10px 12px; border-radius: 5px; background: var(--accent-soft); color: var(--accent); font-size: 13.5px; }
+.cta-strip { padding: 18px 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+@media (max-width: 900px) { .grid-2, .grid-vault { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><span class="mark">V</span>VeilDesk</a>
+  <span class="pill" id="net-status">Runs locally in your browser · Turn off Wi-Fi to verify</span>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="index.html#pricing">Desktop Pricing ($49)</a>
+    <a href="demo-zh.html">中文试用</a>
+  </nav>
+</header>
+
+<main>
+  <div>
+    <h1>Offline Redaction and Restore Demo</h1>
+    <p class="sub">Everything runs locally in this tab with zero network requests. Test company alias grouping, proportional number scaling, and restoring altered AI tags, or pick a local <code>.docx</code> / <code>.xlsx</code> file to check for hidden metadata and sheets.</p>
+  </div>
+
+  <div class="toolbar">
+    <div class="btn-group">
+      <button type="button" class="primary" id="btn-scrub">1. Scrub Locally</button>
+      <button type="button" id="btn-sim-llm">2. Load Sample AI Reply</button>
+      <button type="button" class="primary" id="btn-rehydrate">3. Restore Text</button>
+      <label class="file-btn">
+        Inspect local .docx / .xlsx
+        <input type="file" id="file-input" accept=".docx,.xlsx" hidden>
+      </label>
+    </div>
+    <div class="btn-group">
+      <label style="font-size:13px;display:inline-flex;align-items:center;gap:6px;">
+        <input type="checkbox" id="chk-scale" checked> Scale numbers (<span id="mult-label" style="font-family:var(--font-mono)">×0.5000</span>)
+      </label>
+      <button type="button" id="btn-reroll">New factor</button>
+    </div>
+  </div>
+
+  <div id="status-box" class="status" role="status">Ready. Turn off Wi-Fi and click “1. Scrub Locally”.</div>
+
+  <div class="grid-vault">
+    <aside class="panel">
+      <label>Local Lookup Table (<span id="entity-count">0</span>)</label>
+      <div id="entity-list" class="entity-list"></div>
+      <div id="file-audit" style="font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;"></div>
+    </aside>
+
+    <div style="display:grid;gap:16px;">
+      <div class="grid-2">
+        <div class="panel">
+          <label for="src-text">Original Text (Contract / Financial Note)</label>
+          <textarea id="src-text">SHARE PURCHASE AGREEMENT (DRAFT)
+Seller: Bramwell Tooling, Inc. ("Bramwell Tooling")
+Signed by: Hannah Brooks
+Email: hannah.brooks@bramwell-tooling.example | Phone: (415) 555-0194
+Buyer: Garrison Freight LLC ("Garrison Freight")
+Attention: Mark Alvarez
+
+Purchase Price: $12,400,000.00 payable at closing, with $1,860,000.00 held in escrow (15% holdback). Bramwell Tooling confirms FY26 revenue of $8,200,000.00 and EBITDA of $2,050,000.00.</textarea>
+        </div>
+        <div class="panel">
+          <label for="out-text">Scrubbed Output (Safe for Claude / ChatGPT)</label>
+          <textarea id="out-text" readonly></textarea>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <label for="llm-text">AI Reply (Bolded Tags, Broken Brackets, New Subtotal)</label>
+          <textarea id="llm-text"></textarea>
+        </div>
+        <div class="panel">
+          <label for="restored-text">Restored Output (Original Names and Figures)</label>
+          <textarea id="restored-text" readonly></textarea>
+          <div id="spans-list" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-strip">
+    <div>
+      <strong>Need direct .docx and .xlsx export with Word styles, Excel formulas, and encrypted vaults?</strong>
+      <div style="color:var(--muted);font-size:14px;">VeilDesk desktop runs on Windows and macOS. Free on single files up to 3 pages or 100 rows; $49 one-time early bird.</div>
+    </div>
+    <a href="index.html#pricing" style="display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:5px;background:var(--ink);color:#fff;text-decoration:none;font-weight:500;">Download VeilDesk</a>
+  </div>
+</main>
+
+<script type="module">
+import { createVault, scanAndSanitize, applyVault, rehydrateText, inspectOfficeZipFile } from "./demo-engine.js";
+
+let vault = createVault(0.4317);
+const srcEl = document.getElementById("src-text");
+const outEl = document.getElementById("out-text");
+const llmEl = document.getElementById("llm-text");
+const restoredEl = document.getElementById("restored-text");
+const statusEl = document.getElementById("status-box");
+const entityListEl = document.getElementById("entity-list");
+const entityCountEl = document.getElementById("entity-count");
+const spansEl = document.getElementById("spans-list");
+const multEl = document.getElementById("mult-label");
+const chkScale = document.getElementById("chk-scale");
+const auditEl = document.getElementById("file-audit");
+
+function renderVault() {
+  multEl.textContent = `×${vault.multiplier.toFixed(4)}`;
+  entityCountEl.textContent = String(vault.entries.length);
+  entityListEl.innerHTML = "";
+  for (const e of vault.entries) {
+    const card = document.createElement("div");
+    card.className = "entity-card";
+    const aliases = Object.entries(e.variants)
+      .filter(([orig]) => orig !== e.canonical)
+      .map(([orig, tok]) => `${orig} → ${tok}`)
+      .join(", ");
+    card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="token">${e.token}</span>
+      <label style="font-size:11.5px;display:inline-flex;align-items:center;gap:4px;">
+        <input type="checkbox" ${e.enabled ? "checked" : ""} data-id="${e.id}"> ${e.kind}
+      </label>
+    </div>
+    <div style="font-weight:500;word-break:break-word;">${e.canonical}</div>
+    ${aliases ? `<div style="font-size:11.5px;color:var(--muted);">Aliases: ${aliases}</div>` : ""}`;
+    entityListEl.appendChild(card);
+  }
+  entityListEl.querySelectorAll("input[type=checkbox]").forEach((cb) => {
+    cb.addEventListener("change", () => {
+      const target = vault.entries.find((x) => x.id === cb.dataset.id);
+      if (target) target.enabled = cb.checked;
+      const res = applyVault(srcEl.value, vault, chkScale.checked);
+      outEl.value = res.sanitizedText;
+    });
+  });
+}
+
+function runScrub() {
+  vault = createVault(vault.multiplier);
+  const res = scanAndSanitize(srcEl.value, vault, { scaleFinancial: chkScale.checked });
+  outEl.value = res.sanitizedText;
+  renderVault();
+  statusEl.textContent = `Scrubbed locally: ${res.entityReplacements} names and contacts replaced, ${res.amountsScaled} amounts scaled by ×${vault.multiplier.toFixed(4)}.`;
+}
+
+function simulateMessyLLM() {
+  if (!vault.entries.length) runScrub();
+  const s1 = vault.scaledAmounts[0]?.scaledDisplay || "$5,353,080.00";
+  const s2 = vault.scaledAmounts[1]?.scaledDisplay || "$802,962.00";
+  llmEl.value = `Redline review from Claude / ChatGPT:\n1. **Company 1** (also written (COMPANY_1_SHORT)) should clarify indemnification caps before closing with Company 2.\n2. Out of the ${s1} total purchase price, verify that ${s2} (15% holdback) covers working-capital adjustments and add a $250,000.00 deductible basket.\n3. Require Person-1 and person 2 to co-sign the closing schedule.`;
+  statusEl.textContent = "Loaded sample AI reply with bolded tags, broken brackets, and a new $250,000.00 basket. Click “3. Restore Text”.";
+}
+
+function runRehydrate() {
+  if (!llmEl.value.trim()) simulateMessyLLM();
+  const res = rehydrateText(llmEl.value, vault, true);
+  restoredEl.value = res.restoredText;
+  spansEl.innerHTML = res.spans
+    .map(
+      (s) =>
+        `<span class="${s.confidence === "fuzzy" ? "badge-fuzzy" : "badge-exact"}">${s.matched} → ${s.restored} (${s.confidence})</span>`
+    )
+    .join("");
+  statusEl.textContent = `Restored ${res.spans.length} names and figures locally with zero network requests.`;
+}
+
+document.getElementById("btn-scrub").addEventListener("click", runScrub);
+document.getElementById("btn-sim-llm").addEventListener("click", simulateMessyLLM);
+document.getElementById("btn-rehydrate").addEventListener("click", runRehydrate);
+document.getElementById("btn-reroll").addEventListener("click", () => {
+  vault = createVault();
+  runScrub();
+});
+
+document.getElementById("file-input").addEventListener("change", async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    const info = await inspectOfficeZipFile(file);
+    if (info.extractedText) {
+      srcEl.value = info.extractedText;
+      runScrub();
+    }
+    auditEl.innerHTML = `<strong>Local File Inspection (${info.fileName})</strong><br>
+      Formulas detected: <b>${info.formulaCount}</b><br>
+      Hidden sheets: <b>${info.hiddenSheets.length ? info.hiddenSheets.join(", ") : "None"}</b><br>
+      Hidden metadata: <b>${info.metadataFound.length ? info.metadataFound.join(" · ") : "None"}</b>`;
+    statusEl.textContent = `Inspected ${info.fileName} locally in your browser.`;
+  } catch (err) {
+    statusEl.textContent = `Could not parse file: ${err.message}`;
+  }
+});
+
+runScrub();
+simulateMessyLLM();
+runRehydrate();
+</script>
+</body>
+</html>

@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="sharp" data-ground="sage" data-buttons="pill" data-motion>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
 <title>FresnelWorks: native desktop apps for macOS and Windows</title>
 <meta name="description" content="Independent software studio building local-first desktop tools: MuxBench for hardware telemetry, VeilDesk for offline document redaction, and Aria2Flow for aria2 downloads.">
 <meta property="og:type" content="website">
@@ -11,13 +12,13 @@
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#dfdedb">
+<meta name="theme-color" content="#0a0d14">
 <link rel="canonical" href="https://fresnelworks.com/">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@85..100,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -26,17 +27,19 @@
 <link rel="stylesheet" href="assets/icons/icon.css">
 <style>
 :root {
-  --p-bg: #dfdedb; --p-surface: #d3d2ce; --p-ink: #26251e; --p-muted: #5a5850;
-  --p-accent: #2456d6; --p-accent-ink: #ffffff; --p-action: #2456d6; --p-action-ink: #ffffff;
-  --p-inv-bg: #26251e; --p-inv-surface: #313029; --p-inv-ink: #dfdedb; --p-inv-muted: #9e9d99;
-  --p-inv-accent: #dfdedb; --p-inv-accent-ink: #26251e; --p-inv-action: #dfdedb; --p-inv-action-ink: #26251e;
-  --font-display: "IBM Plex Sans", system-ui, sans-serif;
-  --font-text: "IBM Plex Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 500;
-  --display-tracking: -0.025em;
-  --display-tracking-xl: -0.035em;
-  --ly-scale: 0.98;
+  color-scheme: dark;
+  --p-bg: #0a0d14; --p-surface: #131824; --p-ink: #e9edf3; --p-muted: #8891a1;
+  --p-accent: #5ab9fc; --p-accent-ink: #0a0d14; --p-action: #5ab9fc; --p-action-ink: #0a0d14;
+  --p-inv-bg: #e9edf3; --p-inv-surface: #d7dbe1; --p-inv-ink: #0a0d14; --p-inv-muted: #54575f;
+  --p-inv-accent: #0a0d14; --p-inv-accent-ink: #e9edf3; --p-inv-action: #0a0d14; --p-inv-action-ink: #e9edf3;
+  --font-display: "Epilogue", system-ui, sans-serif;
+  --font-text: "Epilogue", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+  --ly-scale: 0.97;
+  --ground-bg: #131824; --ground-surface: #1b2232; --ground-ink: #e9edf3; --ground-muted: #8891a1; --ground-accent: #5ab9fc;
 }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -48,6 +51,11 @@
 <style>
   /* Brand mark inside nav & footer */
   .fw-mark { width: 22px; height: 22px; flex: none; display: block; }
+  /* Crisp secondary outline contrast on dark surfaces, identical on every ground */
+  .btn--secondary { background: transparent; border-color: rgba(233, 237, 243, 0.30); }
+  .btn--secondary:hover { background: rgba(233, 237, 243, 0.06); border-color: rgba(233, 237, 243, 0.58); }
+  footer.footer--statement { --action: var(--p-action); --action-ink: var(--p-action-ink); }
+
   /* Compact header spacing only on 320px viewports so logo, CTA, and 44px toggle stay inside viewport */
   @media (max-width: 359px) {
     .nav__bar { gap: 4px; width: calc(100% - 24px); }
@@ -57,73 +65,76 @@
     .nav:not(.is-open) .nav__actions .btn .m-arrow { display: none; }
   }
 
-  /* Hero collage art frame (sage lit ground) + real native app suite window */
+  /* Hero collage art frame: dark architectural slate grid, zero neon glare */
   .hero__art {
     background:
-      radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 82%, white), transparent 70%),
-      radial-gradient(60% 50% at 90% 100%, color-mix(in oklab, var(--ground-bg) 82%, var(--ground-accent)), transparent 70%),
-      var(--ground-bg);
+      linear-gradient(to right, rgba(233, 237, 243, 0.035) 1px, transparent 1px) 0 0 / 40px 40px,
+      linear-gradient(to bottom, rgba(233, 237, 243, 0.035) 1px, transparent 1px) 0 0 / 40px 40px,
+      radial-gradient(75% 65% at 15% 8%, rgba(90, 185, 252, 0.10), transparent 68%),
+      #101521;
+    border: 1px solid rgba(233, 237, 243, 0.10);
   }
-  .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 300px; z-index: 2; }
-  .hero__proof { font-size: var(--t-small); color: var(--muted); }
+  .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 304px; z-index: 2; }
+  .hero__proof { font-size: var(--t-small); color: var(--muted); font-family: var(--font-mono); }
 
-  /* Suite window inside hero collage */
+  /* Dark native macOS suite window inside hero collage */
   .suite-win {
-    background: #ffffff; color: #16181a; border-radius: 10px; overflow: hidden;
+    background: #121723; color: #e9edf3; border-radius: 6px; overflow: hidden;
     font: 400 14px/1.4 var(--font-text);
-    box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 24px 60px -28px rgb(0 0 0 / .42);
+    box-shadow: 0 0 0 1px rgba(233, 237, 243, 0.13), 0 28px 64px -24px rgba(0, 0, 0, 0.78);
     text-align: left;
   }
   .suite-win__bar {
     display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px;
-    border-bottom: 1px solid rgb(0 0 0 / .08); font-size: 13px; color: #52575e;
+    background: #0d111b;
+    border-bottom: 1px solid rgba(233, 237, 243, 0.09); font: 400 12.5px/1 var(--font-mono); color: #8891a1;
   }
   .suite-win__dots { display: flex; gap: 6px; }
-  .suite-win__dots i { width: 10px; height: 10px; border-radius: 50%; background: #d5d8dc; display: block; }
+  .suite-win__dots i { width: 10px; height: 10px; border-radius: 50%; background: #293246; display: block; }
   .suite-win__body { display: grid; grid-template-columns: 148px 1fr; min-height: 430px; }
   .suite-win__side {
-    padding: 14px 10px; border-right: 1px solid rgb(0 0 0 / .07);
-    display: grid; align-content: start; gap: 2px; font-size: 13px; color: #4d5257;
+    padding: 14px 10px; background: #0e131e; border-right: 1px solid rgba(233, 237, 243, 0.08);
+    display: grid; align-content: start; gap: 2px; font-size: 13px; color: #8891a1;
   }
-  .suite-win__side > span { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 8px; border-radius: 6px; }
-  .suite-win__side > span.is-on { background: rgb(0 0 0 / .055); color: #16181a; font-weight: 500; }
-  .suite-win__side .side-label { font-size: 12px; color: #757b82; height: 26px; margin-top: 8px; }
+  .suite-win__side > span { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 8px; border-radius: 4px; }
+  .suite-win__side > span.is-on { background: rgba(90, 185, 252, 0.12); color: #e9edf3; font-weight: 500; }
+  .suite-win__side .side-label { font: 500 11px/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: #697387; height: 24px; margin-top: 10px; }
   .suite-win__main { padding: 16px var(--ly-cut-room) 16px 18px; display: grid; align-content: start; gap: 12px; min-width: 0; }
   .suite-win__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .suite-win__head h4 { font: 600 15px/1.2 var(--font-text); margin: 0; color: #16181a; }
-  .suite-win__pill { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 6px; background: #16181a; color: #fff; font: 500 12px/1 var(--font-mono); white-space: nowrap; }
-  .suite-win__rows { display: grid; border-top: 1px solid rgb(0 0 0 / .08); }
+  .suite-win__head h4 { font: 500 15px/1.2 var(--font-text); margin: 0; color: #e9edf3; }
+  .suite-win__pill { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 4px; background: #0a0d14; border: 1px solid rgba(233, 237, 243, 0.14); color: #9ecdf7; font: 400 11.5px/1 var(--font-mono); white-space: nowrap; }
+  .suite-win__rows { display: grid; border-top: 1px solid rgba(233, 237, 243, 0.09); }
   .suite-win__row {
     display: grid; grid-template-columns: 40px minmax(0, 1fr) 92px;
     align-items: center; gap: 12px; padding: 11px 2px;
-    border-bottom: 1px solid rgb(0 0 0 / .08); font-size: 13px;
+    border-bottom: 1px solid rgba(233, 237, 243, 0.08); font-size: 13px;
   }
   .suite-win__icon { width: 40px; height: 40px; border-radius: 9px; display: block; object-fit: contain; }
-  .suite-win__row b { display: block; font-weight: 500; color: #16181a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .suite-win__row small { display: block; color: #5e636a; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .suite-win__row b { display: block; font-weight: 500; color: #e9edf3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .suite-win__row small { display: block; color: #8891a1; font: 400 11.5px/1.35 var(--font-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .suite-chip {
     justify-self: end; display: inline-flex; align-items: center; gap: 5px;
-    height: 22px; padding: 0 8px; border-radius: 99px; font-size: 12px; font-weight: 500;
-    background: #e6eefc; color: #1d44a8; white-space: nowrap;
+    height: 22px; padding: 0 8px; border-radius: 4px; font: 500 11.5px/1 var(--font-mono);
+    background: rgba(90, 185, 252, 0.14); color: #8fd0ff; border: 1px solid rgba(90, 185, 252, 0.25); white-space: nowrap;
   }
-  .suite-chip--dark { background: #ecece9; color: #26251e; }
-  .suite-chip--ok { background: #e6f3ea; color: #18603a; }
+  .suite-chip--dark { background: rgba(233, 237, 243, 0.08); color: #d5dce6; border-color: rgba(233, 237, 243, 0.16); }
+  .suite-chip--ok { background: rgba(52, 211, 153, 0.13); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.26); }
 
   .suite-note {
-    background: #ffffff; color: #16181a; border-radius: 10px; padding: 14px 16px;
+    background: #141a28; color: #e9edf3; border-radius: 6px; padding: 14px 16px;
     font: 400 13px/1.4 var(--font-text); text-align: left;
-    box-shadow: 0 0 0 1px rgb(0 0 0 / .08), 0 18px 44px -20px rgb(0 0 0 / .42);
+    box-shadow: 0 0 0 1px rgba(233, 237, 243, 0.14), 0 20px 48px -18px rgba(0, 0, 0, 0.8);
   }
   .suite-note__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
-  .suite-note__head h5 { margin: 0; font: 600 14px/1.2 var(--font-text); color: #16181a; }
-  .suite-note__line { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; color: #3d4247; border-top: 1px solid rgb(0 0 0 / .07); }
+  .suite-note__head h5 { margin: 0; font: 500 13.5px/1.2 var(--font-text); color: #e9edf3; }
+  .suite-note__line { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 12.5px; color: #aeb6c4; border-top: 1px solid rgba(233, 237, 243, 0.08); }
   .suite-note__line:first-of-type { border-top: 0; }
-  .suite-note__line i { width: 18px; height: 18px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #e6f3ea; color: #18603a; font-style: normal; font-size: 12px; font-weight: 700; }
-  .suite-note__line b { font-weight: 500; color: #16181a; }
+  .suite-note__line i { width: 18px; height: 18px; border-radius: 4px; flex: none; display: grid; place-items: center; background: rgba(52, 211, 153, 0.14); color: #6ee7b7; font-style: normal; font-size: 11px; font-weight: 700; }
+  .suite-note__line b { font-weight: 500; color: #e9edf3; }
 
-  @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 264px; } }
+  @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 268px; } }
   @media (max-width: 639px) {
-    .suite-win__bar { height: 30px; padding: 0 12px; font-size: 12px; }
+    .suite-win__bar { height: 30px; padding: 0 12px; font-size: 11.5px; }
     .suite-win__body { grid-template-columns: 1fr; min-height: 0; }
     .suite-win__side { display: none; }
     .suite-win__main { padding: 10px calc(var(--ly-cut-room) + 12px) 10px 12px; gap: 8px; }
@@ -134,8 +145,8 @@
     .suite-win__row small { display: none; }
   }
 
-  /* Section 2: 3 App cards with real app icons + real UI screenshots */
-  .app-cards > .card { grid-column: 1 / -1; }
+  /* Section 2: 3 App cards with real app icons + real dark UI screenshots */
+  .app-cards > .card { grid-column: 1 / -1; border-color: rgba(233, 237, 243, 0.11); }
   @media (min-width: 1024px) { .app-cards > .card { grid-column: auto / span 4; } }
   @media (min-width: 640px) and (max-width: 1023px) {
     .app-cards > .card {
@@ -149,37 +160,45 @@
       border-radius: calc(var(--c-r) - var(--c-gap));
     }
   }
-  .app-cards .panel { --p-h: 248px; }
+  .app-cards .panel { --p-h: 248px; background: #090c12; border: 1px solid rgba(233, 237, 243, 0.08); }
   @media (min-width: 1024px) and (max-width: 1279px) {
     .app-cards .panel { --p-h: 196px; }
     .app-cards .card { padding: var(--s-5); }
   }
   @media (max-width: 639px) {
     .app-cards { row-gap: var(--s-5); }
-    .app-cards .panel { --p-h: 288px; }
+    .app-cards .panel { --p-h: 270px; }
     .app-cards > .card > .panel { margin-top: var(--s-4); }
   }
   .app-title-row { display: flex; align-items: center; gap: 12px; }
   .app-title-row h3 { margin: 0; font: 500 var(--t-card)/1.3 var(--font-text); }
   .app-icon { width: 40px; height: 40px; border-radius: 9px; flex: none; display: block; object-fit: contain; }
-  .app-meta { margin-top: var(--s-2); font: 500 var(--t-label)/1.3 var(--font-mono); color: var(--muted); }
+  .app-meta { margin-top: var(--s-2); font: 400 var(--t-label)/1.3 var(--font-mono); color: var(--muted); }
   .app-card-link { color: inherit; text-decoration: none; display: flex; flex-direction: column; height: 100%; }
   .app-card-link:hover { text-decoration: none; }
 
   /* VeilDesk crisp live redaction preview inside its card panel */
   .veil-shot {
-    width: 100%; height: 100%; background: #161920; color: #eceff4;
+    width: 100%; height: 100%; background: #0c1018; color: #e9edf3;
     padding: 16px; display: grid; align-content: start; gap: 10px;
-    font: 400 12.5px/1.45 var(--font-mono);
+    font: 400 12px/1.45 var(--font-mono);
   }
-  .veil-shot__bar { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: #9ea6b4; border-bottom: 1px solid rgb(255 255 255 / .1); padding-bottom: 8px; }
-  .veil-shot__tag { color: #8cb4ff; background: rgb(36 86 214 / .24); padding: 2px 7px; border-radius: 4px; font-weight: 500; }
-  .veil-shot__line { padding: 8px 10px; border-radius: 6px; background: #1e222c; border: 1px solid rgb(255 255 255 / .08); }
-  .veil-shot__tok { color: #9ec0ff; background: rgb(36 86 214 / .25); padding: 1px 5px; border-radius: 3px; }
-  .veil-shot__restored { color: #9de2b8; background: rgb(24 128 76 / .22); padding: 1px 5px; border-radius: 3px; }
+  .veil-shot__bar { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: #8891a1; border-bottom: 1px solid rgba(233, 237, 243, 0.10); padding-bottom: 8px; }
+  .veil-shot__tag { color: #8fd0ff; background: rgba(90, 185, 252, 0.14); border: 1px solid rgba(90, 185, 252, 0.24); padding: 2px 7px; border-radius: 4px; font-weight: 500; }
+  .veil-shot__line { padding: 8px 10px; border-radius: 4px; background: #131926; border: 1px solid rgba(233, 237, 243, 0.08); }
+  .veil-shot__tok { color: #8fd0ff; background: rgba(90, 185, 252, 0.16); padding: 1px 5px; border-radius: 3px; }
+  .veil-shot__restored { color: #6ee7b7; background: rgba(52, 211, 153, 0.14); padding: 1px 5px; border-radius: 3px; }
 
-  /* Section 3: Open split tabbed workbench (no box-in-a-box, exact grid edges x 80 and x 732) */
-  .app-tabs { margin-bottom: var(--s-6); }
+  /* Section 3: Underline tabs (Modern Web Guidance, no container-wide rule) + Open split tabbed workbench */
+  .app-tabs { margin-bottom: var(--s-6); padding-bottom: 2px; gap: var(--s-5); }
+  .app-tabs .tab { border: 0; border-radius: 0; padding: 0 2px; background: transparent; color: var(--muted); position: relative; }
+  .app-tabs .tab:hover { color: var(--ink); border-color: transparent; }
+  .app-tabs .tab[aria-selected="true"] { background: transparent; color: var(--ink); border-color: transparent; }
+  .app-tabs .tab[aria-selected="true"]::after {
+    content: ""; position: absolute; inset: auto 0 -3px; border-block-end: 2px solid var(--action);
+  }
+  .app-tabs .m-tab-ind { display: none; }
+
   .workbench-copy { display: grid; gap: var(--s-4); align-content: start; }
   .workbench-copy h3 { margin: 0; font: 500 var(--t-card)/1.3 var(--font-text); }
   .workbench-head { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
@@ -189,10 +208,10 @@
     padding: var(--s-3) 0; border-bottom: 1px solid var(--line); font-size: 14px;
   }
   .workbench-specs dt { color: var(--muted); font-weight: 500; }
-  .workbench-specs dd { margin: 0; font-family: var(--font-mono); font-size: 13px; text-align: right; color: var(--ink); }
+  .workbench-specs dd { margin: 0; font-family: var(--font-mono); font-size: 12.5px; text-align: right; color: var(--ink); }
   .workbench-media {
-    border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--line);
-    aspect-ratio: 16 / 10; background: #14161a;
+    border-radius: var(--r-md); overflow: hidden; border: 1px solid rgba(233, 237, 243, 0.13);
+    aspect-ratio: 16 / 10; background: #090c12;
   }
   .workbench-media img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top left; }
   @media (min-width: 1024px) and (max-width: 1279px) {
@@ -210,15 +229,15 @@
     .workbench-head .app-icon { width: 32px; height: 32px; border-radius: 7px; }
     .workbench-copy { gap: var(--s-2); }
     .workbench-specs > div { flex-direction: row; justify-content: space-between; gap: 8px; padding: 5px 0; font-size: 13px; }
-    .workbench-specs dd { text-align: right; font-size: 12px; }
+    .workbench-specs dd { text-align: right; font-size: 11.5px; }
     .workbench-media { aspect-ratio: 16 / 9; }
   }
 
-  /* Section 4: Moment + 3-column facts separated by air only (no horizontal rule) */
+  /* Section 4: Moment + 3-column facts separated by air only */
   #principles { overflow: clip; }
   #principles .mo-la__sub { color: var(--ink); }
   .moment-facts { margin-top: var(--s-7); }
-  .moment-facts h3 { margin: 0 0 var(--s-2); font: 500 var(--t-card)/1.3 var(--font-text); }
+  .moment-facts h3 { margin: 0 0 var(--s-2); font: 500 var(--t-card)/1.3 var(--font-text); color: var(--ink); }
   .moment-facts p { margin: 0; color: var(--ink); font-size: 16px; line-height: 1.55; }
   @media (max-width: 1023px) { .moment-facts { margin-top: var(--s-5); } }
 
@@ -230,14 +249,14 @@
   .dist-list { display: grid; gap: var(--s-4); align-content: start; }
   .dist-row {
     display: flex; align-items: center; gap: 14px; padding: var(--s-5);
-    border: 1px solid var(--line); border-radius: var(--r-md); background: var(--card);
+    border: 1px solid rgba(233, 237, 243, 0.12); border-radius: var(--r-md); background: var(--card);
     color: inherit; text-decoration: none; min-width: 0;
   }
-  .dist-row:hover { text-decoration: none; border-color: var(--ink); }
+  .dist-row:hover { text-decoration: none; border-color: var(--action); }
   .dist-row img { width: 40px; height: 40px; border-radius: 9px; flex: none; display: block; object-fit: contain; }
   .dist-row__meta { display: grid; gap: 2px; min-width: 0; }
   .dist-row__meta strong { font: 500 16px/1.3 var(--font-text); color: var(--ink); }
-  .dist-row__meta span { font: 400 13.5px/1.4 var(--font-mono); color: var(--muted); overflow-wrap: anywhere; }
+  .dist-row__meta span { font: 400 13px/1.4 var(--font-mono); color: var(--muted); overflow-wrap: anywhere; }
   @media (max-width: 639px) {
     .faq-col .faq__item { padding: 6px 0; gap: 3px; }
     .faq-col .faq__item p { font-size: 16px; line-height: 1.38; }
@@ -245,7 +264,7 @@
     .dist-row { padding: 8px 12px; gap: 10px; }
     .dist-row img { width: 30px; height: 30px; border-radius: 7px; }
     .dist-row__meta strong { font-size: 15px; }
-    .dist-row__meta span { font-size: 13px; }
+    .dist-row__meta span { font-size: 12.5px; }
   }
 
   /* Nav mega icon alignment */
@@ -265,7 +284,7 @@
 </head>
 <body>
 <!-- type: software
-     deal: hero collage, palette stone-blueprint (warm drafting stone + cobalt blueprint accent fits native hardware and developer tools), type plex (IBM Plex Sans + IBM Plex Mono), nav nav-mega, close close-type, footer footer-statement, rhythm surface-pairs, buttons pill, radius sharp, ground sage, mark client FresnelWorks Stepped Prism SVG
+     deal: hero collage, palette blue-black-cornflower (near-black obsidian ground and sky-blue instrument accent fit native hardware and local developer tools), type epilogue (Epilogue + JetBrains Mono), nav nav-mega, close close-type, footer footer-statement, rhythm surface-pairs, buttons solid, radius sharp, mark client FresnelWorks Stepped Prism SVG
      moments: letters-assemble (#principles) -->
 
 <header class="nav">
@@ -287,12 +306,12 @@
           <div class="wrap grid">
             <div class="menu-col span-4">
               <p class="t-label">Desktop apps</p>
-              <a class="nav-app-row" href="https://muxbench.app">
+              <a class="nav-app-row" href="muxbench/">
                 <img src="assets/apps/muxbench-icon.png" alt="" width="28" height="28" loading="lazy">
                 <div>MuxBench<span>UART, BLE, CAN/DBC, Modbus, FFT</span></div>
               </a>
-              <a class="nav-app-row" href="https://veildesk.app">
-                <img src="assets/apps/veildesk-icon-light.png" alt="" width="28" height="28" loading="lazy">
+              <a class="nav-app-row" href="veildesk/">
+                <img src="assets/apps/veildesk-icon-dark.png" alt="" width="28" height="28" loading="lazy">
                 <div>VeilDesk<span>Offline document and PDF redaction</span></div>
               </a>
               <a class="nav-app-row" href="aria2flow/">
@@ -306,8 +325,8 @@
               <a href="https://license.fresnelworks.com/offline">Offline activation<span>Sign air-gapped Ed25519 certificates</span></a>
               <a href="https://github.com/fresnelworks/homebrew-tap">Homebrew tap<span>brew tap fresnelworks/tap</span></a>
             </div>
-            <a class="menu-card span-4 start-9" href="https://muxbench.app">
-              <div class="panel"><img class="frame__img" src="assets/apps/muxbench-dashboard-card.jpg" alt="MuxBench hardware telemetry dashboard on macOS" width="760" height="475" loading="lazy"></div>
+            <a class="menu-card span-4 start-9" href="muxbench/">
+              <div class="panel"><img class="frame__img" src="assets/apps/muxbench-dashboard-card.jpg" alt="MuxBench hardware telemetry dashboard on macOS" width="560" height="351" loading="lazy"></div>
               <span class="t-card">MuxBench on macOS</span>
               <span class="t-small muted">Serial, CAN/DBC, Modbus, and Metal FFT in one window.</span>
             </a>
@@ -336,18 +355,18 @@
       <div class="hero-text grid hero__grid">
         <div class="hero__text span-5">
           <h1 id="hero-h">Native desktop apps for local work</h1>
-          <p class="hero__lead">Three macOS and Windows tools from one studio: MuxBench for hardware telemetry, VeilDesk for offline document redaction, and Aria2Flow for aria2 downloads.</p>
+          <p class="hero__lead">Three local-first tools from one studio: MuxBench for hardware telemetry, VeilDesk for offline redaction, and Aria2Flow for aria2.</p>
           <div class="btn-row">
             <a class="btn btn--primary" href="#apps">Download apps</a>
             <a class="btn btn--secondary" href="https://license.fresnelworks.com/manage">See license seats</a>
           </div>
-          <p class="hero__proof">3 signed apps. Zero accounts. Direct DMG and Homebrew Cask.</p>
+          <p class="hero__proof">3 signed apps · 0 accounts · Direct DMG &amp; Homebrew</p>
         </div>
         <div class="hero__art span-6 start-7" role="img" aria-label="FresnelWorks macOS application catalog showing MuxBench, VeilDesk, and Aria2Flow with release verification checks">
           <div class="ly-piece ly-piece--main suite-win" aria-hidden="true">
             <div class="suite-win__bar">
               <span class="suite-win__dots"><i></i><i></i><i></i></span>
-              <span>FresnelWorks · Applications</span>
+              <span>fresnelworks.com · applications</span>
             </div>
             <div class="suite-win__body">
               <div class="suite-win__side">
@@ -366,18 +385,18 @@
                 <div class="suite-win__rows">
                   <div class="suite-win__row">
                     <img class="suite-win__icon" src="assets/apps/muxbench-icon.png" alt="" width="40" height="40" fetchpriority="high">
-                    <div><b>MuxBench</b><small>com.fresnelworks.muxbench · macOS</small></div>
+                    <div><b>MuxBench</b><small>fresnelworks.com/muxbench</small></div>
                     <span class="suite-chip">Telemetry</span>
                   </div>
                   <div class="suite-win__row">
-                    <img class="suite-win__icon" src="assets/apps/veildesk-icon-light.png" alt="" width="40" height="40" fetchpriority="high">
-                    <div><b>VeilDesk</b><small>com.fresnelworks.veildesk · macOS, Win</small></div>
+                    <img class="suite-win__icon" src="assets/apps/veildesk-icon-dark.png" alt="" width="40" height="40" fetchpriority="high">
+                    <div><b>VeilDesk</b><small>fresnelworks.com/veildesk</small></div>
                     <span class="suite-chip suite-chip--dark">Air-gapped</span>
                   </div>
                   <div class="suite-win__row">
                     <img class="suite-win__icon" src="assets/apps/aria2flow-icon.png" alt="" width="40" height="40" fetchpriority="high">
-                    <div><b>Aria2Flow</b><small>com.fresnelworks.aria2flow · macOS</small></div>
-                    <span class="suite-chip suite-chip--ok">Open source</span>
+                    <div><b>Aria2Flow</b><small>fresnelworks.com/aria2flow</small></div>
+                    <span class="suite-chip suite-chip--ok">GPL v3</span>
                   </div>
                 </div>
               </div>
@@ -405,7 +424,7 @@
       </div>
       <div class="grid app-cards">
         <article class="card card--row">
-          <a class="app-card-link" href="https://muxbench.app">
+          <a class="app-card-link" href="muxbench/">
             <div class="app-title-row">
               <img class="app-icon" src="assets/apps/muxbench-icon.png" alt="MuxBench icon" width="40" height="40" loading="lazy">
               <h3>MuxBench</h3>
@@ -413,12 +432,12 @@
             <p>Serial, BLE, CAN/DBC, Modbus, and Metal FFT telemetry in one macOS window.</p>
             <p class="app-meta">macOS · One-time license</p>
             <div class="panel panel--inset">
-              <img class="frame__img" src="assets/apps/muxbench-dashboard-card.jpg" alt="MuxBench live FOC motor telemetry dashboard" width="760" height="475" loading="lazy">
+              <img class="frame__img" src="assets/apps/muxbench-dashboard-card.jpg" alt="MuxBench live FOC motor telemetry dashboard" width="560" height="351" loading="lazy">
             </div>
           </a>
         </article>
         <article class="card card--row">
-          <a class="app-card-link" href="https://veildesk.app">
+          <a class="app-card-link" href="veildesk/">
             <div class="app-title-row">
               <img class="app-icon" src="assets/apps/veildesk-icon-dark.png" alt="VeilDesk icon" width="40" height="40" loading="lazy">
               <h3>VeilDesk</h3>
@@ -447,7 +466,7 @@
             <p>Native SwiftUI client for local and remote HTTPS/WSS aria2 servers on macOS.</p>
             <p class="app-meta">macOS · Open source (GPL v3)</p>
             <div class="panel panel--inset">
-              <img class="frame__img" src="assets/apps/aria2flow-full-card.jpg" alt="Aria2Flow download manager on macOS showing active transfers" width="760" height="464" loading="lazy">
+              <img class="frame__img" src="assets/apps/aria2flow-full-card.jpg" alt="Aria2Flow download manager on macOS showing active transfers" width="560" height="342" loading="lazy">
             </div>
           </a>
         </article>
@@ -475,16 +494,16 @@
           </div>
           <p>Decode binary frames, plot 120 fps Metal waveforms, inspect CAN/DBC signals, and run Modbus commands in one native window.</p>
           <dl class="workbench-specs">
-            <div><dt>Platforms</dt><dd>macOS 14+ (Apple Silicon &amp; Intel)</dd></div>
+            <div><dt>Platforms</dt><dd>macOS 14+ (Apple Silicon)</dd></div>
             <div><dt>Homebrew</dt><dd>brew install --cask fresnelworks/tap/muxbench</dd></div>
             <div><dt>Licensing</dt><dd>One-time key · Offline Ed25519 cert</dd></div>
           </dl>
           <div class="btn-row">
-            <a class="btn btn--secondary" href="https://muxbench.app">See MuxBench specs</a>
+            <a class="btn btn--secondary" href="muxbench/">See MuxBench specs</a>
           </div>
         </div>
         <div class="frame workbench-media span-6 start-7">
-          <img src="assets/apps/muxbench-can-stage.jpg" alt="MuxBench CAN bus DBC signal decoder and live trace view" width="1100" height="688" loading="lazy">
+          <img src="assets/apps/muxbench-can-stage.jpg" alt="MuxBench CAN bus DBC signal decoder and live trace view" width="1100" height="691" loading="lazy">
         </div>
       </div>
 
@@ -501,13 +520,13 @@
             <div><dt>Network</dt><dd>0 requests on launch · Opt-in updates</dd></div>
           </dl>
           <div class="btn-row">
-            <a class="btn btn--secondary" href="https://veildesk.app">See VeilDesk specs</a>
+            <a class="btn btn--secondary" href="veildesk/">See VeilDesk specs</a>
           </div>
         </div>
         <div class="frame workbench-media span-6 start-7">
           <div class="veil-shot" role="img" aria-label="VeilDesk Argon2id vault mapping table and audit certificate preview">
             <div class="veil-shot__bar">
-              <span>VeilDesk 0.2 · Local Rust Engine</span>
+              <span>VeilDesk · Local Rust Engine</span>
               <span class="veil-shot__tag">0 OUTBOUND BYTES</span>
             </div>
             <div class="veil-shot__line"><b>Vault</b> · Argon2id + AES-256-GCM encrypted token map on local disk</div>
@@ -545,11 +564,11 @@
   <section class="section" id="principles" data-moment="letters-assemble" aria-labelledby="principles-h">
     <div class="wrap">
       <h2 class="mo-la__type" id="principles-h">Local apps, zero cloud</h2>
-      <p class="mo-la__sub">Every FresnelWorks app runs without a user account, stores state on your own disk, and keeps working when your machine is offline.</p>
+      <p class="mo-la__sub">Every FresnelWorks app runs without an account, keeps state on your own disk, and works offline.</p>
       <div class="grid moment-facts">
         <div class="span-4">
           <h3>Offline Ed25519 licenses</h3>
-          <p>MuxBench and VeilDesk verify signed machine certificates offline. Release or move seats anytime at license.fresnelworks.com.</p>
+          <p>MuxBench and VeilDesk verify signed machine certificates offline. Move seats anytime at license.fresnelworks.com.</p>
         </div>
         <div class="span-4">
           <h3>3-app FresnelKit pipeline</h3>
@@ -557,13 +576,13 @@
         </div>
         <div class="span-4">
           <h3>VeilDesk opt-in updates</h3>
-          <p>VeilDesk makes zero network calls on startup. Update checks run only when you opt in or trigger Check for Updates manually.</p>
+          <p>VeilDesk makes zero network calls on startup. Update checks run only when you opt in or check manually.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- SCREEN 5: QUESTIONS + DIRECT INSTALL (1H, open answers + real app icons) -->
+  <!-- SCREEN 5: QUESTIONS + DIRECT INSTALL (1H) -->
   <section class="section" id="questions" aria-labelledby="questions-h">
     <div class="wrap">
       <div class="section-head">
@@ -572,42 +591,42 @@
       <div class="grid">
         <div class="faq faq-col span-6">
           <div class="faq__item">
-            <h3>Do FresnelWorks apps require an account?</h3>
-            <p>No. Install a signed DMG or Homebrew cask and open the app immediately.</p>
+            <h3>Do apps require an account?</h3>
+            <p>No. Install a signed DMG or Homebrew cask and launch.</p>
           </div>
           <div class="faq__item">
             <h3>How do Ed25519 offline licenses work?</h3>
-            <p>Sign a machine certificate at license.fresnelworks.com/offline and import it offline.</p>
+            <p>Sign a machine certificate at license.fresnelworks.com/offline and import locally.</p>
           </div>
           <div class="faq__item">
             <h3>How do I transfer a MuxBench or VeilDesk seat?</h3>
-            <p>Deactivate inside the app, or release seats at license.fresnelworks.com/manage.</p>
+            <p>Deactivate inside the app or release seats at license.fresnelworks.com/manage.</p>
           </div>
           <div class="faq__item">
-            <h3>How does VeilDesk handle app updates?</h3>
-            <p>VeilDesk opens zero sockets on launch; Sparkle runs only when you opt in.</p>
+            <h3>How does VeilDesk check updates?</h3>
+            <p>Zero sockets on launch; Sparkle runs only when you opt in.</p>
           </div>
         </div>
         <div class="dist-list span-6 start-7">
-          <a class="dist-row" href="https://muxbench.app">
+          <a class="dist-row" href="muxbench/">
             <img src="assets/apps/muxbench-icon.png" alt="MuxBench icon" width="40" height="40" loading="lazy">
             <div class="dist-row__meta">
               <strong>MuxBench for macOS</strong>
-              <span>brew install --cask muxbench</span>
+              <span>brew install --cask fresnelworks/tap/muxbench</span>
             </div>
           </a>
-          <a class="dist-row" href="https://veildesk.app">
-            <img src="assets/apps/veildesk-icon-light.png" alt="VeilDesk icon" width="40" height="40" loading="lazy">
+          <a class="dist-row" href="veildesk/">
+            <img src="assets/apps/veildesk-icon-dark.png" alt="VeilDesk icon" width="40" height="40" loading="lazy">
             <div class="dist-row__meta">
               <strong>VeilDesk for macOS &amp; Windows</strong>
-              <span>brew install --cask veildesk</span>
+              <span>brew install --cask fresnelworks/tap/veildesk</span>
             </div>
           </a>
           <a class="dist-row" href="aria2flow/">
             <img src="assets/apps/aria2flow-icon.png" alt="Aria2Flow icon" width="40" height="40" loading="lazy">
             <div class="dist-row__meta">
               <strong>Aria2Flow for macOS (GPL v3)</strong>
-              <span>brew install --cask aria2flow</span>
+              <span>brew install --cask fresnelworks/tap/aria2flow</span>
             </div>
           </a>
         </div>
@@ -617,7 +636,7 @@
 </main>
 
 <!-- SCREEN 6: CLOSE + FOOTER (footer-statement + close-type, 1H) -->
-<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+<footer class="footer closing footer--statement ground-surface" id="contact" aria-labelledby="close-h">
   <div class="wrap">
     <div class="closing__cta close--type">
       <div class="section-head">
@@ -643,8 +662,8 @@
         <div class="span-2 footer__col">
           <h3>Apps</h3>
           <ul>
-            <li><a href="https://muxbench.app">MuxBench</a></li>
-            <li><a href="https://veildesk.app">VeilDesk</a></li>
+            <li><a href="muxbench/">MuxBench</a></li>
+            <li><a href="veildesk/">VeilDesk</a></li>
             <li><a href="aria2flow/">Aria2Flow</a></li>
           </ul>
         </div>

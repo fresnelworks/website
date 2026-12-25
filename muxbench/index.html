@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>MuxBench: native macOS hardware telemetry workbench · FresnelWorks</title>
+<meta name="description" content="Native macOS 14+ multi-window hardware telemetry workbench for UART, BLE, CAN/DBC, Modbus RTU/TCP, 120 Hz Metal waveforms, Accelerate vDSP FFT, and local MCP.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MuxBench: native macOS hardware telemetry workbench · FresnelWorks">
+<meta property="og:description" content="Serial, BLE, CAN/DBC, Modbus, Metal FFT, and VT100 terminal in one native macOS app.">
+<meta property="og:image" content="../assets/apps/muxbench-dashboard.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0d14">
+<link rel="canonical" href="https://fresnelworks.com/muxbench/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/cards.css">
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/layout/layout.css">
+<link rel="stylesheet" href="../assets/subpage.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="../">
+      <svg class="fw-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/>
+        <polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/>
+        <polygon points="12,43 24,43 24,50 17,56 12,56" fill="currentColor"/>
+        <polygon points="45,27 52,27 45,36 38,36" fill="#d97706"/>
+      </svg>
+      FresnelWorks
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="../#apps">All apps</a></div>
+      <div class="nav__item"><a class="nav__link" href="#instruments">Instruments</a></div>
+      <div class="nav__item"><a class="nav__link" href="#examples">Simulator Lab</a></div>
+      <div class="nav__item"><a class="nav__link" href="#pricing">Licensing</a></div>
+      <div class="nav__item"><a class="nav__link" href="../about/">About</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="https://license.fresnelworks.com/manage?product=muxbench">Seats</a>
+      <a class="btn btn--primary" href="https://github.com/fresnelworks/MuxBench/releases/latest">Download macOS DMG</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top" class="sub-main">
+  <div class="wrap">
+    <section class="sub-hero" aria-labelledby="mux-h">
+      <div>
+        <div class="sub-hero__head">
+          <img class="sub-hero__icon" src="../assets/apps/muxbench-icon.png" alt="MuxBench macOS app icon" width="56" height="56" fetchpriority="high">
+          <div>
+            <h1 id="mux-h">MuxBench</h1>
+            <p class="sub-hero__meta">macOS 14+ (Apple Silicon) · 14 active-day free trial · One-time license</p>
+          </div>
+        </div>
+        <p class="lead">Native multi-window hardware telemetry workbench and VT100 serial terminal: UART up to 3 Mbps, BLE GATT, CAN/CAN-FD with Vector .dbc, Modbus RTU/TCP, 120 Hz Metal oscilloscope, Accelerate vDSP FFT, and a local MCP hardware bridge.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://github.com/fresnelworks/MuxBench/releases/latest">Download macOS DMG</a>
+          <a class="btn btn--secondary" href="https://license.fresnelworks.com/manage?product=muxbench">Manage license seats</a>
+        </div>
+      </div>
+      <div class="sub-shot">
+        <img src="../assets/apps/muxbench-dashboard.jpg" alt="MuxBench live FOC motor telemetry dashboard and Metal scope on macOS" width="1420" height="892" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="sub-section" id="instruments" aria-labelledby="inst-h">
+      <h2 id="inst-h">Five native instruments in one macOS window</h2>
+      <div class="feat-grid">
+        <article class="feat-card">
+          <h3>CAN / CAN-FD with Vector .dbc</h3>
+          <p>Decode and transmit CAN &amp; CAN-FD (up to 64 B) signals over SLCAN and user-space gs_usb with Intel/Motorola byte order and physical units.</p>
+          <div class="feat-card__shot"><img src="../assets/apps/muxbench-can-stage.jpg" alt="MuxBench CAN bus DBC signal decoder" width="1100" height="691" loading="lazy"></div>
+        </article>
+        <article class="feat-card">
+          <h3>Accelerate vDSP FFT &amp; Waterfall</h3>
+          <p>Vectorized 128 to 4096-point Hann/Blackman/Rect FFT with automatic P1-P3 dominant peak tracking and live thermal spectrogram.</p>
+          <div class="feat-card__shot"><img src="../assets/apps/muxbench-spectrum.jpg" alt="MuxBench Accelerate vDSP FFT spectrum and waterfall" width="1100" height="691" loading="lazy"></div>
+        </article>
+        <article class="feat-card">
+          <h3>Real-hardware Modbus RTU / TCP</h3>
+          <p>Master and server modes supporting FC 0x01 through 0x10, Float32 ABCD/CDAB/BADC/DCBA byte order, CSV register maps, and raw ADU hex frames.</p>
+          <div class="feat-card__shot"><img src="../assets/apps/muxbench-modbus.jpg" alt="MuxBench Modbus RTU and TCP register console" width="1100" height="691" loading="lazy"></div>
+        </article>
+        <article class="feat-card">
+          <h3>VT100 Terminal &amp; Port Yield</h3>
+          <p>Xterm-256color console with timestamps, line delta-t, XMODEM/YMODEM transfer, and one-key port yield for esptool, idf.py, and probe-rs flashing.</p>
+          <div class="feat-card__shot"><img src="../assets/apps/muxbench-terminal.jpg" alt="MuxBench VT100 serial terminal and protocol inspector" width="1100" height="691" loading="lazy"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sub-section" aria-labelledby="specs-h">
+      <h2 id="specs-h">Transports, decoders, and local AI gateway</h2>
+      <dl class="spec-table">
+        <div class="spec-row"><dt>Serial &amp; USB</dt><dd>POSIX IOSSIOSPEED up to 3 Mbps + built-in user-space IOKit drivers for FTDI, PL2303, CH34x, CP210x, and native CDC-ACM</dd></div>
+        <div class="spec-row"><dt>Other transports</dt><dd>CoreBluetooth BLE GATT, TCP/UDP sockets, SEGGER RTT (127.0.0.1:19021), CAN SLCAN &amp; gs_usb, Modbus RTU/TCP</dd></div>
+        <div class="spec-row"><dt>Protocol codecs</dt><dd>Packed C structs, Header+Len+CRC, COBS, Vector .dbc, VOFA+ JustFloat/FireWater, Teleplot, CSV, NDJSON, derived math channels</dd></div>
+        <div class="spec-row"><dt>Local MCP &amp; HTTP</dt><dd>127.0.0.1:7777 JSON-RPC 2.0 /mcp (11 tools) and /api/v1/* REST endpoints for Claude Code, Cursor, and HIL tests</dd></div>
+      </dl>
+    </section>
+
+    <section class="sub-section" id="examples" aria-labelledby="sim-h">
+      <h2 id="sim-h">Install and try without hardware</h2>
+      <pre class="cmd-box" role="region" aria-labelledby="sim-h" tabindex="0"><code># Install signed macOS app via Homebrew
+brew install --cask fresnelworks/tap/muxbench
+
+# Optional: flash firmware without closing MuxBench
+./scripts/muxbench-flash idf.py flash</code></pre>
+    </section>
+
+    <section class="sub-section" id="pricing" aria-labelledby="price-h">
+      <h2 id="price-h">One-time offline Ed25519 licensing</h2>
+      <div class="pricing-grid">
+        <article class="plan-card plan-card--accent">
+          <h3>Personal License</h3>
+          <p class="plan-card__sub">1 engineer · 2 Macs · Perpetual offline fallback</p>
+          <ul>
+            <li>14 active-day free trial — idle days never count.</li>
+            <li>Every instrument and transport included with zero feature gating.</li>
+            <li>Machine-bound Ed25519 certificate runs 100% offline, including air-gapped labs via <a href="https://license.fresnelworks.com/offline?product=muxbench" style="color:var(--action)">offline portal</a>.</li>
+            <li>12 months of updates included; versions released within your window work forever.</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="mailto:sales@fresnelworks.com?subject=MuxBench%20Personal%20License">Request Personal License</a>
+          </div>
+        </article>
+        <article class="plan-card">
+          <h3>Team Lab Pack</h3>
+          <p class="plan-card__sub">5 transferable lab seats · Commercial invoicing</p>
+          <ul>
+            <li>Move seats between bench Macs anytime at <a href="https://license.fresnelworks.com/manage?product=muxbench" style="color:var(--action)">license.fresnelworks.com/manage</a>.</li>
+            <li>Offline deactivation receipts for air-gapped R&amp;D networks.</li>
+            <li>Personal-to-Team upgrade credit and academic/OSS discounts available.</li>
+            <li>14-day refund guarantee and direct engineer support.</li>
+          </ul>
+          <div class="btn-row">
+            <a class="btn btn--secondary" href="mailto:sales@fresnelworks.com?subject=MuxBench%20Team%20Lab%20Pack">Contact sales@fresnelworks.com</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sub-section" aria-labelledby="more-h">
+      <h2 id="more-h">Also by FresnelWorks</h2>
+      <div class="sibling-grid">
+        <a class="sibling-card" href="../veildesk/">
+          <img src="../assets/apps/veildesk-icon-dark.png" alt="VeilDesk icon" width="44" height="44" loading="lazy">
+          <div>
+            <h3>VeilDesk</h3>
+            <p>Zero-network reversible Word, Excel, PDF, and screenshot redaction workbench for AI review.</p>
+          </div>
+        </a>
+        <a class="sibling-card" href="../aria2flow/">
+          <img src="../assets/apps/aria2flow-icon.png" alt="Aria2Flow icon" width="44" height="44" loading="lazy">
+          <div>
+            <h3>Aria2Flow</h3>
+            <p>Open-source SwiftUI macOS client for local and remote HTTPS/WSS aria2 servers (GNU GPL v3.0).</p>
+          </div>
+        </a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="sub-footer" id="changelog">
+  <div class="wrap sub-footer__bar">
+    <span>&copy; 2026 FresnelWorks · MuxBench</span>
+    <nav class="sub-footer__nav" aria-label="Footer">
+      <a href="../">FresnelWorks</a>
+      <a href="https://license.fresnelworks.com/manage?product=muxbench">Seat manager</a>
+      <a href="https://license.fresnelworks.com/offline?product=muxbench">Offline portal</a>
+      <a href="mailto:hi@fresnelworks.com">Email support</a>
+    </nav>
+  </div>
+</footer>
+<script type="module" src="../assets/system.js"></script>
+</body>
+</html>

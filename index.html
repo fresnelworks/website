@@ -47,7 +47,7 @@
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
 <link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 <style>
   /* Brand mark inside nav & footer */
   .fw-mark { width: 22px; height: 22px; flex: none; display: block; }
@@ -74,10 +74,10 @@
       #101521;
     border: 1px solid rgba(233, 237, 243, 0.10);
   }
-  .hero__art > .ly-piece--note { left: var(--s-6); bottom: var(--s-6); width: 304px; z-index: 2; }
   .hero__proof { font-size: var(--t-small); color: var(--muted); font-family: var(--font-mono); }
 
-  /* Dark native macOS suite window inside hero collage */
+  /* Dark native macOS suite window inside hero collage (fills frame cleanly, no floating overlay card) */
+  .hero__art > .ly-piece--main { top: var(--s-6); left: var(--s-6); bottom: var(--s-6); width: calc(100% - var(--s-6) + var(--ly-cut)); display: flex; flex-direction: column; }
   .suite-win {
     background: #121723; color: #e9edf3; border-radius: 6px; overflow: hidden;
     font: 400 14px/1.4 var(--font-text);
@@ -85,13 +85,13 @@
     text-align: left;
   }
   .suite-win__bar {
-    display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px;
+    display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; flex: none;
     background: #0d111b;
     border-bottom: 1px solid rgba(233, 237, 243, 0.09); font: 400 12.5px/1 var(--font-mono); color: #8891a1;
   }
   .suite-win__dots { display: flex; gap: 6px; }
   .suite-win__dots i { width: 10px; height: 10px; border-radius: 50%; background: #293246; display: block; }
-  .suite-win__body { display: grid; grid-template-columns: 148px 1fr; min-height: 430px; }
+  .suite-win__body { display: grid; grid-template-columns: 148px 1fr; flex: 1 1 auto; min-height: 0; }
   .suite-win__side {
     padding: 14px 10px; background: #0e131e; border-right: 1px solid rgba(233, 237, 243, 0.08);
     display: grid; align-content: start; gap: 2px; font-size: 13px; color: #8891a1;
@@ -99,11 +99,11 @@
   .suite-win__side > span { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 8px; border-radius: 4px; }
   .suite-win__side > span.is-on { background: rgba(90, 185, 252, 0.12); color: #e9edf3; font-weight: 500; }
   .suite-win__side .side-label { font: 500 11px/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; color: #697387; height: 24px; margin-top: 10px; }
-  .suite-win__main { padding: 16px var(--ly-cut-room) 16px 18px; display: grid; align-content: start; gap: 12px; min-width: 0; }
+  .suite-win__main { padding: 16px var(--ly-cut-room) 16px 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; min-height: 0; }
   .suite-win__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .suite-win__head h4 { font: 500 15px/1.2 var(--font-text); margin: 0; color: #e9edf3; }
   .suite-win__pill { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 4px; background: #0a0d14; border: 1px solid rgba(233, 237, 243, 0.14); color: #9ecdf7; font: 400 11.5px/1 var(--font-mono); white-space: nowrap; }
-  .suite-win__rows { display: grid; border-top: 1px solid rgba(233, 237, 243, 0.09); }
+  .suite-win__rows { display: grid; border-top: 1px solid rgba(233, 237, 243, 0.09); flex: none; }
   .suite-win__row {
     display: grid; grid-template-columns: 40px minmax(0, 1fr) 92px;
     align-items: center; gap: 12px; padding: 11px 2px;
@@ -119,24 +119,17 @@
   }
   .suite-chip--dark { background: rgba(233, 237, 243, 0.08); color: #d5dce6; border-color: rgba(233, 237, 243, 0.16); }
   .suite-chip--ok { background: rgba(52, 211, 153, 0.13); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.26); }
-
-  .suite-note {
-    background: #141a28; color: #e9edf3; border-radius: 6px; padding: 14px 16px;
-    font: 400 13px/1.4 var(--font-text); text-align: left;
-    box-shadow: 0 0 0 1px rgba(233, 237, 243, 0.14), 0 20px 48px -18px rgba(0, 0, 0, 0.8);
+  .suite-win__preview {
+    flex: 1 1 auto; min-height: 140px; border-radius: 5px; overflow: hidden;
+    border: 1px solid rgba(233, 237, 243, 0.10); background: #090c12;
   }
-  .suite-note__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
-  .suite-note__head h5 { margin: 0; font: 500 13.5px/1.2 var(--font-text); color: #e9edf3; }
-  .suite-note__line { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 12.5px; color: #aeb6c4; border-top: 1px solid rgba(233, 237, 243, 0.08); }
-  .suite-note__line:first-of-type { border-top: 0; }
-  .suite-note__line i { width: 18px; height: 18px; border-radius: 4px; flex: none; display: grid; place-items: center; background: rgba(52, 211, 153, 0.14); color: #6ee7b7; font-style: normal; font-size: 11px; font-weight: 700; }
-  .suite-note__line b { font-weight: 500; color: #e9edf3; }
+  .suite-win__preview img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
 
-  @media (max-width: 1023px) { .hero__art > .ly-piece--note { left: var(--s-4); bottom: var(--s-4); width: 268px; } }
   @media (max-width: 639px) {
+    .hero__art > .ly-piece--main { top: var(--s-4); left: var(--s-4); bottom: var(--s-4); width: calc(100% - var(--s-4) + var(--ly-cut)); }
     .suite-win__bar { height: 30px; padding: 0 12px; font-size: 11.5px; }
-    .suite-win__body { grid-template-columns: 1fr; min-height: 0; }
-    .suite-win__side { display: none; }
+    .suite-win__body { grid-template-columns: 1fr; }
+    .suite-win__side, .suite-win__preview { display: none; }
     .suite-win__main { padding: 10px calc(var(--ly-cut-room) + 12px) 10px 12px; gap: 8px; }
     .suite-win__head h4 { font-size: 13.5px; }
     .suite-win__pill { display: none; }
@@ -233,9 +226,9 @@
     .workbench-media { aspect-ratio: 16 / 9; }
   }
 
-  /* Section 4: Moment + 3-column facts separated by air only */
+  /* Section 4: Restrained word-highlight statement (standard h2 scale, never oversized) + 3-column principles */
   #principles { overflow: clip; }
-  #principles .mo-la__sub { color: var(--ink); }
+  #principles .mo-wh__text { font-size: clamp(22px, 1.1vw + 18px, 32px); line-height: 1.32; max-width: 44ch; margin: 0; }
   .moment-facts { margin-top: var(--s-7); }
   .moment-facts h3 { margin: 0 0 var(--s-2); font: 500 var(--t-card)/1.3 var(--font-text); color: var(--ink); }
   .moment-facts p { margin: 0; color: var(--ink); font-size: 16px; line-height: 1.55; }
@@ -285,7 +278,7 @@
 <body>
 <!-- type: software
      deal: hero collage, palette blue-black-cornflower (near-black obsidian ground and sky-blue instrument accent fit native hardware and local developer tools), type epilogue (Epilogue + JetBrains Mono), nav nav-mega, close close-type, footer footer-statement, rhythm surface-pairs, buttons solid, radius sharp, mark client FresnelWorks Stepped Prism SVG
-     moments: letters-assemble (#principles) -->
+     moments: word-highlight (#principles) -->
 
 <header class="nav">
   <div class="wrap nav__bar">
@@ -360,9 +353,9 @@
             <a class="btn btn--primary" href="#apps">Download apps</a>
             <a class="btn btn--secondary" href="https://license.fresnelworks.com/manage">See license seats</a>
           </div>
-          <p class="hero__proof">3 signed apps · 0 accounts · Direct DMG &amp; Homebrew</p>
+          <p class="hero__proof">macOS &amp; Windows · No accounts · Works offline</p>
         </div>
-        <div class="hero__art span-6 start-7" role="img" aria-label="FresnelWorks macOS application catalog showing MuxBench, VeilDesk, and Aria2Flow with release verification checks">
+        <div class="hero__art span-6 start-7" role="img" aria-label="FresnelWorks macOS application catalog showing MuxBench, VeilDesk, and Aria2Flow with live dashboard preview">
           <div class="ly-piece ly-piece--main suite-win" aria-hidden="true">
             <div class="suite-win__bar">
               <span class="suite-win__dots"><i></i><i></i><i></i></span>
@@ -373,13 +366,13 @@
                 <span class="is-on">All apps (3)</span>
                 <span>macOS native</span>
                 <span>Windows &amp; CLI</span>
-                <span class="side-label">Channels</span>
+                <span class="side-label">Install</span>
+                <span>Direct DMG</span>
                 <span>Homebrew tap</span>
-                <span>GitHub Releases</span>
               </div>
               <div class="suite-win__main">
                 <div class="suite-win__head">
-                  <h4>Installed &amp; available</h4>
+                  <h4>Desktop apps</h4>
                   <span class="suite-win__pill">brew tap fresnelworks/tap</span>
                 </div>
                 <div class="suite-win__rows">
@@ -399,17 +392,11 @@
                     <span class="suite-chip suite-chip--ok">GPL v3</span>
                   </div>
                 </div>
+                <div class="suite-win__preview">
+                  <img src="assets/apps/muxbench-dashboard-card.jpg" alt="" width="560" height="351" fetchpriority="high">
+                </div>
               </div>
             </div>
-          </div>
-          <div class="ly-piece ly-piece--note suite-note" aria-hidden="true" data-ly-steps="700">
-            <div class="suite-note__head">
-              <h5>Release verification</h5>
-              <span class="suite-chip suite-chip--ok" data-step data-step-at="4">Signed</span>
-            </div>
-            <div class="suite-note__line" data-step><i>✓</i><span><b>Apple Developer ID</b> notarized DMG</span></div>
-            <div class="suite-note__line" data-step><i>✓</i><span><b>Ed25519</b> Sparkle appcast verified</span></div>
-            <div class="suite-note__line" data-step><i>✓</i><span><b>Zero outbound</b> telemetry on launch</span></div>
           </div>
         </div>
       </div>
@@ -560,23 +547,25 @@
     </div>
   </section>
 
-  <!-- SCREEN 4: STATEMENT MOMENT (letters-assemble, 1H) -->
-  <section class="section" id="principles" data-moment="letters-assemble" aria-labelledby="principles-h">
+  <!-- SCREEN 4: RESTRAINED STATEMENT MOMENT (word-highlight prose at standard scale, 1H) -->
+  <section class="section" id="principles" data-moment="word-highlight" aria-labelledby="principles-h">
     <div class="wrap">
-      <h2 class="mo-la__type" id="principles-h">Local apps, zero cloud</h2>
-      <p class="mo-la__sub">Every FresnelWorks app runs without an account, keeps state on your own disk, and works offline.</p>
+      <div class="section-head">
+        <h2 id="principles-h">Local desktop apps without cloud accounts</h2>
+      </div>
+      <p class="mo-wh__text">Every FresnelWorks app runs <strong>locally</strong>, keeps your work on your own disk, and works offline from day one.</p>
       <div class="grid moment-facts">
         <div class="span-4">
-          <h3>Offline Ed25519 licenses</h3>
-          <p>MuxBench and VeilDesk verify signed machine certificates offline. Move seats anytime at license.fresnelworks.com.</p>
+          <h3>On-device app storage</h3>
+          <p>Hardware captures, client documents, and downloads stay on your machine. Nothing is uploaded in the background.</p>
         </div>
         <div class="span-4">
-          <h3>3-app FresnelKit pipeline</h3>
-          <p>All three apps share FresnelKit and one notarization workflow producing signed DMGs, Sparkle appcasts, and Homebrew casks.</p>
+          <h3>Offline MuxBench and VeilDesk licenses</h3>
+          <p>Buy once and work offline. Transfer seats between computers anytime at license.fresnelworks.com without an account.</p>
         </div>
         <div class="span-4">
-          <h3>VeilDesk opt-in updates</h3>
-          <p>VeilDesk makes zero network calls on startup. Update checks run only when you opt in or check manually.</p>
+          <h3>Native macOS and Windows apps</h3>
+          <p>Built in Swift, Metal, and Rust so every window opens fast and stays light on memory.</p>
         </div>
       </div>
     </div>

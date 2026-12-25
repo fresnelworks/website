@@ -37,7 +37,19 @@
       <div class="nav-actions">
         <a class="lang-pill" href="/about/zh/" hreflang="zh-CN">中文</a>
         <a class="btn btn--primary btn--sm nav-cta-desktop" href="/#apps">Explore Apps</a>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-label="Toggle Menu">
+          <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
       </div>
+    </div>
+    <div class="mobile-drawer" data-mobile-drawer hidden>
+      <nav aria-label="Mobile Navigation">
+        <a class="nav-link" href="/muxbench/">MuxBench</a>
+        <a class="nav-link" href="/veildesk/">VeilDesk</a>
+        <a class="nav-link" href="/aria2flow/">Aria2Flow</a>
+        <a class="nav-link" href="https://license.fresnelworks.com/manage">Licenses</a>
+        <a class="nav-link" href="/about/" aria-current="page">About</a>
+      </nav>
     </div>
   </header>
 
@@ -80,5 +92,6 @@
       </div>
     </div>
   </footer>
+  <script src="/assets/studio.js" defer></script>
 </body>
 </html>

@@ -128,26 +128,96 @@ footer.footer--statement { background: #0e1013 !important; color: #f2f3f5 !impor
   }
   @media (max-width: 639px) { #features .panel { --p-h: 172px; } #pricing .card--plan { padding: 20px; } }
 </style>
+<style>
+/* Unified 52px Precision Graphite Topbar — pixel-identical across fresnelworks.com */
+:root { --nav: 52px; }
+.fw-topbar {
+  position: sticky; top: 0; z-index: 40;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(11, 12, 14, 0.85);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+}
+.fw-topbar__in {
+  width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 52px;
+}
+@media (max-width: 639px) { .fw-topbar__in { padding-inline: 16px; } }
+.fw-topbar__brand { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.fw-topbar__crumb { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; color: #969ba6; text-decoration: none; }
+.fw-topbar__crumb:hover { color: #f2f3f5; text-decoration: none; }
+.fw-topbar__sep { color: rgba(255,255,255,0.2); font-size: 13px; }
+.fw-topbar__app { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; letter-spacing: -0.02em; color: #f2f3f5; text-decoration: none; }
+.fw-topbar__app:hover { color: #fff; text-decoration: none; }
+.fw-topbar__app img { width: 20px; height: 20px; border-radius: 5px; display: block; object-fit: contain; }
+.fw-topbar__links { display: flex; align-items: center; gap: 4px; }
+.fw-topbar__link {
+  display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border-radius: 6px;
+  font-size: 13px; font-weight: 500; color: #969ba6; text-decoration: none;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.fw-topbar__link:hover { background: rgba(255,255,255,0.07); color: #f2f3f5; text-decoration: none; }
+.fw-topbar__actions { display: flex; align-items: center; gap: 8px; }
+.fw-topbar__lang {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 28px; padding: 0 10px; border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.12); background: transparent; color: #d4d7de;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 500; text-decoration: none;
+}
+.fw-topbar__lang:hover { border-color: rgba(255,255,255,0.24); background: rgba(255,255,255,0.05); color: #fff; text-decoration: none; }
+.fw-topbar__cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 28px; padding: 0 12px; border-radius: 6px;
+  background: var(--p-action); color: var(--p-action-ink);
+  font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+.fw-topbar__cta:hover { filter: brightness(1.08); text-decoration: none; }
+.fw-topbar__menu {
+  display: none; align-items: center; justify-content: center;
+  width: 32px; height: 32px; padding: 0; border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.1); background: transparent; color: #d4d7de; cursor: pointer;
+}
+.fw-topbar__drawer { border-top: 1px solid rgba(255,255,255,0.08); background: rgba(11,12,14,0.98); padding: 12px 16px 16px; }
+.fw-topbar__drawer nav { display: grid; gap: 4px; }
+.fw-topbar__drawer .fw-topbar__link { height: 38px; padding: 0 12px; font-size: 14px; }
+@media (max-width: 767px) {
+  .fw-topbar__links, .fw-topbar__cta { display: none !important; }
+  .fw-topbar__menu { display: inline-flex; }
+}
+/* Adjust hero padding since topbar is sticky 52px (not fixed 72px) */
+main > .hero { padding-top: var(--hgap) !important; height: calc(100svh - 52px) !important; }
+</style>
 </head>
 <body>
-<header class="nav nav--centre">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">跳到正文</a>
-    <span style="display:inline-flex;align-items:center;"><a class="fw-crumb" href="/zh/"><svg width="16" height="16" viewBox="0 0 64 64" fill="none" aria-hidden="true"><polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/><polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/><polygon points="12,43 24,43 24,50 17,56 12,56" fill="currentColor"/><polygon points="45,27 52,27 45,36 38,36" fill="#e57a2e"/></svg><span>FresnelWorks</span></a><span class="fw-crumb-sep" aria-hidden="true">/</span><a class="nav__logo" href="#top"><img class="vd-icon" src="../assets/apps/veildesk-icon-dark.png" alt="" width="22" height="22">VeilDesk</a></span>
-    <nav class="nav__links" aria-label="主导航">
-      <div class="nav__item"><a class="nav__link" href="#workbench">工作台</a></div>
-      <div class="nav__item"><a class="nav__link" href="#features">功能</a></div>
-      <div class="nav__item"><a class="nav__link" href="#pricing">定价</a></div>
-      <div class="nav__item"><a class="nav__link" href="#faq">常见问题</a></div>
-      <div class="nav__item"><a class="nav__link" href="demo-zh.html">断网试用</a></div>
-      <div class="nav__item"><a class="nav__link" href="/veildesk/">EN</a></div>
-    </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="#pricing">下载 VeilDesk</a>
+<header class="fw-topbar">
+  <div class="fw-topbar__in">
+    <div class="fw-topbar__brand">
+      <a class="fw-topbar__crumb" href="/zh/"><svg width="16" height="16" viewBox="0 0 64 64" fill="none" aria-hidden="true"><polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/><polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/><polygon points="12,43 24,43 24,50 17,56 12,56" fill="currentColor"/><polygon points="45,27 52,27 45,36 38,36" fill="#e57a2e"/></svg><span>FresnelWorks</span></a>
+      <span class="fw-topbar__sep" aria-hidden="true">/</span>
+      <a class="fw-topbar__app" href="#top"><img src="/assets/apps/veildesk-icon-dark.png" alt="" width="20" height="20"><span>VeilDesk</span></a>
     </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="菜单">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
+    <nav class="fw-topbar__links" aria-label="主导航">
+      <a class="fw-topbar__link" href="#workbench">工作台</a>
+      <a class="fw-topbar__link" href="#features">功能</a>
+      <a class="fw-topbar__link" href="#pricing">定价</a>
+      <a class="fw-topbar__link" href="#faq">常见问题</a>
+      <a class="fw-topbar__link" href="demo-zh.html">断网试用</a>
+    </nav>
+    <div class="fw-topbar__actions">
+      <a class="fw-topbar__lang" href="/veildesk/" hreflang="en">EN</a>
+      <a class="fw-topbar__cta" href="#pricing">下载</a>
+      <button class="fw-topbar__menu" type="button" data-menu-toggle aria-expanded="false" aria-label="菜单">
+        <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="fw-topbar__drawer" data-mobile-drawer hidden>
+    <nav aria-label="移动端导航">
+      <a class="fw-topbar__link" href="/zh/">返回 FresnelWorks 首页</a>
+      <a class="fw-topbar__link" href="#workbench">工作台</a>
+      <a class="fw-topbar__link" href="#features">功能</a>
+      <a class="fw-topbar__link" href="#pricing">定价</a>
+      <a class="fw-topbar__link" href="demo-zh.html">断网试用</a>
+    </nav>
   </div>
 </header>
 
@@ -493,5 +563,6 @@ footer.footer--statement { background: #0e1013 !important; color: #f2f3f5 !impor
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script src="/assets/studio.js" defer></script>
 </body>
 </html>

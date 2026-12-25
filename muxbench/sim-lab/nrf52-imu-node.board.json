@@ -1,0 +1,180 @@
+{
+  "autoRespondRules" : [
+
+  ],
+  "ble" : {
+    "characteristics" : [
+      {
+        "alias" : "NUS_RX",
+        "mode" : "write",
+        "uuid" : "6E400002"
+      },
+      {
+        "alias" : "NUS_TX",
+        "mode" : "notify",
+        "uuid" : "6E400003"
+      }
+    ],
+    "deviceNamePrefix" : "NRF_IMU_"
+  },
+  "cStructSource" : "struct __attribute__((packed)) IMUSample {\n    uint16_t sync;\n    int16_t  pitch_x100; \/\/ scale: 0.01, unit: \"deg\", plot: true\n    int16_t  roll_x100;  \/\/ scale: 0.01, unit: \"deg\", plot: true\n    uint16_t vbat_mv;    \/\/ unit: \"mV\"\n};",
+  "csvColumnsText" : "",
+  "dashboard" : {
+    "ackReasonCodes" : [
+
+    ],
+    "attitude" : {
+      "pitchChannel" : "pitch_x100",
+      "rollChannel" : "roll_x100",
+      "yawChannel" : "yaw"
+    },
+    "controls" : [
+      {
+        "binaryValueScale" : 1,
+        "defaultValue" : 0,
+        "id" : "cal_gyro",
+        "kind" : "button",
+        "label" : "Calibrate Gyro",
+        "maxValue" : 100,
+        "minValue" : 0,
+        "presets" : [
+
+        ],
+        "step" : 1,
+        "target" : "uart",
+        "textTemplate" : "AT+CAL=GYRO {{token}}\r\n",
+        "unit" : ""
+      },
+      {
+        "binaryValueScale" : 1,
+        "defaultValue" : 100,
+        "id" : "set_rate",
+        "kind" : "slider",
+        "label" : "IMU Sample Rate",
+        "maxValue" : 400,
+        "minValue" : 10,
+        "presets" : [
+          25,
+          50,
+          100,
+          200,
+          400
+        ],
+        "step" : 10,
+        "target" : "uart",
+        "textTemplate" : "AT+ODR={{int}} {{token}}\r\n",
+        "unit" : "Hz"
+      }
+    ],
+    "faultChannel" : "fault",
+    "gauges" : [
+      {
+        "channel" : "pitch_x100",
+        "decimalPlaces" : 1,
+        "id" : "g1",
+        "maxValue" : 90,
+        "minValue" : -90,
+        "title" : "Pitch Angle",
+        "unit" : "deg"
+      },
+      {
+        "channel" : "roll_x100",
+        "decimalPlaces" : 1,
+        "id" : "g2",
+        "maxValue" : 180,
+        "minValue" : -180,
+        "title" : "Roll Angle",
+        "unit" : "deg"
+      },
+      {
+        "channel" : "vbat_mv",
+        "decimalPlaces" : 0,
+        "id" : "g3",
+        "maxValue" : 4300,
+        "minValue" : 3000,
+        "title" : "Battery Voltage",
+        "unit" : "mV",
+        "warnLow" : 3300
+      },
+      {
+        "channel" : "ch4",
+        "decimalPlaces" : 1,
+        "id" : "g4",
+        "maxValue" : 100,
+        "minValue" : 0,
+        "title" : "Channel 4",
+        "unit" : ""
+      }
+    ],
+    "modeChannel" : "mode",
+    "showAttitudeCard" : true
+  },
+  "dbcSource" : "",
+  "decoderEndian" : "little",
+  "mathChannels" : [
+
+  ],
+  "modbus" : {
+    "floatWordOrder" : "ABCD",
+    "quantity" : 8,
+    "registers" : [
+
+    ],
+    "startAddress" : 0,
+    "transport" : "Modbus RTU",
+    "unitID" : 1
+  },
+  "name" : "nRF52840 IMU Node",
+  "parserMode" : "C Struct",
+  "plottedFieldNames" : [
+
+  ],
+  "quickCommands" : [
+    {
+      "checksum" : "none",
+      "delayAfterMs" : 200,
+      "group" : "Default",
+      "id" : "Calibrate Gyro",
+      "isEnabledInSequence" : true,
+      "label" : "Calibrate Gyro",
+      "note" : "",
+      "target" : "uart",
+      "textPayload" : "AT+CAL=GYRO\r\n"
+    },
+    {
+      "checksum" : "none",
+      "delayAfterMs" : 200,
+      "group" : "Default",
+      "hexPayload" : "50 49 4E 47",
+      "id" : "BLE Ping",
+      "isEnabledInSequence" : true,
+      "label" : "BLE Ping",
+      "note" : "",
+      "target" : "ble:NUS_RX"
+    }
+  ],
+  "rightAxisChannels" : [
+
+  ],
+  "scopeSplitLanes" : false,
+  "scopeWindowSeconds" : 6,
+  "uart" : {
+    "autoReconnect" : true,
+    "baudRate" : 115200,
+    "flowControl" : "none",
+    "framing" : {
+      "checksum" : "none",
+      "headerHex" : "AA 55",
+      "idleTimeoutMs" : 15,
+      "lengthFieldBytes" : 1,
+      "lengthFieldOffset" : 2,
+      "lengthIsTotalPacketSize" : false,
+      "mode" : "newline"
+    },
+    "lineCoding" : "8N1",
+    "match" : {
+
+    }
+  },
+  "version" : 2
+}

@@ -1,0 +1,120 @@
+{
+  "autoRespondRules" : [],
+  "ble" : {
+    "characteristics" : [],
+    "deviceNamePrefix" : ""
+  },
+  "cStructSource" : "",
+  "csvColumnsText" : "",
+  "dashboard" : {
+    "ackReasonCodes" : [],
+    "attitude" : {
+      "pitchChannel" : "pitch_deci_deg",
+      "rollChannel" : "roll_deci_deg",
+      "yawChannel" : "yaw_deci_deg"
+    },
+    "controls" : [],
+    "faultChannel" : "",
+    "gauges" : [
+      {
+        "channel" : "rpm",
+        "decimalPlaces" : 0,
+        "id" : "can_rpm",
+        "maxValue" : 3600,
+        "minValue" : 0,
+        "title" : "Actuator Speed",
+        "unit" : "RPM"
+      },
+      {
+        "channel" : "iq_ma",
+        "decimalPlaces" : 0,
+        "id" : "can_iq",
+        "maxValue" : 2500,
+        "minValue" : -2500,
+        "title" : "Phase Current",
+        "unit" : "mA"
+      },
+      {
+        "channel" : "vbus_deci_v",
+        "decimalPlaces" : 1,
+        "id" : "can_vbus",
+        "maxValue" : 48,
+        "minValue" : 0,
+        "title" : "Bus Voltage",
+        "unit" : "V"
+      },
+      {
+        "channel" : "temp_deci_c",
+        "decimalPlaces" : 1,
+        "id" : "can_temp",
+        "maxValue" : 100,
+        "minValue" : 0,
+        "title" : "Driver Temp",
+        "unit" : "°C"
+      }
+    ],
+    "modeChannel" : "",
+    "showAttitudeCard" : true
+  },
+  "dbcSource" : "VERSION \"1.0\"\n\nBO_ 321 ActuatorFeedback: 8 DRV_01\n SG_ rpm : 0|16@1+ (1,0) [0|6000] \"RPM\" Vector__XXX\n SG_ iq_ma : 16|16@1- (1,0) [-5000|5000] \"mA\" Vector__XXX\n SG_ vbus_deci_v : 32|16@1+ (0.1,0) [0|60] \"V\" Vector__XXX\n SG_ temp_deci_c : 48|16@1- (0.1,0) [-40|125] \"°C\" Vector__XXX\n\nBO_ 322 AttitudeIMU: 8 IMU_01\n SG_ roll_deci_deg : 0|16@1- (0.1,0) [-180|180] \"°\" Vector__XXX\n SG_ pitch_deci_deg : 16|16@1- (0.1,0) [-90|90] \"°\" Vector__XXX\n SG_ yaw_deci_deg : 32|16@1- (0.1,0) [-180|180] \"°\" Vector__XXX",
+  "decoderEndian" : "little",
+  "mathChannels" : [],
+  "modbus" : {
+    "floatWordOrder" : "ABCD",
+    "quantity" : 8,
+    "registers" : [],
+    "startAddress" : 0,
+    "transport" : "Modbus RTU",
+    "unitID" : 1
+  },
+  "name" : "CAN Bus Actuator & ECU",
+  "parserMode" : "CAN DBC",
+  "plottedFieldNames" : [
+    "rpm",
+    "iq_ma"
+  ],
+  "quickCommands" : [
+    {
+      "checksum" : "none",
+      "delayAfterMs" : 200,
+      "group" : "Default",
+      "id" : "SLCAN Open 500k",
+      "isEnabledInSequence" : true,
+      "label" : "SLCAN Open 500k",
+      "note" : "",
+      "target" : "uart",
+      "textPayload" : "S6\rO\r"
+    },
+    {
+      "checksum" : "none",
+      "delayAfterMs" : 200,
+      "group" : "Default",
+      "id" : "SLCAN Close",
+      "isEnabledInSequence" : true,
+      "label" : "SLCAN Close",
+      "note" : "",
+      "target" : "uart",
+      "textPayload" : "C\r"
+    }
+  ],
+  "rightAxisChannels" : [],
+  "scopeSplitLanes" : false,
+  "scopeWindowSeconds" : 6,
+  "uart" : {
+    "autoReconnect" : false,
+    "baudRate" : 1000000,
+    "flowControl" : "none",
+    "framing" : {
+      "checksum" : "none",
+      "headerHex" : "AA 55",
+      "idleTimeoutMs" : 15,
+      "lengthFieldBytes" : 1,
+      "lengthFieldOffset" : 2,
+      "lengthIsTotalPacketSize" : false,
+      "mode" : "newline"
+    },
+    "lineCoding" : "8N1",
+    "match" : {}
+  },
+  "version" : 2
+}

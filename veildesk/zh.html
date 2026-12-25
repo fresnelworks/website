@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="sharp" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VeilDesk — 本地离线文档、财报与扫描 PDF 脱敏还原工作台</title>
+<meta name="description" content="零联网本地脱敏 Word、Excel、PPT、扫描版 PDF、截图与 DICOM 影像：中英公司归并、金额等比缩放保公式、临床日期平移、AI 改完容错还原并生成 Word 原生修订红线。macOS 原生版与开源 CLI，断网可用。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VeilDesk — 本地离线文档、财报与扫描 PDF 脱敏还原工作台">
+<meta property="og:description" content="零外网上传、不破坏排版与 Excel 公式。支持 Office、扫描件离线 OCR、红章/二维码烧毁、全局剪贴板与截图脱敏，收到 AI 修改意见后容错还原并生成 Word 修订红线。">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="canonical" href="https://fresnelworks.com/veildesk/zh"><meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@85..100,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  color-scheme: dark;
+  --p-bg: #0b0c0e; --p-surface: #121316; --p-ink: #f2f3f5; --p-muted: #969ba6;
+  --p-accent: #4bb4de; --p-accent-ink: #0b0c0e; --p-action: #4bb4de; --p-action-ink: #0b0c0e;
+  --p-inv-bg: #f2f3f5; --p-inv-surface: #e4e6ea; --p-inv-ink: #0b0c0e; --p-inv-muted: #545862;
+  --p-inv-accent: #0b0c0e; --p-inv-accent-ink: #f2f3f5; --p-inv-action: #0b0c0e; --p-inv-action-ink: #f2f3f5;
+  --ground-bg: #121316; --ground-surface: #181a1f; --ground-ink: #f2f3f5; --ground-muted: #969ba6; --ground-accent: #4bb4de;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 600;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.035em;
+  --ly-scale: 0.92;
+}
+body {
+  background-image:
+    radial-gradient(960px 420px at 50% -10%, rgba(255, 255, 255, 0.032), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 100% 100%, 56px 56px, 56px 56px;
+}
+.fw-crumb { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); text-decoration: none; margin-right: 4px; }
+.fw-crumb:hover { color: var(--ink); }
+.fw-crumb-sep { color: rgba(255,255,255,0.22); margin-right: 4px; }
+.vd-icon { width: 22px; height: 22px; border-radius: 5px; display: block; object-fit: contain; }
+footer.footer--statement { background: #0e1013 !important; color: #f2f3f5 !important; --bg: #0e1013; --ink: #f2f3f5; --muted: #969ba6; --line: rgba(255,255,255,0.09); --action: #4bb4de; --action-ink: #0b0c0e; }
+/* VeilDesk redaction tokens like [COMPANY_1] are real product output, not template placeholders */
+[data-placeholder] { outline: none !important; }
+.hero__window { background: radial-gradient(80% 70% at 50% 0%, rgba(75, 180, 222, 0.14), transparent 70%), #121316 !important; border: 1px solid rgba(255, 255, 255, 0.09); }
+.panel { background: #0f1115 !important; border: 1px solid rgba(255, 255, 255, 0.08); }
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/doc/fragment.css">
+<link rel="stylesheet" href="assets/ui/files/fragment.css">
+<link rel="stylesheet" href="assets/ui/diff-review/fragment.css">
+<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<style>
+  .hero--centred h1 { margin-inline: auto; }
+  .hero--centred .hero__lead { color: var(--ink); }
+  .hero__window { background: linear-gradient(160deg, #e7dfd1 0%, #d8ccb8 52%, #cbbca4 100%); }
+  .vd-win { width: min(880px, calc(100% - 48px)); margin: 24px auto 0; background: #14161a; color: #eceef0; border-radius: 10px; border: 1px solid rgb(255 255 255 / .12); box-shadow: 0 24px 60px -24px rgb(0 0 0 / .45); overflow: hidden; font: 400 13px/1.45 var(--font-text); text-align: left; }
+  .vd-win__bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid rgb(255 255 255 / .08); color: #9ea3aa; font-size: 12px; }
+  .vd-win__dots { display: inline-flex; gap: 6px; }
+  .vd-win__dots i { width: 9px; height: 9px; border-radius: 50%; background: rgb(255 255 255 / .18); display: block; }
+  .vd-win__bar b { color: #f4f5f6; font-weight: 500; }
+  .vd-win__bar .sp { flex: 1; }
+  .vd-win__badge { padding: 2px 8px; border-radius: 4px; background: rgb(26 75 224 / .28); color: #b8cdff; font-family: var(--font-mono); font-size: 11px; }
+  .vd-win__body { display: grid; grid-template-columns: 240px 1fr; min-height: 360px; }
+  .vd-vault { border-right: 1px solid rgb(255 255 255 / .08); padding: 10px 12px; display: grid; align-content: start; gap: 6px; }
+  .vd-vault__hd { font-size: 11px; color: #8c929b; padding: 2px 4px; }
+  .vd-vault__row { display: grid; gap: 2px; padding: 7px 8px; border-radius: 6px; background: rgb(255 255 255 / .04); }
+  .vd-vault__row.is-on { background: rgb(26 75 224 / .18); }
+  .vd-vault__tok { font-family: var(--font-mono); font-size: 11px; color: #9dc0ff; }
+  .vd-vault__orig { font-size: 12px; color: #eceef0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vd-flow { padding: 14px 18px; display: grid; align-content: start; gap: 10px; }
+  .vd-line { padding: 10px 12px; border-radius: 6px; background: rgb(255 255 255 / .05); color: #e2e5e9; font-family: var(--font-mono); font-size: 12px; }
+  .vd-line--tool { background: transparent; padding: 2px 4px; color: #9ea3aa; font-family: var(--font-text); font-size: 12px; }
+  .vd-line--out { background: #1e232c; border: 1px solid rgb(255 255 255 / .09); }
+  .vd-line mark { background: rgb(26 75 224 / .35); color: #dce7ff; padding: 1px 4px; border-radius: 3px; }
+  .vd-acts { display: flex; gap: 8px; }
+  .vd-acts span { height: 28px; padding: 0 11px; border-radius: 5px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 500; background: #f2f2f0; color: #111111; }
+  .vd-acts span + span { background: rgb(255 255 255 / .1); color: #eceef0; }
+  @media (max-width: 639px) {
+    .vd-win { width: calc(100% - 24px); margin-top: 16px; }
+    .vd-win__body { grid-template-columns: 1fr; }
+    .vd-vault, .vd-win__bar .sp ~ span, .vd-line--tool { display: none; }
+  }
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel, .app > .app__pane > .ui-doc { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+  #features .panel { --p-h: 292px; }
+  .footer--statement { padding-inline: 0; }
+  .footer .nav__logo .mark--initial { width: 22px; height: 22px; font-size: 13px; }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #features .panel { --p-h: 248px; }
+    #pricing { --h: 2; }
+  }
+  @media (max-width: 639px) { #features .panel { --p-h: 172px; } #pricing .card--plan { padding: 20px; } }
+</style>
+</head>
+<body>
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">跳到正文</a>
+    <span style="display:inline-flex;align-items:center;"><a class="fw-crumb" href="/zh/"><svg width="16" height="16" viewBox="0 0 64 64" fill="none" aria-hidden="true"><polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/><polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/><polygon points="12,43 24,43 24,50 17,56 12,56" fill="currentColor"/><polygon points="45,27 52,27 45,36 38,36" fill="#e57a2e"/></svg><span>FresnelWorks</span></a><span class="fw-crumb-sep" aria-hidden="true">/</span><a class="nav__logo" href="#top"><img class="vd-icon" src="../assets/apps/veildesk-icon-dark.png" alt="" width="22" height="22">VeilDesk</a></span>
+    <nav class="nav__links" aria-label="主导航">
+      <div class="nav__item"><a class="nav__link" href="#workbench">工作台</a></div>
+      <div class="nav__item"><a class="nav__link" href="#features">功能</a></div>
+      <div class="nav__item"><a class="nav__link" href="#pricing">定价</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">常见问题</a></div>
+      <div class="nav__item"><a class="nav__link" href="demo-zh.html">断网试用</a></div>
+      <div class="nav__item"><a class="nav__link" href="/veildesk/">EN</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#pricing">下载 VeilDesk</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="菜单">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="demo-zh.html"><span>macOS 原生版现已开放 · 开源 CLI · 全程断网</span><span class="muted">浏览器免安装试用</span></a>
+        <h1 id="hero-h">本地脱敏合同、财报与扫描 PDF</h1>
+        <p class="hero__lead">发给 AI 之前，先在本地把公司名和人名替换掉、把财报金额等比缩放（保留全部 Excel 公式）、对扫描件 PDF 与框选截图（⌃⌥S）离线 OCR 涂黑烧毁，并支持 ⌃⌥C/⌃⌥V 剪贴板一键脱敏还原、⌃⌥E 实体速查卡与全量实体零残留扫雷。拿到 Claude、ChatGPT 或 DeepSeek 的修改意见后，一键容错还原并生成 Word 原生修订红线。</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://github.com/fresnelworks/VeilDesk/releases/latest">下载 macOS 原生版 (.dmg)</a>
+          <a class="btn btn--secondary" href="demo-zh.html">浏览器断网试用（Windows 可用）</a>
+        </div>
+      </div>
+      <div class="hero__window" role="img" aria-label="VeilDesk 本地脱敏股权转让协议与利润表并还原 AI 修改意见">
+        <div class="ly-piece vd-win" aria-hidden="true">
+          <div class="vd-win__bar">
+            <span class="vd-win__dots"><i></i><i></i><i></i></span>
+            <span><b>股权转让协议_v4.docx</b> · FY26利润表.xlsx</span>
+            <span class="sp"></span>
+            <span class="vd-win__badge">离线 · ×0.5000</span>
+          </div>
+          <div class="vd-win__body">
+            <div class="vd-vault">
+              <div class="vd-vault__hd">本地对照表（已加密）</div>
+              <div class="vd-vault__row is-on"><span class="vd-vault__tok">[COMPANY_1]</span><span class="vd-vault__orig">海川仪器科技（苏州）有限公司</span></div>
+              <div class="vd-vault__row"><span class="vd-vault__tok">[PERSON_1]</span><span class="vd-vault__orig">赵文涛</span></div>
+              <div class="vd-vault__row"><span class="vd-vault__tok">×0.5000</span><span class="vd-vault__orig">1,200万元 → 600万元</span></div>
+            </div>
+            <div class="vd-flow">
+              <div class="vd-line">AI 修改稿：**Company 1** 总对价 <mark>600万元</mark> 中预留 <mark>100万元</mark> 托管金，由 Person-1 签字。</div>
+              <div class="vd-line vd-line--out">还原 .docx：<mark>海川仪器科技（苏州）有限公司</mark> 总对价 <mark>1,200万元</mark> 中预留 <mark>200万元</mark> 托管金，由 <mark>赵文涛</mark> 签字。</div>
+              <div class="vd-acts"><span>导出 .docx</span><span>导出 SHA-256 记录</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="workbench" aria-labelledby="workbench-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 id="workbench-h" class="span-5">发给 AI 之前，先核对一遍替换清单</h2>
+        <div class="span-6 start-7 stack-4">
+          <p class="muted">把整个项目文件夹拖进 VeilDesk，所有文档共用同一套代号和缩放比例。同一家公司的全称、简称和英文名会自动归在一起，核对完误标再发给大模型。</p>
+          <p><a class="link" href="demo-zh.html">打开浏览器断网试用</a></p>
+        </div>
+      </div>
+      <div class="ui app fill" role="img" aria-label="VeilDesk 工作台展示项目文件列表与条款替换核对界面" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="待处理" data-work="扫描中" data-done="已脱敏">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">项目对照表 <i>/</i> <b>B轮尽调资料</b></span>
+              <span class="ui-spacer"></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on">文件<em>9</em></span>
+                <span class="ui-win__nav">名称<em>18</em></span>
+                <span class="ui-win__nav">缩放金额<em>24</em></span>
+                <span class="ui-win__nav">文档属性<em>7</em></span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>文件</span><span>处理情况</span><span>状态</span><span>属性清理</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">W</span><span class="ui-win__who">股权转让协议_v4.docx</span><span class="ui-win__sub">14 处名称 · 6 处金额</span><span class="ui-win__st is-done" data-st>已脱敏</span><span class="ui-win__age">3</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">X</span><span class="ui-win__who">FY26利润预测.xlsx</span><span class="ui-win__sub">18 个单元格 · 12 条公式</span><span class="ui-win__st is-done" data-st>已脱敏</span><span class="ui-win__age">2</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">W</span><span class="ui-win__who">交割托管附件.docx</span><span class="ui-win__sub">9 处名称 · 4 处金额</span><span class="ui-win__st is-you" data-st>待确认</span><span class="ui-win__age">2</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">X</span><span class="ui-win__who">股东名册底稿.xlsx</span><span class="ui-win__sub">发现 1 张隐藏工作表</span><span class="ui-win__st is-you" data-st>需留意</span><span class="ui-win__age">4</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">W</span><span class="ui-win__who">披露函_中英对照.docx</span><span class="ui-win__sub">11 处名称 · 中英归并</span><span class="ui-win__st is-done" data-st>已脱敏</span><span class="ui-win__age">1</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">W</span><span class="ui-win__who">董事会决议.docx</span><span class="ui-win__sub">5 位签署人已替换</span><span class="ui-win__st is-done" data-st>已脱敏</span><span class="ui-win__age">2</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">X</span><span class="ui-win__who">大客户收入明细.xlsx</span><span class="ui-win__sub">22 家客户 · 8 条公式</span><span class="ui-win__st is-done" data-st>已脱敏</span><span class="ui-win__age">1</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">W</span><span class="ui-win__who">专利转让清单.docx</span><span class="ui-win__sub">4 处名称已替换</span><span class="ui-win__st is-done" data-st>已脱敏</span><span class="ui-win__age">1</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">M</span><span class="ui-win__who">脱敏记录.md</span><span class="ui-win__sub">SHA-256 · 无联网</span><span class="ui-win__st is-done" data-st>已生成</span><span class="ui-win__age">0</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-doc" data-ui="doc">
+            <article class="ui-doc__page">
+              <div class="ui-doc__label">股权转让协议_v4.docx · 第 2.3 条</div>
+              <div class="ui-doc__title">交易对价与托管安排</div>
+              <div class="ui-doc__text">交割日当天，<mark class="ui-doc__mark is-on">[COMPANY_2]</mark> 应向 <mark class="ui-doc__mark" data-kind="简称归并" data-msg="已将“海川仪器科技（苏州）有限公司”与简称“海川仪器”归入同一代号。" data-where="共 6 处">[COMPANY_1]</mark> 支付交易对价 <mark class="ui-doc__mark" data-kind="等比缩放 ×0.5" data-msg="原金额 1,200万元 按 0.5 倍缩放，15% 托管比例不变。" data-where="本地对照表">人民币 600万元</mark>。</div>
+              <div class="ui-doc__text">其中 90万元（占总对价 15%）作为托管金留存 18 个月，用于担保第 8 条项下的赔偿责任。</div>
+              <div class="ui-doc__text">[COMPANY_1_SHORT] 的通知联系人变更为 [PERSON_1]（[EMAIL_1]），文档里的修订作者与创建者信息已在导出前清除。</div>
+            </article>
+            <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
+              <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>名称归并</span></div>
+              <div class="ui-doc__msg" data-doc-msg>Bramwell Tooling, Inc. 在全部 9 份文件中统一替换为 [COMPANY_2]。</div>
+              <div class="ui-doc__where" data-doc-where>本地加密保存 · Argon2id + AES-256-GCM</div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="features-h">脱敏之后，文件照样能改能算</h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>保留 Office 排版公式 + 扫描 PDF / 框选截图离线烧毁</h3>
+            <p>直接处理 .docx、.xlsx、.pptx、.csv、.eml、.zip、.ofd 与 DICOM 影像；支持扫描件 PDF 与框选截屏（⌃⌥S）离线 Vision OCR 涂黑与缩略图即视预览、全 PDF 查词标黑、访达右键快速操作及 ⌘F 一键全量实体零残留扫雷。</p>
+            <div class="panel" data-fx="gradient-mesh" data-fx-seed="11" data-fx-params='{"drift":0}'>
+              <div class="stage stage--fade-br">
+                <div class="at-corner wide" style="--ax:28px;--ay:34px;--w:620px" data-ui-loop>
+                  <div class="ui ui-files" data-ui="files" data-reading="正在处理第 {n} / {total} 份">
+                    <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>已完成 4 份文件</span></div>
+                    <ul class="ui-files__grid">
+                      <li class="ui-file is-done"><span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8L18.75 7.25v14H6.25z"/><path d="M14 2.75v4.75h4.75"/></svg></span><span class="ui-file__name">股权转让协议.docx</span><span class="ui-file__kind">排版未动</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                      <li class="ui-file is-done"><span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8L18.75 7.25v14H6.25z"/><path d="M14 2.75v4.75h4.75"/></svg></span><span class="ui-file__name">FY26利润表.xlsx</span><span class="ui-file__kind">12 条公式完好</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                      <li class="ui-file is-done"><span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8L18.75 7.25v14H6.25z"/><path d="M14 2.75v4.75h4.75"/></svg></span><span class="ui-file__name">披露函附件.docx</span><span class="ui-file__kind">已清作者信息</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                      <li class="ui-file is-done"><span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8L18.75 7.25v14H6.25z"/><path d="M14 2.75v4.75h4.75"/></svg></span><span class="ui-file__name">股东名册.xlsx</span><span class="ui-file__kind">发现隐藏表</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--row card--open span-6">
+            <h3>AI 改乱了代号，也能照常换回原名</h3>
+            <p>哪怕 AI 给代号加了粗、换了括号或改了大小写，都能认出来；它顺手算出的新合计数，也会按原比例换算回去。</p>
+            <div class="panel" data-fx="gradient-mesh" data-fx-seed="22" data-fx-params='{"drift":0}'>
+              <div class="stage stage--fade-b">
+                <div class="at-corner fit" style="--fit-max:470px;--ax:28px;--ay:28px;--ay-sm:16px">
+                  <div class="ui ui-panel ui-diff" data-ui="diff-review">
+                    <div class="ui-diff__head">
+                      <span class="ui-diff__repo">对照表</span><i class="ui-diff__slash" aria-hidden="true">/</i>
+                      <span class="ui-diff__path"><b>合同修改意见还原.docx</b></span>
+                    </div>
+                    <div class="ui-diff__hunk"><span>@@ 第 8.2 条 赔偿上限 @@</span> <em class="ui-diff__sig">模糊识别</em></div>
+                    <div class="ui-diff__lines">
+                      <div class="ui-diff__ln is-del"><i>12</i><i></i><span class="ui-diff__code"><mark class="ui-diff__w">**Company 1**</mark> 预留 <mark class="ui-diff__w">100万元</mark> 托管金</span></div>
+                      <div class="ui-diff__ln is-add"><i></i><i>12</i><span class="ui-diff__code"><mark class="ui-diff__w">海川仪器科技（苏州）有限公司</mark> 预留 <mark class="ui-diff__w">200万元</mark></span></div>
+                      <div class="ui-diff__ln is-target" data-diff-target><i>13</i><i>13</i><span class="ui-diff__code">由 <mark class="ui-diff__w">Person-1</mark> 于交割前签署确认。</span></div>
+                      <div class="ui-diff__sug" data-diff-sug><div class="ui-diff__ln is-add"><i></i><i>13</i><span class="ui-diff__code">由 <mark class="ui-diff__w">赵文涛</mark> 于交割前签署确认。</span></div></div>
+                      <div class="ui-diff__thread">
+                        <div class="ui-diff__by">
+                          <span class="ui-avatar" data-tone="4">VD</span>
+                          <span class="ui-diff__name">还原检查</span>
+                          <span class="ui-spacer"></span>
+                          <span class="ui-diff__act" data-diff-act>
+                            <button class="ui-btn ui-btn--sm ui-diff__apply" type="button" tabindex="-1" data-diff-apply><span class="ui-diff__lbl">确认还原</span><i class="ui-diff__spin" aria-hidden="true"></i></button>
+                            <span class="ui-chip ui-diff__done"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.4 2.6 2.6L12 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>已还原</span>
+                          </span>
+                        </div>
+                        <div class="ui-diff__msg">已把变形代号和缩放金额换回原文。</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>财报按比例缩放，毛利率和增速不变</h3>
+          <p>整张表和配套文档共用同一个本地缩放系数。AI 照样能查勾稽、算毛利，却不知道公司的真实体量。</p>
+          <div class="panel" data-fx="gradient-mesh" data-fx-seed="33" data-fx-params='{"drift":0}'>
+            <div class="stage stage--fade-b">
+              <div class="at-right to-edge" style="--ax:28px;--ay:36px;--ay-sm:16px">
+                <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                  <div class="ui-head">
+                    <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
+                    <div class="ui-title">表格脱敏选项</div>
+                    <span class="ui-spacer"></span>
+                    <div class="ui-meta" data-tg-count>4 / 4 已开启</div>
+                  </div>
+                  <ul class="ui-toggles__list">
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">金额等比缩放（×0.4317）</span><span class="ui-tg__sub">毛利率、同比增速不变</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="金额等比缩放"><i></i></button></li>
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">跳过年份和比例数字</span><span class="ui-tg__sub">保留 2024–2026 和 62% 等数值</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="跳过年份和比例"><i></i></button></li>
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">不改写 Excel 公式</span><span class="ui-tg__sub">SUM 和比率公式照常计算</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="不改写公式"><i></i></button></li>
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">清理文档属性并提示隐藏表</span><span class="ui-tg__sub">移除作者、修订人和隐藏表风险</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="清理文档属性"><i></i></button></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card--row card--open span-6">
+          <h3>对照表本地加密，并生成 SHA-256 记录</h3>
+          <p>替换对照表用 Argon2id 和 AES-256-GCM 加密保存在本机，同时导出不含原敏感内容的脱敏记录，方便留档复核。</p>
+          <div class="panel" data-fx="gradient-mesh" data-fx-seed="44" data-fx-params='{"drift":0}'>
+            <div class="stage stage--fade-b">
+              <div class="at-rise fit" style="--fit-max:390px;--ax:max(24px, 50% - 195px);--ay:calc(100% - 210px);--ay-sm:24px">
+                <div class="ui ui-notify" data-ui="notify">
+                  <ul class="ui-notify__list" data-notify-list>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">脱敏记录已生成<time>刚刚</time></span><span class="ui-note__body">SHA-256 已写入 · 未联网</span></span><span class="ui-btn ui-btn--sm ui-note__btn">查看</span></li>
+                    <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="2">XL</span><span class="ui-note__text"><span class="ui-note__title">发现隐藏工作表<time>1分钟前</time></span><span class="ui-note__body">股东名册_内部 处于深度隐藏状态</span></span></li>
+                    <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">对照表已加密保存<time>2分钟前</time></span><span class="ui-note__body">Argon2id + AES-256-GCM · 共 18 项</span></span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section statement" id="privacy" data-moment="word-highlight" aria-label="断网运行">
+    <div class="wrap">
+      <p class="t-label">断网运行</p>
+      <p class="mo-wh__text">断掉 Wi-Fi 照常工作。VeilDesk 不需要注册账号，也不连任何服务器——合同、表格和加密对照表都只留在你自己的硬盘里，<strong>客户资料</strong>不会发往外部。</p>
+    </div>
+  </section>
+
+  <section class="section" id="pricing" style="--hm: 2" aria-labelledby="pricing-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="pricing-h">macOS 原生版现已开放 · 一次性买断</h2>
+        <p>macOS 14+ 原生 SwiftUI 版与跨平台开源 CLI 现已开放（安装只需打开 .dmg 拖入应用程序；Windows 原生版开发中，Windows 用户可先用<a class="link" href="demo-zh.html">100% 离线浏览器版</a>）。单文件基础体验免费且无需注册；买断含 1 年更新，到期后永久离线可用。</p>
+      </div>
+      <div class="grid">
+        <article class="card card--plan is-featured span-6">
+          <h3>个人版 <span class="badge">早鸟价</span></h3>
+          <p>适合律师、投行财务顾问与临床科研人员</p>
+          <div class="price"><span class="t-stat">¥149</span><span class="t-small muted">原价 ¥249 · 含 1 年更新 · 支持开票</span></div>
+          <a class="btn btn--primary" href="https://github.com/fresnelworks/VeilDesk/releases/latest">下载 macOS 安装包 (.dmg)</a>
+          <ul class="plan__list">
+            <li>整文件夹批量脱敏与访达右键快速操作（Office / PDF / 图片 / DICOM）</li>
+            <li>扫描 PDF 离线 OCR、全 PDF 查词标黑、红章/二维码自动涂黑</li>
+            <li>财报等比缩放保公式 + 临床日期平移 + Word 原生红线与匹配率核验</li>
+            <li>全局 ⌃⌥C 脱敏 / ⌃⌥S 框选截屏脱敏 / ⌃⌥E 实体速查卡 / ⌃⌥V 还原</li>
+            <li>⌘F 一键全量实体扫雷 + 应用内零联网自证卡 + PDF/SHA-256 合规证明</li>
+          </ul>
+        </article>
+
+        <article class="card card--plan span-6">
+          <h3>团队版（5 席位）</h3>
+          <p>适合律所、尽调小组、财务审计与医疗科研团队（支持对公转账与增值税发票）</p>
+          <div class="price"><span class="t-stat">¥1,199</span><span class="t-small muted">一次性买断 · 5 台电脑离线激活</span></div>
+          <a class="btn btn--secondary" href="mailto:sales@fresnelworks.com?subject=VeilDesk%20%E5%9B%A2%E9%98%9F%E7%89%88%E9%87%87%E8%B4%AD%20%2F%20Windows%20%E7%89%88%E9%A2%84%E7%BA%A6">邮件咨询团队采购 / 预约 Windows 版</a>
+          <ul class="plan__list">
+            <li>包含 5 个个人版完整授权（含团队密码本无冲突合并）</li>
+            <li>离线授权文件，内网电脑无需联网激活</li>
+            <li>一键导出/双击导入 .veildesk-profile 团队策略与词库包</li>
+            <li>结案一键安全销毁与 HIPAA 18 项合规证明留档</li>
+            <li>满 1 年后可选半价续费更新</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="--hm: 2" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="faq-h">常见问题</h2>
+          <p class="muted">关于断网验证、公式保留、买断授权以及目前支持的格式。</p>
+          <p><a class="link" href="demo-zh.html">关掉 Wi-Fi 试试浏览器版本</a></p>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item">
+            <h3>怎么确认 VeilDesk 真的不联网？</h3>
+            <p>核心脱敏引擎用 Rust 编写，零外联依赖，且默认关闭自动更新检查。点击客户端底栏「本地离线」即可查看零外网自证卡（默认外网请求 = 0，仅在你手动点击检查更新或主动开启自动检查时才会访问发行清单），并可一键复制 <code>lsof</code> 命令实时验证，或直接断掉 Wi-Fi 运行。</p>
+          </div>
+          <div class="faq__item">
+            <h3>Excel 里的公式和毛利率会被改坏吗？</h3>
+            <p>不会。VeilDesk 不会改动公式单元格，也会跳过年份（1990–2035）和比例数值，只对原始金额做等比缩放，所以汇总和毛利率都不会变。</p>
+          </div>
+          <div class="faq__item">
+            <h3>AI 把代号加粗或改了括号，还能还原吗？</h3>
+            <p>可以。还原时会自动识别加粗、大小写变化、中英文括号改动，把 AI 新算出来的合计数按原比例除回去，并高亮标出每一处替换方便核对。</p>
+          </div>
+          <div class="faq__item">
+            <h3>1 年免费更新到期后还能继续用吗？</h3>
+            <p>可以。已买断的版本永久离线可用，不会锁机或限制功能。如果一年后想升级新版本，可以按半价自愿续费更新。</p>
+          </div>
+          <div class="faq__item">
+            <h3>支持扫描版 PDF、截图和医学 DICOM 吗？</h3>
+            <p>支持！macOS 原生版内置 100% 离线的 Apple Vision OCR 与视觉烧毁引擎，支持可搜索与扫描版 PDF、剪贴板截图（⌃⌥C 直接涂黑写回）、PNG/JPG/HEIC、DICOM 医学影像、PPTX、EML、ZIP 与 OFD；同时保持零云端同步，所有数据只留在你的硬盘里。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">把客户文件留在自己电脑上</h2>
+        <p>macOS 原生版与开源 CLI 现已开放，买断早鸟 ¥149 起。可以先关掉 Wi-Fi，在浏览器里试一试。</p>
+      </div>
+      <a class="btn btn--primary btn--xl" href="https://github.com/fresnelworks/VeilDesk/releases/latest">下载 VeilDesk (.dmg)<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><img class="vd-icon" src="../assets/apps/veildesk-icon-dark.png" alt="" width="22" height="22">VeilDesk</a>
+          <p class="footer__lede">本地离线文档、财报、扫描 PDF 与临床数据脱敏工作台。</p>
+        </div>
+        <div class="span-2 start-7 footer__col">
+          <h3>产品</h3>
+          <ul>
+            <li><a href="#workbench">工作台</a></li>
+            <li><a href="#features">功能</a></li>
+            <li><a href="#pricing">定价</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>试用</h3>
+          <ul>
+            <li><a href="demo-zh.html">中文断网试用</a></li>
+            <li><a href="demo.html">English demo</a></li>
+            <li><a href="#faq">常见问题</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>FresnelWorks</h3>
+          <ul>
+            <li><a href="/zh/">全部应用</a></li>
+            <li><a href="/muxbench/zh/">MuxBench</a></li>
+            <li><a href="/aria2flow/zh/">Aria2Flow</a></li>
+            <li><a href="/veildesk/">English</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 <a href="/zh/">FresnelWorks</a> · VeilDesk</span>
+        <div class="socials"><a href="https://github.com/fresnelworks/VeilDesk">GitHub</a></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>

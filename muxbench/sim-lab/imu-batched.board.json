@@ -1,0 +1,79 @@
+{
+  "autoRespondRules" : [],
+  "ble" : {
+    "characteristics" : [],
+    "deviceNamePrefix" : ""
+  },
+  "cStructSource" : "",
+  "csvColumnsText" : "",
+  "dashboard" : {
+    "ackReasonCodes" : [],
+    "attitude" : {
+      "pitchChannel" : "pitch_deci_deg",
+      "rollChannel" : "roll_deci_deg",
+      "yawChannel" : ""
+    },
+    "controls" : [],
+    "faultChannel" : "",
+    "gauges" : [
+      {
+        "channel" : "rpm",
+        "decimalPlaces" : 0,
+        "id" : "b_rpm",
+        "maxValue" : 3600,
+        "minValue" : 0,
+        "title" : "Sample Stream A",
+        "unit" : ""
+      },
+      {
+        "channel" : "iq_ma",
+        "decimalPlaces" : 0,
+        "id" : "b_iq",
+        "maxValue" : 2500,
+        "minValue" : 0,
+        "title" : "Sample Stream B",
+        "unit" : ""
+      }
+    ],
+    "modeChannel" : "",
+    "showAttitudeCard" : true
+  },
+  "dbcSource" : "",
+  "decoderEndian" : "little",
+  "mathChannels" : [],
+  "modbus" : {
+    "floatWordOrder" : "ABCD",
+    "quantity" : 8,
+    "registers" : [],
+    "startAddress" : 0,
+    "transport" : "Modbus RTU",
+    "unitID" : 1
+  },
+  "name" : "BLE Batched Sensor Node",
+  "parserMode" : "Batched",
+  "plottedFieldNames" : [
+    "rpm",
+    "iq_ma"
+  ],
+  "quickCommands" : [],
+  "rightAxisChannels" : [],
+  "scopeSplitLanes" : false,
+  "scopeWindowSeconds" : 6,
+  "uart" : {
+    "autoReconnect" : false,
+    "baudRate" : 115200,
+    "flowControl" : "none",
+    "framing" : {
+      "checksum" : "none",
+      "headerHex" : "AA 55",
+      "idleTimeoutMs" : 15,
+      "lengthFieldBytes" : 1,
+      "lengthFieldOffset" : 2,
+      "lengthIsTotalPacketSize" : false,
+      "mode" : "newline"
+    },
+    "lineCoding" : "8N1",
+    "match" : {}
+  },
+  "version" : 2
+}

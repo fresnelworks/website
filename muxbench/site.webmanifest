@@ -1,0 +1,16 @@
+{
+  "name": "MuxBench",
+  "short_name": "MuxBench",
+  "description": "Native macOS 14+ hardware telemetry workbench and VT100 serial terminal for Apple Silicon.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090b0f",
+  "theme_color": "#090b0f",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

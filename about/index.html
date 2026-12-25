@@ -1,83 +1,85 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<title>About FresnelWorks: native desktop software studio</title>
-<meta name="description" content="About FresnelWorks, an independent studio building native, local-first macOS and Windows desktop software.">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0d14">
-<link rel="canonical" href="https://fresnelworks.com/about/">
-<meta name="site-kind" content="software">
-<meta name="page-type" content="software">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/system.css">
-<link rel="stylesheet" href="../assets/layout/layout.css">
-<link rel="stylesheet" href="../assets/subpage.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0c0e">
+  <title>About FresnelWorks — Native Desktop Software Studio</title>
+  <meta name="description" content="About FresnelWorks, an independent studio building native, local-first macOS and Windows desktop tools.">
+  <link rel="canonical" href="https://fresnelworks.com/about/">
+  <link rel="alternate" hreflang="en" href="https://fresnelworks.com/about/">
+  <link rel="alternate" hreflang="zh-CN" href="https://fresnelworks.com/about/zh/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/precision.css">
 </head>
 <body>
-<header class="nav">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="../">
-      <svg class="fw-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/>
-        <polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/>
-        <polygon points="12,43 24,43 24,50 17,56 12,56" fill="currentColor"/>
-        <polygon points="45,27 52,27 45,36 38,36" fill="#d97706"/>
-      </svg>
-      FresnelWorks
-    </a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="../muxbench/">MuxBench</a></div>
-      <div class="nav__item"><a class="nav__link" href="../veildesk/">VeilDesk</a></div>
-      <div class="nav__item"><a class="nav__link" href="../aria2flow/">Aria2Flow</a></div>
-      <div class="nav__item"><a class="nav__link" href="https://license.fresnelworks.com/manage">Licenses</a></div>
-    </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="../#apps">Download apps</a>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand-group">
+        <a class="brand-link" href="/">
+          <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/>
+            <polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/>
+            <polygon points="12,43 24,43 24,50 17,56 12,56" fill="currentColor"/>
+            <polygon points="45,27 52,27 45,36 38,36" fill="#e57a2e"/>
+          </svg>
+          <span>FresnelWorks</span>
+        </a>
+      </div>
+      <nav class="nav-links" aria-label="Main">
+        <a class="nav-link" href="/muxbench/">MuxBench</a>
+        <a class="nav-link" href="/veildesk/">VeilDesk</a>
+        <a class="nav-link" href="/aria2flow/">Aria2Flow</a>
+        <a class="nav-link" href="https://license.fresnelworks.com/manage">Licenses</a>
+        <a class="nav-link" href="/about/" aria-current="page">About</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="lang-pill" href="/about/zh/" hreflang="zh-CN">中文</a>
+        <a class="btn btn--primary btn--sm nav-cta-desktop" href="/#apps">Explore Apps</a>
+      </div>
     </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-</header>
+  </header>
 
-<main id="top" class="sub-main">
-  <div class="wrap">
-    <article class="about-prose">
-      <h1>About FresnelWorks</h1>
-      <p>Named after the stepped optical lens that concentrates scattered light into a focused beam, FresnelWorks is an independent software studio building native desktop tools for macOS and Windows.</p>
+  <main class="hero-sec">
+    <div class="container">
+      <article class="prose-shell">
+        <div>
+          <div class="status-pill"><span class="status-dot"></span><span>FresnelWorks Studio</span></div>
+          <h1 class="hero-h1">Focused native software for local work.</h1>
+        </div>
+        <p>Named after the stepped optical lens that concentrates scattered light into a focused beam, FresnelWorks is an independent studio building fast, local-first desktop tools for macOS and Windows.</p>
 
-      <h2>How the software is built</h2>
-      <ul>
-        <li><strong>Native toolchains:</strong> Swift, SwiftUI, Metal, Rust, and WinUI for fast startup, low memory overhead, and standard desktop ergonomics.</li>
-        <li><strong>Local by default:</strong> Firmware captures, legal documents, and downloads remain on your disk. Air-gapped Ed25519 licensing and zero-network modes are standard features.</li>
-        <li><strong>Shared infrastructure:</strong> All three apps share <code>FresnelKit</code>, one Apple Developer ID notarization pipeline, and a single Homebrew tap at <code>fresnelworks/tap</code>.</li>
-        <li><strong>Direct distribution:</strong> One-time licenses for <a href="../muxbench/">MuxBench</a> and <a href="../veildesk/">VeilDesk</a>, alongside open-source utilities such as <a href="../aria2flow/">Aria2Flow</a> under GNU GPL v3.0.</li>
-      </ul>
+        <h2>Principles</h2>
+        <ul>
+          <li><strong>Native toolchains:</strong> Swift, SwiftUI, Metal, Rust, and WinUI for instant startup, low memory overhead, and authentic platform ergonomics.</li>
+          <li><strong>Local by default:</strong> Hardware captures, legal documents, and downloads remain on your disk—never uploaded behind your back.</li>
+          <li><strong>Fair direct distribution:</strong> One-time offline licenses for <a href="/muxbench/">MuxBench</a> and <a href="/veildesk/">VeilDesk</a>, alongside open-source utilities such as <a href="/aria2flow/">Aria2Flow</a> under GNU GPL v3.0.</li>
+        </ul>
 
-      <h2>Support and licensing</h2>
-      <p>General support: <a href="mailto:hi@fresnelworks.com"><code>hi@fresnelworks.com</code></a><br>
-      Team &amp; commercial licensing: <a href="mailto:sales@fresnelworks.com"><code>sales@fresnelworks.com</code></a><br>
-      Seat management and offline certificates: <a href="https://license.fresnelworks.com/manage"><code>license.fresnelworks.com</code></a></p>
-    </article>
-  </div>
-</main>
+        <h2>Contact &amp; Licensing</h2>
+        <p>
+          General support: <a href="mailto:hi@fresnelworks.com">hi@fresnelworks.com</a><br>
+          Team &amp; commercial licensing: <a href="mailto:sales@fresnelworks.com">sales@fresnelworks.com</a><br>
+          Seat management &amp; air-gapped activation: <a href="https://license.fresnelworks.com/manage">license.fresnelworks.com</a>
+        </p>
+      </article>
+    </div>
+  </main>
 
-<footer class="sub-footer">
-  <div class="wrap sub-footer__bar">
-    <span>&copy; 2026 FresnelWorks</span>
-    <nav class="sub-footer__nav" aria-label="Footer">
-      <a href="../">Apps</a>
-      <a href="https://github.com/fresnelworks">GitHub</a>
-      <a href="mailto:hi@fresnelworks.com">Email support</a>
-    </nav>
-  </div>
-</footer>
-<script type="module" src="../assets/system.js"></script>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;padding-top:0;border-top:0">
+        <span>&copy; 2026 FresnelWorks</span>
+        <div class="footer-bottom__links">
+          <a href="/about/zh/" hreflang="zh-CN">简体中文</a>
+          <span>&middot;</span>
+          <a href="/">Apps</a>
+          <span>&middot;</span>
+          <a href="https://github.com/fresnelworks">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

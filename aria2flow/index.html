@@ -1,139 +1,215 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<title>Aria2Flow: native macOS aria2 client · FresnelWorks</title>
-<meta name="description" content="Open-source SwiftUI macOS client for local and remote HTTPS/WSS aria2 servers with menu bar speed monitoring and BitTorrent controls. GNU GPL v3.0.">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Aria2Flow: native macOS aria2 client · FresnelWorks">
-<meta property="og:description" content="Open-source SwiftUI macOS client for local and remote HTTPS/WSS aria2 servers.">
-<meta property="og:image" content="../assets/apps/aria2flow-full.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0d14">
-<link rel="canonical" href="https://fresnelworks.com/aria2flow/">
-<meta name="site-kind" content="software">
-<meta name="page-type" content="software">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/system.css">
-<link rel="stylesheet" href="../assets/ui/cards.css">
-<link rel="stylesheet" href="../assets/motion/motion.css">
-<link rel="stylesheet" href="../assets/layout/layout.css">
-<link rel="stylesheet" href="../assets/subpage.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0c0e">
+  <title>Aria2Flow — Native macOS Client for Local &amp; Remote aria2 · FresnelWorks</title>
+  <meta name="description" content="Open-source Swift 6 & SwiftUI macOS client for local and remote HTTPS/WSS aria2 servers with menu bar speed telemetry and BitTorrent controls. GNU GPL v3.0.">
+  <link rel="canonical" href="https://fresnelworks.com/aria2flow/">
+  <link rel="alternate" hreflang="en" href="https://fresnelworks.com/aria2flow/">
+  <link rel="alternate" hreflang="zh-CN" href="https://fresnelworks.com/aria2flow/zh/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aria2Flow — Native macOS aria2 Client · FresnelWorks">
+  <meta property="og:image" content="https://fresnelworks.com/assets/apps/aria2flow-full.jpg">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/precision.css">
 </head>
 <body>
-<header class="nav">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="../">
-      <svg class="fw-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/>
-        <polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/>
-        <polygon points="12,43 24,43 24,50 17,56 12,56" fill="currentColor"/>
-        <polygon points="45,27 52,27 45,36 38,36" fill="#d97706"/>
-      </svg>
-      FresnelWorks
-    </a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="../#apps">All apps</a></div>
-      <div class="nav__item"><a class="nav__link" href="https://github.com/fresnelworks/Aria2Flow">GitHub</a></div>
-      <div class="nav__item"><a class="nav__link" href="../about/">About</a></div>
-    </nav>
-    <div class="nav__actions">
-      <a class="btn btn--primary" href="https://github.com/fresnelworks/Aria2Flow/releases/latest">Download macOS DMG</a>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand-group">
+        <a class="brand-crumb" href="/">
+          <svg width="16" height="16" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/>
+            <polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/>
+            <polygon points="12,43 24,43 24,50 17,56 12,56" fill="currentColor"/>
+            <polygon points="45,27 52,27 45,36 38,36" fill="#e57a2e"/>
+          </svg>
+          <span>FresnelWorks</span>
+        </a>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <a class="brand-link" href="/aria2flow/">
+          <img src="/assets/apps/aria2flow-icon.png" alt="" width="20" height="20" style="border-radius:5px">
+          <span>Aria2Flow</span>
+          <span class="brand-badge">GPL v3</span>
+        </a>
+      </div>
+
+      <nav class="nav-links" aria-label="Main">
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#install">Install</a>
+        <a class="nav-link" href="https://github.com/fresnelworks/Aria2Flow">GitHub</a>
+        <a class="nav-link" href="/about/">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="lang-pill" href="/aria2flow/zh/" hreflang="zh-CN">中文</a>
+        <a class="btn btn--primary btn--sm nav-cta-desktop" href="https://github.com/fresnelworks/Aria2Flow/releases/latest">Download DMG</a>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-label="Toggle Menu">
+          <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
     </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
-      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-</header>
+    <div class="mobile-drawer" data-mobile-drawer hidden>
+      <nav aria-label="Mobile Navigation">
+        <a class="nav-link" href="/">FresnelWorks Home</a>
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#install">Install</a>
+        <a class="nav-link" href="https://github.com/fresnelworks/Aria2Flow">GitHub</a>
+      </nav>
+    </div>
+  </header>
 
-<main id="top" class="sub-main">
-  <div class="wrap">
-    <section class="sub-hero" aria-labelledby="aria-h">
-      <div>
-        <div class="sub-hero__head">
-          <img class="sub-hero__icon" src="../assets/apps/aria2flow-icon.png" alt="Aria2Flow macOS app icon" width="56" height="56" fetchpriority="high">
+  <main id="top">
+    <section class="hero-sec">
+      <div class="container">
+        <div class="hero-grid">
           <div>
-            <h1 id="aria-h">Aria2Flow</h1>
-            <p class="sub-hero__meta">macOS 14+ · Free &amp; Open Source (GNU GPL v3.0)</p>
+            <div class="status-pill">
+              <span class="status-dot"></span>
+              <span>Open Source · GNU GPL v3.0</span>
+              <span style="color:var(--faint)" aria-hidden="true">·</span>
+              <span style="color:var(--muted)">macOS 14+ Universal</span>
+            </div>
+            <h1 class="hero-h1">A clean native macOS client for local and remote aria2.</h1>
+            <p class="hero-lead">
+              Manage a bundled local aria2c daemon or connect to NAS and VPS instances over HTTPS/WSS with Keychain-stored secrets, menu bar throughput, and BitTorrent file trees.
+            </p>
+            <div class="btn-row hero-actions">
+              <a class="btn btn--primary" href="https://github.com/fresnelworks/Aria2Flow/releases/latest">Download macOS DMG &rarr;</a>
+              <a class="btn btn--secondary" href="https://github.com/fresnelworks/Aria2Flow">View Source on GitHub</a>
+            </div>
+          </div>
+
+          <aside class="ledger" aria-label="Aria2Flow Specs">
+            <div class="ledger__bar">
+              <span>Aria2Flow</span>
+              <strong>Swift 6 · SwiftUI</strong>
+            </div>
+            <div class="ledger__list">
+              <div class="ledger__kv"><span>Architecture</span><span>Universal (arm64 + x86_64)</span></div>
+              <div class="ledger__kv"><span>Transport</span><span>Local aria2c · HTTPS · WSS</span></div>
+              <div class="ledger__kv"><span>Security</span><span>Keychain RPC · TLS Pinning</span></div>
+              <div class="ledger__kv"><span>License</span><span>Free &amp; Open Source (GPL v3)</span></div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="showcase" data-showcase>
+          <div class="showcase__bar">
+            <div class="showcase__caption">
+              <strong data-showcase-title>Full Workspace</strong>
+              <span style="margin:0 6px;color:var(--faint)">—</span>
+              <span data-showcase-desc>Multi-server sidebar, transfer inspector, and real-time speed graph</span>
+            </div>
+            <div class="showcase__controls">
+              <div class="seg" role="tablist" aria-label="View Mode">
+                <button class="seg__btn" type="button" role="tab" aria-selected="true"
+                  data-slide-btn
+                  data-title="Full Workspace"
+                  data-desc="Multi-server sidebar, transfer inspector, and real-time speed graph">Full Mode</button>
+                <button class="seg__btn" type="button" role="tab" aria-selected="false"
+                  data-slide-btn
+                  data-title="Compact Monitor"
+                  data-desc="Focused single-column queue and menu bar companion mode">Compact Mode</button>
+              </div>
+            </div>
+          </div>
+          <div class="showcase__stage">
+            <div class="showcase__slide" data-slide-panel>
+              <img src="/assets/apps/aria2flow-full.jpg" alt="Aria2Flow full workspace mode on macOS" width="1600" height="977" fetchpriority="high">
+            </div>
+            <div class="showcase__slide" data-slide-panel hidden>
+              <img src="/assets/apps/aria2flow-minimal.jpg" alt="Aria2Flow compact download monitor mode on macOS" width="788" height="672" loading="lazy" style="object-fit:contain;background:#0d0f13;padding:24px;">
+            </div>
           </div>
         </div>
-        <p class="lead">Native Swift 6 and SwiftUI client for local and remote HTTPS/WSS aria2 servers, with menu bar speed telemetry, BitTorrent file trees, and Sparkle 2 updates.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="https://github.com/fresnelworks/Aria2Flow/releases/latest">Download macOS DMG</a>
-          <a class="btn btn--secondary" href="https://github.com/fresnelworks/Aria2Flow">View source</a>
+      </div>
+    </section>
+
+    <section class="sec" id="features">
+      <div class="container">
+        <div class="sec__head">
+          <div>
+            <div class="sec__kicker"><i></i><span>Capabilities</span></div>
+            <h2 class="sec__h2">Built for local Mac and NAS aria2 workflows</h2>
+          </div>
+        </div>
+        <div class="feat-grid">
+          <div class="panel-box">
+            <h3>Local daemon &amp; remote HTTPS/WSS</h3>
+            <p>Launch a bundled local aria2c instance with zero setup, or switch seamlessly across remote NAS and server profiles with Keychain-protected RPC tokens and optional TLS certificate pinning.</p>
+          </div>
+          <div class="panel-box">
+            <h3>Menu bar speed &amp; compact mode</h3>
+            <p>Track live upload and download rates directly in the macOS menu bar with Dock progress badges, magnet link capture, and a distraction-free compact window.</p>
+          </div>
+          <div class="panel-box">
+            <h3>BitTorrent file tree &amp; NAS mapping</h3>
+            <p>Pick individual files inside nested torrent hierarchies, inspect piece bitfields, stop seeding automatically at 100%, and open remote NAS downloads straight in Finder.</p>
+          </div>
+          <div class="panel-box">
+            <h3>Native macOS engineering</h3>
+            <p>Written in Swift 6 and SwiftUI with Sparkle 2 updates, Apple Developer ID notarization, and zero Electron overhead.</p>
+          </div>
         </div>
       </div>
-      <div class="sub-shot">
-        <img src="../assets/apps/aria2flow-full.jpg" alt="Aria2Flow macOS download manager window showing active transfers and server list" width="1600" height="977" fetchpriority="high">
-      </div>
     </section>
 
-    <section class="sub-section" aria-labelledby="feat-h">
-      <h2 id="feat-h">Built for local and NAS aria2 workflows</h2>
-      <div class="feat-grid">
-        <article class="feat-card">
-          <h3>Local and remote HTTPS/WSS</h3>
-          <p>Run a bundled local aria2c daemon or connect to NAS and VPS instances over TLS with Keychain-stored RPC secrets and optional certificate pinning.</p>
-        </article>
-        <article class="feat-card">
-          <h3>Menu bar and minimal window</h3>
-          <p>Monitor live download and upload throughput from the macOS menu bar with Dock progress badges and instant magnet or .torrent link handling.</p>
-        </article>
-        <article class="feat-card">
-          <h3>BitTorrent file control</h3>
-          <p>Select individual files in nested torrent trees, inspect piece bitfields, map remote NAS mount paths to Finder, and stop seeding at completion.</p>
-        </article>
-        <article class="feat-card">
-          <h3>Signed universal binary</h3>
-          <p>Built for Apple Silicon and Intel Macs, notarized with Apple Developer ID, and distributed via GitHub Releases and Homebrew Cask.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="sub-section" aria-labelledby="brew-h">
-      <h2 id="brew-h">Install with Homebrew</h2>
-      <pre class="cmd-box" role="region" aria-labelledby="brew-h" tabindex="0"><code>brew install --cask fresnelworks/tap/aria2flow</code></pre>
-    </section>
-
-    <section class="sub-section" aria-labelledby="more-h">
-      <h2 id="more-h">Also by FresnelWorks</h2>
-      <div class="sibling-grid">
-        <a class="sibling-card" href="../muxbench/">
-          <img src="../assets/apps/muxbench-icon.png" alt="MuxBench icon" width="44" height="44" loading="lazy">
-          <div>
-            <h3>MuxBench</h3>
-            <p>Native hardware telemetry workbench for UART, BLE, CAN/DBC, Modbus, and Metal FFT on macOS.</p>
+    <section class="sec" id="install">
+      <div class="container">
+        <div class="two-col">
+          <div class="panel-box">
+            <h3>Install via Homebrew</h3>
+            <p>Install the signed Universal macOS binary from FresnelWorks Homebrew Tap.</p>
+            <div class="code-shell">
+              <button class="copy-btn" type="button" data-copy-target="a2-brew" data-copied-label="Copied">Copy</button>
+<pre id="a2-brew" style="margin:0">brew install --cask fresnelworks/tap/aria2flow</pre>
+            </div>
           </div>
-        </a>
-        <a class="sibling-card" href="../veildesk/">
-          <img src="../assets/apps/veildesk-icon-dark.png" alt="VeilDesk icon" width="44" height="44" loading="lazy">
-          <div>
-            <h3>VeilDesk</h3>
-            <p>Zero-network reversible Word, Excel, PDF, and screenshot redaction workbench for AI review.</p>
+
+          <div class="panel-box">
+            <h3>Also by FresnelWorks</h3>
+            <div class="portal-links">
+              <a class="portal-row" href="/muxbench/">
+                <div style="display:flex;align-items:center;gap:10px">
+                  <img src="/assets/apps/muxbench-icon.png" alt="" width="24" height="24" style="border-radius:6px">
+                  <div><strong>MuxBench</strong><span>Hardware telemetry workbench for macOS</span></div>
+                </div>
+                <span style="color:var(--primary)">&rarr;</span>
+              </a>
+              <a class="portal-row" href="/veildesk/">
+                <div style="display:flex;align-items:center;gap:10px">
+                  <img src="/assets/apps/veildesk-icon-dark.png" alt="" width="24" height="24" style="border-radius:6px">
+                  <div><strong>VeilDesk</strong><span>Zero-network Office &amp; PDF redaction</span></div>
+                </div>
+                <span style="color:var(--cyan)">&rarr;</span>
+              </a>
+            </div>
           </div>
-        </a>
+        </div>
       </div>
     </section>
-  </div>
-</main>
+  </main>
 
-<footer class="sub-footer">
-  <div class="wrap sub-footer__bar">
-    <span>&copy; 2026 FresnelWorks · Aria2Flow (GNU GPL v3.0)</span>
-    <nav class="sub-footer__nav" aria-label="Footer">
-      <a href="../">FresnelWorks</a>
-      <a href="https://github.com/fresnelworks/Aria2Flow/releases">Changelog</a>
-      <a href="https://github.com/fresnelworks/Aria2Flow/issues">Issues</a>
-      <a href="mailto:hi@fresnelworks.com">Email support</a>
-    </nav>
-  </div>
-</footer>
-<script type="module" src="../assets/system.js"></script>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;padding-top:0;border-top:0">
+        <span>&copy; 2026 <a href="/" style="color:var(--ink)">FresnelWorks</a> &middot; Aria2Flow (GNU GPL v3.0)</span>
+        <div class="footer-bottom__links">
+          <a href="/aria2flow/zh/" hreflang="zh-CN">简体中文</a>
+          <span>&middot;</span>
+          <a href="https://github.com/fresnelworks/Aria2Flow/releases">Releases</a>
+          <span>&middot;</span>
+          <a href="https://github.com/fresnelworks/Aria2Flow/issues">Issues</a>
+          <span>&middot;</span>
+          <a href="mailto:hi@fresnelworks.com">Support</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/studio.js" defer></script>
 </body>
 </html>

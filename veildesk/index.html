@@ -1,52 +1,195 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-motion>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="tonal" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<title>VeilDesk: zero-network reversible document redaction · FresnelWorks</title>
-<meta name="description" content="Zero-network reversible Word, Excel, PowerPoint, PDF, DICOM, and screenshot redaction workbench for legal, M&A, medical, and finance AI workflows on macOS, Windows, and CLI.">
+<title>VeilDesk — Offline Office, PDF, Screenshot &amp; Clinical Redaction Workbench</title>
+<meta name="description" content="Zero-network redaction and fuzzy AI restoration for Word, Excel, PowerPoint, scanned PDFs (offline Vision OCR), screenshots, and DICOMs. Native macOS app &amp; open CLI.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="VeilDesk: zero-network reversible document redaction · FresnelWorks">
-<meta property="og:description" content="Scrub confidential entities locally, share safely with AI, and restore edits back into formatted Office files offline.">
+<meta property="og:title" content="VeilDesk — Offline Office, PDF, Screenshot &amp; Clinical Redaction Workbench">
+<meta property="og:description" content="Scrub Office docs, scanned PDFs, screenshots &amp; DICOMs locally with zero network calls, proportional Excel scaling, and native Word Track Changes restoration.">
+<meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a0d14">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0c0e">
 <link rel="canonical" href="https://fresnelworks.com/veildesk/">
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/system.css">
-<link rel="stylesheet" href="../assets/ui/cards.css">
-<link rel="stylesheet" href="../assets/motion/motion.css">
-<link rel="stylesheet" href="../assets/layout/layout.css">
-<link rel="stylesheet" href="../assets/subpage.css">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wdth,wght@85..100,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  color-scheme: dark;
+  --p-bg: #0b0c0e; --p-surface: #121316; --p-ink: #f2f3f5; --p-muted: #969ba6;
+  --p-accent: #4bb4de; --p-accent-ink: #0b0c0e; --p-action: #4bb4de; --p-action-ink: #0b0c0e;
+  --p-inv-bg: #f2f3f5; --p-inv-surface: #e4e6ea; --p-inv-ink: #0b0c0e; --p-inv-muted: #545862;
+  --p-inv-accent: #0b0c0e; --p-inv-accent-ink: #f2f3f5; --p-inv-action: #0b0c0e; --p-inv-action-ink: #f2f3f5;
+  --ground-bg: #121316; --ground-surface: #181a1f; --ground-ink: #f2f3f5; --ground-muted: #969ba6; --ground-accent: #4bb4de;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 600;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.035em;
+  --ly-scale: 0.92;
+}
+body {
+  background-image:
+    radial-gradient(960px 420px at 50% -10%, rgba(255, 255, 255, 0.032), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 100% 100%, 56px 56px, 56px 56px;
+}
+.fw-crumb { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); text-decoration: none; margin-right: 4px; }
+.fw-crumb:hover { color: var(--ink); }
+.fw-crumb-sep { color: rgba(255,255,255,0.22); margin-right: 4px; }
+.vd-icon { width: 22px; height: 22px; border-radius: 5px; display: block; object-fit: contain; }
+footer.footer--statement { background: #0e1013 !important; color: #f2f3f5 !important; --bg: #0e1013; --ink: #f2f3f5; --muted: #969ba6; --line: rgba(255,255,255,0.09); --action: #4bb4de; --action-ink: #0b0c0e; }
+/* VeilDesk redaction tokens like [COMPANY_1] are real product output, not template placeholders */
+[data-placeholder] { outline: none !important; }
+.hero__window { background: radial-gradient(80% 70% at 50% 0%, rgba(75, 180, 222, 0.14), transparent 70%), #121316 !important; border: 1px solid rgba(255, 255, 255, 0.09); }
+.panel { background: #0f1115 !important; border: 1px solid rgba(255, 255, 255, 0.08); }
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/doc/fragment.css">
+<link rel="stylesheet" href="assets/ui/files/fragment.css">
+<link rel="stylesheet" href="assets/ui/diff-review/fragment.css">
+<link rel="stylesheet" href="assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<style>
+  /* Hero readability and centered alignment */
+  .hero--centred h1 { margin-inline: auto; }
+  .hero--centred .hero__lead { color: var(--ink); }
+  .hero__window { background: linear-gradient(160deg, #e7dfd1 0%, #d8ccb8 52%, #cbbca4 100%); }
+  .vd-win { width: min(880px, calc(100% - 48px)); margin: 24px auto 0; background: #14161a; color: #eceef0; border-radius: 10px; border: 1px solid rgb(255 255 255 / .12); box-shadow: 0 24px 60px -24px rgb(0 0 0 / .45); overflow: hidden; font: 400 13px/1.45 var(--font-text); text-align: left; }
+  .vd-win__bar { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-bottom: 1px solid rgb(255 255 255 / .08); color: #9ea3aa; font-size: 12px; }
+  .vd-win__dots { display: inline-flex; gap: 6px; }
+  .vd-win__dots i { width: 9px; height: 9px; border-radius: 50%; background: rgb(255 255 255 / .18); display: block; }
+  .vd-win__bar b { color: #f4f5f6; font-weight: 500; }
+  .vd-win__bar .sp { flex: 1; }
+  .vd-win__badge { padding: 2px 8px; border-radius: 4px; background: rgb(26 75 224 / .32); color: #c7d9ff; font-family: var(--font-mono); font-size: 11px; }
+  .vd-win__body { display: grid; grid-template-columns: 230px 1fr; }
+  .vd-vault { border-right: 1px solid rgb(255 255 255 / .08); padding: 10px 12px; display: grid; align-content: start; gap: 6px; }
+  .vd-vault__hd { font-size: 11px; color: #9ea3aa; padding: 0 4px 2px; }
+  .vd-vault__row { display: grid; gap: 1px; padding: 6px 8px; border-radius: 6px; background: rgb(255 255 255 / .05); }
+  .vd-vault__row.is-on { background: rgb(26 75 224 / .2); }
+  .vd-vault__tok { font-family: var(--font-mono); font-size: 11px; color: #9dc0ff; }
+  .vd-vault__orig { font-size: 12px; color: #eceef0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vd-flow { padding: 12px 16px; display: grid; align-content: start; gap: 8px; }
+  .vd-line { padding: 9px 11px; border-radius: 6px; background: rgb(255 255 255 / .06); color: #e2e5e9; font-family: var(--font-mono); font-size: 12px; }
+  .vd-line--out { background: #1e232c; border: 1px solid rgb(255 255 255 / .1); }
+  .vd-line mark { background: rgb(26 75 224 / .38); color: #e3edff; padding: 1px 4px; border-radius: 3px; }
+  .vd-acts { display: flex; gap: 8px; }
+  .vd-acts span { height: 26px; padding: 0 10px; border-radius: 5px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 500; background: #f2f2f0; color: #111111; }
+  .vd-acts span + span { background: rgb(255 255 255 / .12); color: #eceef0; }
+  @media (max-width: 639px) {
+    .vd-win { width: calc(100% - 24px); margin-top: 16px; }
+    .vd-win__body { grid-template-columns: 1fr; }
+    .vd-vault, .vd-win__bar .sp ~ span { display: none; }
+  }
+  @media (max-width: 399px) {
+    .nav:not(.is-open) .nav__actions .btn { padding-inline: 10px; font-size: 13px; }
+  }
+
+  /* App-frame recipe (sections-library.md) */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel, .app > .app__pane > .ui-doc { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+
+  /* Feature 2x2 panels & pricing/faq rhythm */
+  #features .panel { --p-h: 292px; }
+  .faq-audit { margin-top: var(--s-5); padding: 18px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); display: grid; gap: 10px; font-size: 13px; }
+  .faq-audit__row { display: flex; justify-content: space-between; gap: 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .faq-audit__row:first-child { padding-top: 0; border-top: 0; }
+  .faq-audit code { font-family: var(--font-mono); font-size: 12px; color: var(--ink); }
+
+  /* Footer statement alignment */
+  .footer--statement { padding-inline: 0; }
+  .footer .nav__logo .mark--initial { width: 22px; height: 22px; font-size: 13px; }
+
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #features .panel { --p-h: 248px; }
+    #pricing { --h: 2; }
+  }
+  @media (max-width: 639px) {
+    #features .panel { --p-h: 172px; }
+    #features .stage { --fade-h: 40px; }
+    #pricing .card--plan { padding: 20px; }
+    .faq-audit { margin-top: var(--s-3); padding: 12px; gap: 6px; }
+    .faq-audit__row:nth-child(n+3) { display: none; }
+    #faq .faq__item { padding-block: 10px; }
+  }
+</style>
 </head>
 <body>
-<header class="nav">
+<!-- type: software
+     deal: hero centred, palette white-link-blue (paper-white sheet and contract-ink blue fit legal contracts and Excel schedules), type plex, radius sharp, ground sand, nav nav-centre, footer footer-statement, close close-type (user requested avoiding giant footer wordmark), rhythm space, buttons tonal, mark initial
+     moments: word-highlight (#privacy)
+     voice: technical-dry (copy-registers.md 2) -->
+
+<header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="../">
-      <svg class="fw-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/>
-        <polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/>
-        <polygon points="12,43 24,43 24,50 17,56 12,56" fill="currentColor"/>
-        <polygon points="45,27 52,27 45,36 38,36" fill="#d97706"/>
-      </svg>
-      FresnelWorks
-    </a>
+    <span style="display:inline-flex;align-items:center;"><a class="fw-crumb" href="/"><svg width="16" height="16" viewBox="0 0 64 64" fill="none" aria-hidden="true"><polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/><polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/><polygon points="12,43 24,43 24,50 17,56 12,56" fill="currentColor"/><polygon points="45,27 52,27 45,36 38,36" fill="#e57a2e"/></svg><span>FresnelWorks</span></a><span class="fw-crumb-sep" aria-hidden="true">/</span><a class="nav__logo" href="#top"><img class="vd-icon" src="../assets/apps/veildesk-icon-dark.png" alt="" width="22" height="22">VeilDesk</a></span>
     <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="../#apps">All apps</a></div>
-      <div class="nav__item"><a class="nav__link" href="#capabilities">Capabilities</a></div>
-      <div class="nav__item"><a class="nav__link" href="#cli">CLI &amp; Install</a></div>
-      <div class="nav__item"><a class="nav__link" href="demo.html">Browser Demo</a></div>
-      <div class="nav__item"><a class="nav__link" href="../about/">About</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="#workbench">Workbench <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Scrub</p>
+              <a href="#features">Keep styles and formulas<span>Edit .docx and .xlsx directly</span></a>
+              <a href="#features">Scale financials<span>Hide scale, keep ratios</span></a>
+              <a href="#features">Group company aliases<span>Match full and short names</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Restore</p>
+              <a href="#features">Match altered tags<span>Fix bold or stripped tags</span></a>
+              <a href="#privacy">Works offline<span>No servers, no accounts</span></a>
+              <a href="demo.html">Browser demo<span>Try it with Wi-Fi off</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#features">Features</a></div>
+      <div class="nav__item"><a class="nav__link" href="#pricing">Pricing</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
+      <div class="nav__item"><a class="nav__link" href="demo.html">Demo</a></div>
+      <div class="nav__item"><a class="nav__link" href="/veildesk/zh">中文</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="nav__link" href="https://license.fresnelworks.com/manage?product=veildesk">Seats</a>
-      <a class="btn btn--primary" href="https://github.com/fresnelworks/VeilDesk/releases/latest">Download macOS DMG</a>
+      <a class="btn btn--primary" href="#pricing">Download VeilDesk</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -54,112 +197,371 @@
   </div>
 </header>
 
-<main id="top" class="sub-main">
-  <div class="wrap">
-    <section class="sub-hero" aria-labelledby="veil-h">
-      <div>
-        <div class="sub-hero__head">
-          <img class="sub-hero__icon" src="../assets/apps/veildesk-icon-dark.png" alt="VeilDesk app icon" width="56" height="56" fetchpriority="high">
-          <div>
-            <h1 id="veil-h">VeilDesk</h1>
-            <p class="sub-hero__meta">macOS 14+, Windows 11 &amp; Open CLI · Zero outbound network</p>
-          </div>
-        </div>
-        <p class="lead">Reversible document, spreadsheet, PDF, and screenshot redaction for legal, M&amp;A, medical, and finance teams. Scrub client entities and deal amounts locally, run external AI review safely, and restore edits into formatted Office files with native Word Track Changes.</p>
+<main id="top">
+  <!-- Screen 1: Hero (centred) -->
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <a class="pill" href="demo.html"><span>Native macOS 14+ &amp; Open CLI · 100% Offline</span><span class="muted">Try browser demo</span></a>
+        <h1 id="hero-h">Offline Office, PDF &amp; Clinical Redaction</h1>
+        <p class="hero__lead">Replace client entities, scale Excel figures without breaking formulas, visually burn out scanned PDFs, region screenshots (⌃⌥S) &amp; DICOMs via offline OCR, sweep every entity for 0 residuals, and restore Claude or ChatGPT edits back into Word with native Track Changes.</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="https://github.com/fresnelworks/VeilDesk/releases/latest">Download macOS DMG</a>
-          <a class="btn btn--secondary" href="demo.html">Open offline browser demo</a>
+          <a class="btn btn--primary" href="https://github.com/fresnelworks/VeilDesk/releases/latest">Download macOS (.dmg)</a>
+          <a class="btn btn--secondary" href="demo.html">Offline Browser Demo (Windows OK)</a>
         </div>
       </div>
-      <div class="sub-shot">
-        <div class="veil-stage" role="img" aria-label="VeilDesk local Rust engine showing tokenized Series B SPA document, Argon2id vault mapping, and SHA-256 audit check">
-          <div class="veil-stage__bar">
-            <span>VeilDesk · Local Rust Engine (veildesk-core)</span>
-            <span class="veil-stage__tag">0 OUTBOUND BYTES</span>
+      <div class="hero__window frame" data-visual role="img" aria-label="VeilDesk desktop window scrubbing a Share Purchase Agreement and restoring AI redlines locally">
+        <div class="ly-piece vd-win" aria-hidden="true">
+          <div class="vd-win__bar">
+            <span class="vd-win__dots"><i></i><i></i><i></i></span>
+            <span><b>Series_B_SPA.docx</b> · FY26_PnL.xlsx</span>
+            <span class="sp"></span>
+            <span class="vd-win__badge">OFFLINE · ×0.4317</span>
           </div>
-          <div class="veil-stage__line">Source: <b>Meridian Robotics Inc.</b> indemnity cap <b>$1,860,000</b> · close <b>2026-04-15</b></div>
-          <div class="veil-stage__line">Scrubbed for AI: <span class="veil-stage__tok">(COMPANY_1)</span> indemnity cap <span class="veil-stage__tok">$802,962</span> · close <span class="veil-stage__tok">2026-06-02</span></div>
-          <div class="veil-stage__line">Restored into .docx: <span class="veil-stage__ok">Meridian Robotics Inc.</span> cap <span class="veil-stage__ok">$1,860,000</span> + native Track Changes</div>
-          <div class="veil-stage__line">Vault: Argon2id + AES-256-GCM · Audit manifest SHA-256 verified on local disk</div>
+          <div class="vd-win__body">
+            <div class="vd-vault">
+              <div class="vd-vault__hd">Local Vault (Encrypted)</div>
+              <div class="vd-vault__row is-on"><span class="vd-vault__tok">[COMPANY_1]</span><span class="vd-vault__orig">Bramwell Tooling, Inc.</span></div>
+              <div class="vd-vault__row"><span class="vd-vault__tok">[PERSON_1]</span><span class="vd-vault__orig">Hannah Brooks</span></div>
+              <div class="vd-vault__row"><span class="vd-vault__tok">×0.4317</span><span class="vd-vault__orig">$12,400,000 → $5,353,080</span></div>
+            </div>
+            <div class="vd-flow">
+              <div class="vd-line">AI reply: **Company 1** escrow cap at <mark>$802,962.00</mark> (15% of <mark>$5,353,080.00</mark>), signed by Person-1.</div>
+              <div class="vd-line vd-line--out">Restored .docx: <mark>Bramwell Tooling, Inc.</mark> escrow cap at <mark>$1,860,000.00</mark> (15% of <mark>$12,400,000.00</mark>), signed by <mark>Hannah Brooks</mark>.</div>
+              <div class="vd-acts"><span>Export .docx</span><span>Export SHA-256 log</span></div>
+            </div>
+          </div>
         </div>
       </div>
-    </section>
+    </div></div>
+  </section>
 
-    <section class="sub-section" id="capabilities" aria-labelledby="cap-h">
-      <h2 id="cap-h">Built for reversible offline compliance workflows</h2>
-      <div class="feat-grid">
-        <article class="feat-card">
-          <h3>Reversible OOXML &amp; live Excel formulas</h3>
-          <p>Scrubs .docx, .docm, .xlsx, .xlsm, and .pptx while preserving comments, tracked changes, styles, and proportional financial scaling across Excel formulas.</p>
+  <!-- Screen 2: App Frame (one full desktop workbench window across .wrap) -->
+  <section class="section" id="workbench" aria-labelledby="workbench-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 id="workbench-h" class="span-5">Check every replacement before you paste</h2>
+        <div class="span-6 start-7 stack-4">
+          <p>Drop a deal folder into VeilDesk to review matched names, merge company aliases, and check scaled figures before sending text to Claude or ChatGPT.</p>
+          <p><a class="link" href="demo.html">Open the offline browser demo</a></p>
+        </div>
+      </div>
+      <div class="ui app fill" role="img" aria-label="VeilDesk workbench listing data-room Office documents beside a highlighted contract clause with replacement review notes" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-open="Queued" data-work="Scanning" data-done="Scrubbed">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">Vault <i>/</i> <b>Series B Data Room</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Filter</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on">Files<em>9</em></span>
+                <span class="ui-win__nav">Names<em>18</em></span>
+                <span class="ui-win__nav">Scaled<em>24</em></span>
+                <span class="ui-win__nav">Metadata<em>7</em></span>
+                <span class="ui-win__label">Rules</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Legal</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Finance</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>File</span><span>Changes</span><span>State</span><span>Meta</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">W</span><span class="ui-win__who">SPA_Draft_v4.docx</span><span class="ui-win__sub">14 names · 6 scaled</span><span class="ui-win__st is-done" data-st>Scrubbed</span><span class="ui-win__age">3</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">X</span><span class="ui-win__who">FY26_PnL_Model.xlsx</span><span class="ui-win__sub">18 cells · 12 formulas</span><span class="ui-win__st is-done" data-st>Scrubbed</span><span class="ui-win__age">2</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">W</span><span class="ui-win__who">Escrow_Schedule.docx</span><span class="ui-win__sub">9 names · 4 scaled</span><span class="ui-win__st is-you" data-st>Review</span><span class="ui-win__age">2</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">X</span><span class="ui-win__who">CapTable_Hidden.xlsx</span><span class="ui-win__sub">1 hidden sheet flagged</span><span class="ui-win__st is-you" data-st>Flagged</span><span class="ui-win__age">4</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">W</span><span class="ui-win__who">Disclosure_Letter.docx</span><span class="ui-win__sub">11 names · EN + ZH</span><span class="ui-win__st is-done" data-st>Scrubbed</span><span class="ui-win__age">1</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">W</span><span class="ui-win__who">Board_Consent.docx</span><span class="ui-win__sub">5 signatories masked</span><span class="ui-win__st is-done" data-st>Scrubbed</span><span class="ui-win__age">2</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">X</span><span class="ui-win__who">Customer_Cohort.xlsx</span><span class="ui-win__sub">22 accounts · 8 formulas</span><span class="ui-win__st is-done" data-st>Scrubbed</span><span class="ui-win__age">1</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">W</span><span class="ui-win__who">IP_Assignment.docx</span><span class="ui-win__sub">4 assignors · 2 patents</span><span class="ui-win__st is-done" data-st>Scrubbed</span><span class="ui-win__age">1</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">M</span><span class="ui-win__who">Redaction_Log.md</span><span class="ui-win__sub">SHA-256 · 0 network</span><span class="ui-win__st is-done" data-st>Verified</span><span class="ui-win__age">0</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-doc" data-ui="doc">
+            <article class="ui-doc__page">
+              <div class="ui-doc__label">SPA_Draft_v4.docx · Section 2.3</div>
+              <div class="ui-doc__title">Purchase Price and Escrow Holdback</div>
+              <div class="ui-doc__text">At closing, <mark class="ui-doc__mark is-on">[COMPANY_2]</mark> shall remit <mark class="ui-doc__mark" data-kind="Scaled ×0.4317" data-msg="Original $12,400,000.00 scaled proportionally. 15% holdback ratio stays exact." data-where="Local Vault · Key #4">$5,353,080.00</mark> to the designated account of <mark class="ui-doc__mark" data-kind="Alias group" data-msg="Grouped Bramwell Tooling, Inc. and Bramwell Tooling under one tag." data-where="Alias match · 6 hits">[COMPANY_1]</mark>.</div>
+              <div class="ui-doc__text">An escrow amount of $802,962.00 (15.0% of aggregate consideration) shall remain held for 18 months to cover indemnification claims under Section 8.</div>
+              <div class="ui-doc__text">Authorized notices for [COMPANY_1_SHORT] shall be delivered to [PERSON_1] at [EMAIL_1] with Word revision author tags stripped prior to export.</div>
+              <div class="ui-doc__text">All financial schedules in FY26_PnL_Model.xlsx retain live SUM and gross-margin formulas so external review checks arithmetic without exposing real revenue scale.</div>
+            </article>
+            <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
+              <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>Alias group</span></div>
+              <div class="ui-doc__msg" data-doc-msg>Garrison Freight LLC mapped to [COMPANY_2] across 9 files.</div>
+              <div class="ui-doc__where" data-doc-where>Local Vault · Argon2id + AES-256-GCM</div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screens 3-4: 2x2 Features (g2) -->
+  <section class="section g2" id="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="features-h">Built for editable Word and Excel files</h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Office Styles &amp; Formulas + Scanned PDF / Screenshot Burn-In</h3>
+            <p>Edits .docx, .xlsx, .pptx, .csv, .eml, .zip, and DICOM files directly — plus offline Vision OCR for scanned PDFs and region screenshots (⌃⌥S) with instant thumbnail preview, PDF find-and-redact, Finder Quick Actions, and 1-click full-entity residual sweep.</p>
+            <div class="panel" data-fx="gradient-mesh" data-fx-seed="11" data-fx-params='{"drift":0}'>
+              <div class="stage stage--fade-br">
+                <div class="at-corner wide" style="--ax:28px;--ay:34px;--w:620px" data-ui-loop>
+                  <div class="ui ui-files" data-ui="files" data-reading="Scrubbing {n} of {total}">
+                    <div class="ui-files__status"><span class="ui-dot"></span><span data-files-status>4 Office files scrubbed</span></div>
+                    <ul class="ui-files__grid">
+                      <li class="ui-file is-done"><span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8L18.75 7.25v14H6.25z"/><path d="M14 2.75v4.75h4.75M9 12.5h6.5M9 15.5h6.5"/></svg></span><span class="ui-file__name">SPA_Draft_v4.docx</span><span class="ui-file__kind">Styles kept</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                      <li class="ui-file is-done"><span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8L18.75 7.25v14H6.25z"/><path d="M14 2.75v4.75h4.75M9 12.5h6.5M9 15.5h6.5"/></svg></span><span class="ui-file__name">FY26_PnL.xlsx</span><span class="ui-file__kind">12 formulas</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                      <li class="ui-file is-done"><span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8L18.75 7.25v14H6.25z"/><path d="M14 2.75v4.75h4.75M9 12.5h6.5M9 15.5h6.5"/></svg></span><span class="ui-file__name">Escrow_Terms.docx</span><span class="ui-file__kind">Meta stripped</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                      <li class="ui-file is-done"><span class="ui-file__icon"><svg class="ui-file__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.25 2.75h8L18.75 7.25v14H6.25z"/><path d="M14 2.75v4.75h4.75M9 12.5h6.5M9 15.5h6.5"/></svg></span><span class="ui-file__name">CapTable.xlsx</span><span class="ui-file__kind">Hidden sheet</span><span class="ui-file__bar"><i></i></span><span class="ui-file__check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card card--row card--open span-6">
+            <h3>Restores altered Word and Excel tags</h3>
+            <p>Catches bolded, lowercase, or bracket-stripped tags and rescales new subtotals the AI writes, highlighting each change.</p>
+            <div class="panel" data-fx="gradient-mesh" data-fx-seed="22" data-fx-params='{"drift":0}'>
+              <div class="stage stage--fade-b">
+                <div class="at-corner fit" style="--fit-max:470px;--ax:28px;--ay:28px;--ay-sm:16px">
+                  <div class="ui ui-panel ui-diff" data-ui="diff-review">
+                    <div class="ui-diff__head">
+                      <span class="ui-diff__repo">Vault</span><i class="ui-diff__slash" aria-hidden="true">/</i>
+                      <span class="ui-diff__path"><b>Restore_Clause_8.docx</b></span>
+                      <span class="ui-spacer"></span>
+                      <span class="ui-diff__stat"><b class="is-add"><span class="ui-diff__was">+4</span><span class="ui-diff__now">+4</span></b></span>
+                    </div>
+                    <div class="ui-diff__hunk"><span>@@ Section 8.2 Indemnity @@</span> <em class="ui-diff__sig">Flexible match</em></div>
+                    <div class="ui-diff__lines">
+                      <div class="ui-diff__ln is-del"><i>12</i><i></i><span class="ui-diff__code"><mark class="ui-diff__w">**Company 1**</mark> cap at <mark class="ui-diff__w">$802,962</mark></span></div>
+                      <div class="ui-diff__ln is-add"><i></i><i>12</i><span class="ui-diff__code"><mark class="ui-diff__w">Bramwell Tooling, Inc.</mark> cap at <mark class="ui-diff__w">$1,860,000</mark></span></div>
+                      <div class="ui-diff__ln is-target" data-diff-target><i>13</i><i>13</i><span class="ui-diff__code">Notice to <mark class="ui-diff__w">person-1</mark> within 5 days.</span></div>
+                      <div class="ui-diff__sug" data-diff-sug><div class="ui-diff__ln is-add"><i></i><i>13</i><span class="ui-diff__code">Notice to <mark class="ui-diff__w">Hannah Brooks</mark> within 5 days.</span></div></div>
+                      <div class="ui-diff__thread">
+                        <div class="ui-diff__by">
+                          <span class="ui-avatar" data-tone="4">VD</span>
+                          <span class="ui-diff__name">Restore check</span>
+                          <span class="ui-spacer"></span>
+                          <span class="ui-diff__act" data-diff-act>
+                            <button class="ui-btn ui-btn--sm ui-diff__apply" type="button" tabindex="-1" data-diff-apply><span class="ui-diff__lbl">Restore</span><i class="ui-diff__spin" aria-hidden="true"></i></button>
+                            <span class="ui-chip ui-diff__done"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.4 2.6 2.6L12 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Restored</span>
+                          </span>
+                        </div>
+                        <div class="ui-diff__msg">Matched <code>person-1</code> to <code>[PERSON_1]</code> and inverted <code>×0.4317</code>.</div>
+                      </div>
+                      <div class="ui-diff__ln"><i>14</i><i>14</i><span class="ui-diff__code">Word numbering and styles unchanged.</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Scales Excel numbers with exact ratios</h3>
+          <p>Multiplies currency cells by one local factor so margins and growth rates stay right while real revenue stays private.</p>
+          <div class="panel" data-fx="gradient-mesh" data-fx-seed="33" data-fx-params='{"drift":0}'>
+            <div class="stage stage--fade-b">
+              <div class="at-right to-edge" style="--ax:28px;--ay:36px;--ay-sm:16px">
+                <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                  <div class="ui-head">
+                    <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13 4v3.6c0 3-2.1 5.4-5 6.6-2.9-1.2-5-3.6-5-6.6V4z"/><path d="m5.8 8 1.6 1.6 3-3.2"/></svg>
+                    <div class="ui-title">Workbook scrub rules</div>
+                    <span class="ui-spacer"></span>
+                    <div class="ui-meta" data-tg-count>4 of 4 on</div>
+                  </div>
+                  <ul class="ui-toggles__list">
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Proportional scaling (×0.4317)</span><span class="ui-tg__sub">Keeps gross margin and YoY % exact</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Proportional scaling"><i></i></button></li>
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Skip years and small ratios</span><span class="ui-tg__sub">Leaves 2024–2026 and 0.60 untouched</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Skip years and ratios"><i></i></button></li>
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Keep live Excel formulas</span><span class="ui-tg__sub">Never overwrites SUM or margin cells</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Keep live Excel formulas"><i></i></button></li>
+                    <li class="ui-tg"><span class="ui-tg__text"><span class="ui-tg__label">Strip author info and flag hidden tabs</span><span class="ui-tg__sub">Clears doc properties and hidden sheets</span></span><button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Strip metadata"><i></i></button></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
         </article>
-        <article class="feat-card">
-          <h3>True PDF glyph removal &amp; OCR redaction</h3>
-          <p>Permanently strips underlying PDF text glyphs rather than drawing black overlays, plus local OCR bounding-box redaction for scanned PDFs, screenshots, and DICOMs.</p>
-        </article>
-        <article class="feat-card">
-          <h3>Argon2id + AES-256-GCM local vault</h3>
-          <p>Token mappings, bilingual EN/ZH company alias groups, and date-shift offsets live strictly inside an encrypted local vault file under your passphrase.</p>
-        </article>
-        <article class="feat-card">
-          <h3>Zero network sockets on launch</h3>
-          <p>VeilDesk opens zero network connections at startup. Sparkle updates initialize lazily only when you opt in or run Check for Updates manually.</p>
+
+        <article class="card card--row card--open span-6">
+          <h3>Saves encrypted vaults and SHA-256 logs</h3>
+          <p>Encrypts project lookup tables with Argon2id and AES-256-GCM on disk and writes a SHA-256 record you can hand to compliance.</p>
+          <div class="panel" data-fx="gradient-mesh" data-fx-seed="44" data-fx-params='{"drift":0}'>
+            <div class="stage stage--fade-b">
+              <div class="at-rise fit" style="--fit-max:390px;--ax:max(24px, 50% - 195px);--ay:calc(100% - 210px);--ay-sm:24px">
+                <div class="ui ui-notify" data-ui="notify">
+                  <ul class="ui-notify__list" data-notify-list>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Redaction log saved<time>now</time></span><span class="ui-note__body">SHA-256 recorded · zero network calls</span></span><span class="ui-btn ui-btn--sm ui-note__btn">View</span></li>
+                    <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="2">XL</span><span class="ui-note__text"><span class="ui-note__title">Hidden sheet flagged<time>1m</time></span><span class="ui-note__body">CapTable_Internal marked veryHidden</span></span></li>
+                    <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Vault encrypted on disk<time>2m</time></span><span class="ui-note__body">Argon2id + AES-256-GCM · 18 names</span></span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
         </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="sub-section" id="pricing" aria-labelledby="fmt-h">
-      <h2 id="fmt-h">Supported formats and licensing</h2>
-      <dl class="spec-table">
-        <div class="spec-row"><dt>Office &amp; Docs</dt><dd>.docx, .docm, .xlsx, .xlsm, .pptx, .csv, .tsv, .md, .txt, .eml, .zip, .ofd</dd></div>
-        <div class="spec-row"><dt>Visual &amp; Clinical</dt><dd>.pdf (searchable &amp; scanned OCR), .dcm (DICOM), .png, .jpg, .tiff, .heic</dd></div>
-        <div class="spec-row"><dt>Clients</dt><dd>Native macOS SwiftUI + AppKit, Native Windows 11 WinUI 3, auditable Rust CLI (veildesk-cli)</dd></div>
-        <div class="spec-row"><dt>Licensing</dt><dd>One-time offline Ed25519 certificate via <a href="https://license.fresnelworks.com/offline?product=veildesk" style="color:var(--action)">license.fresnelworks.com/offline</a> · Team &amp; Windows inquiries: <a href="mailto:sales@fresnelworks.com?subject=VeilDesk%20License" style="color:var(--action)">sales@fresnelworks.com</a></dd></div>
-      </dl>
-    </section>
-
-    <section class="sub-section" id="cli" aria-labelledby="cli-h">
-      <h2 id="cli-h">Install and open-core CLI</h2>
-      <pre class="cmd-box" role="region" aria-labelledby="cli-h" tabindex="0"><code># Install signed macOS app via Homebrew
-brew install --cask fresnelworks/tap/veildesk
-
-# Scrub and restore documents locally with veildesk-cli
-veildesk scrub input.docx -o clean.docx -v case.veildesk-vault -p "passphrase" --audit-md audit.md
-veildesk rehydrate ai_reply.md -o restored.md -v case.veildesk-vault -p "passphrase" --scale-unseen</code></pre>
-    </section>
-
-    <section class="sub-section" aria-labelledby="more-h">
-      <h2 id="more-h">Also by FresnelWorks</h2>
-      <div class="sibling-grid">
-        <a class="sibling-card" href="../muxbench/">
-          <img src="../assets/apps/muxbench-icon.png" alt="MuxBench icon" width="44" height="44" loading="lazy">
-          <div>
-            <h3>MuxBench</h3>
-            <p>Native hardware telemetry workbench for UART, BLE, CAN/DBC, Modbus, and Metal FFT on macOS.</p>
-          </div>
-        </a>
-        <a class="sibling-card" href="../aria2flow/">
-          <img src="../assets/apps/aria2flow-icon.png" alt="Aria2Flow icon" width="44" height="44" loading="lazy">
-          <div>
-            <h3>Aria2Flow</h3>
-            <p>Open-source SwiftUI macOS client for local and remote HTTPS/WSS aria2 servers (GNU GPL v3.0).</p>
-          </div>
-        </a>
+  <!-- Screen 5: Pricing (two equal-height plan cards under section-head) -->
+  <section class="section" id="pricing" style="--hm: 2" aria-labelledby="pricing-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="pricing-h">One-time pricing · Native macOS &amp; CLI</h2>
+        <p>Native macOS 14+ DMG installer and open-source CLI are available now (Windows WinUI 3 client in development — Windows users can start immediately with the <a class="link" href="demo.html">100% offline browser workbench</a>). Paid licenses include 1 year of updates and run offline forever.</p>
       </div>
-    </section>
-  </div>
+      <div class="grid">
+        <article class="card card--plan is-featured span-6">
+          <h3>Personal</h3>
+          <p>For lawyers, M&amp;A analysts, clinicians, and finance teams</p>
+          <div class="price"><span class="t-stat">$49</span><span class="t-small muted">Early bird ($69 after launch) · 1 year of updates</span></div>
+          <a class="btn btn--primary" href="https://github.com/fresnelworks/VeilDesk/releases/latest">Download macOS (.dmg)</a>
+          <ul class="plan__list">
+            <li>Whole-folder batch scrub &amp; Finder Quick Action (.docx, .xlsx, .pptx, .pdf, images, DICOM)</li>
+            <li>Offline Vision OCR, PDF find &amp; redact, red-seal &amp; QR auto-masking</li>
+            <li>Proportional Excel scaling, HIPAA date-shifting &amp; Word Track Changes</li>
+            <li>Customizable hotkeys: ⌃⌥C scrub, ⌃⌥S region capture, ⌃⌥E codebook peek, ⌃⌥V restore</li>
+            <li>1-click full-entity residual sweep + Zero-Network Trust Card + PDF/SHA-256 certificates</li>
+          </ul>
+        </article>
+
+        <article class="card card--plan span-6">
+          <h3>Team (5 seats)</h3>
+          <p>For law firms, legal ops, deal teams, and IRB research cohorts (invoices &amp; PO supported)</p>
+          <div class="price"><span class="t-stat">$249</span><span class="t-small muted">One-time · 5 offline seats</span></div>
+          <a class="btn btn--secondary" href="mailto:sales@fresnelworks.com?subject=VeilDesk%20Team%20License%20%2F%20Windows%20Waitlist">Email for Team License / Windows Waitlist</a>
+          <ul class="plan__list">
+            <li>Everything in Personal for 5 offline machines + vault merge</li>
+            <li>Offline license file with zero activation pings</li>
+            <li>Shareable .veildesk-profile team strategy, glossary &amp; prompt bundles</li>
+            <li>Compliant one-click matter shredding &amp; HIPAA 18 attestation</li>
+            <li>Optional 50% update renewal after year 1</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen 6: Dealt scroll moment (word-highlight) -->
+  <section class="section statement" id="privacy" data-moment="word-highlight" aria-label="Offline by design">
+    <div class="wrap">
+      <p class="t-label">Zero network</p>
+      <p class="mo-wh__text">Turn off Wi-Fi and VeilDesk keeps working. Every Word agreement, Excel workbook, and encrypted lookup table stays on disk so <strong>client files</strong> never leave your machine.</p>
+    </div>
+  </section>
+
+  <!-- Screen 7: FAQ (open answers + compact offline attestation visual in left column) -->
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="faq-h">Questions</h2>
+          <p>Details on offline verification, Excel formulas, licensing, and supported file types.</p>
+          <p><a class="link" href="demo.html">Test it with Wi-Fi off</a></p>
+          <div class="faq-audit" data-visual role="img" aria-label="VeilDesk offline build summary showing zero network libraries and Argon2id AES-256-GCM encryption">
+            <div class="faq-audit__row"><span>Network libraries</span><code>0 (offline build)</code></div>
+            <div class="faq-audit__row"><span>Vault encryption</span><code>Argon2id + AES-256-GCM</code></div>
+            <div class="faq-audit__row"><span>Platforms</span><code>macOS 14+ · CLI (Win WIP)</code></div>
+            <div class="faq-audit__row"><span>Formats</span><code>DOCX·XLSX·PPTX·PDF·DCM·IMG</code></div>
+            <div class="faq-audit__row"><span>Audit record</span><code>SHA-256 input &amp; output</code></div>
+            <div class="faq-audit__row"><span>Open-source CLI</span><code>veildesk-cli (MIT)</code></div>
+          </div>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item">
+            <h3>Does VeilDesk ever connect to the internet?</h3>
+            <p>No by default. The Rust redaction core compiles with zero external network libraries and automatic update checks are off by default. Click “Offline” in the bottom bar to inspect the live Zero-Network Trust Card (showing 0 outbound requests unless you manually check for updates or opt in) plus a 1-click <code>lsof</code> command.</p>
+          </div>
+          <div class="faq__item">
+            <h3>How does financial scaling work in Excel?</h3>
+            <p>VeilDesk multiplies raw currency cells by one local factor while skipping calendar years, small ratios, and formulas so every SUM and margin cell still computes.</p>
+          </div>
+          <div class="faq__item">
+            <h3>What if Claude or ChatGPT alters a tag?</h3>
+            <p>Restore matching handles bold formatting, dropped brackets, and case changes, divides new AI-written totals back by your factor, and highlights each change for review.</p>
+          </div>
+          <div class="faq__item">
+            <h3>What happens after 1 year of updates?</h3>
+            <p>Your version keeps running offline forever with no lockout. If you want newer releases later, you can renew updates at half price.</p>
+          </div>
+          <div class="faq__item">
+            <h3>Does VeilDesk support scanned PDFs, screenshots, or cloud sync?</h3>
+            <p>Yes to scanned PDFs and screenshots — no to cloud sync. The native macOS app includes 100% offline Apple Vision OCR, visual PDF burn-in, auto QR/red-seal masking, clipboard screenshot redaction (⌃⌥C), and DICOM de-identification, while keeping zero cloud storage.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer class="sub-footer">
-  <div class="wrap sub-footer__bar">
-    <span>&copy; 2026 FresnelWorks · VeilDesk</span>
-    <nav class="sub-footer__nav" aria-label="Footer">
-      <a href="../">FresnelWorks</a>
-      <a href="demo.html">Offline demo</a>
-      <a href="https://license.fresnelworks.com/manage?product=veildesk">Seat manager</a>
-      <a href="mailto:sales@fresnelworks.com">Sales &amp; team licenses</a>
-    </nav>
+<!-- Screen 8: Closing + Footer (footer-statement + close-type) -->
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Keep client files on your machine</h2>
+        <p>Native macOS app &amp; open CLI available now (from $49 one-time). Try the offline browser demo before buying.</p>
+      </div>
+      <a class="btn btn--primary btn--xl" href="https://github.com/fresnelworks/VeilDesk/releases">Download VeilDesk<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><img class="vd-icon" src="../assets/apps/veildesk-icon-dark.png" alt="" width="22" height="22">VeilDesk</a>
+          <p class="footer__lede">Zero-network Office, PDF, screenshot &amp; clinical redaction workbench.</p>
+        </div>
+        <div class="span-2 start-7 footer__col">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="#workbench">Workbench</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Try</h3>
+          <ul>
+            <li><a href="demo.html">Browser demo</a></li>
+            <li><a href="demo-zh.html">中文演示</a></li>
+            <li><a href="#faq">Questions</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>FresnelWorks</h3>
+          <ul>
+            <li><a href="/">All Apps</a></li>
+            <li><a href="/muxbench/">MuxBench</a></li>
+            <li><a href="/aria2flow/">Aria2Flow</a></li>
+            <li><a href="/veildesk/zh">简体中文</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 <a href="/">FresnelWorks</a> · VeilDesk</span>
+        <div class="socials"><a href="https://github.com/fresnelworks/VeilDesk">GitHub</a></div>
+      </div>
+    </div>
   </div>
 </footer>
-<script type="module" src="../assets/system.js"></script>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 </body>
 </html>

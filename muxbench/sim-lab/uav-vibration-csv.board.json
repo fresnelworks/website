@@ -1,0 +1,115 @@
+{
+  "autoRespondRules" : [
+
+  ],
+  "ble" : {
+    "characteristics" : [
+
+    ],
+    "deviceNamePrefix" : ""
+  },
+  "cStructSource" : "",
+  "csvColumnsText" : "acc_z_mg,imu_temp_c,gyro_noise_mdps,vbat_v,roll_deg,pitch_deg,yaw_deg",
+  "dashboard" : {
+    "ackReasonCodes" : [
+
+    ],
+    "attitude" : {
+      "pitchChannel" : "pitch_deg",
+      "rollChannel" : "roll_deg",
+      "yawChannel" : "yaw_deg"
+    },
+    "controls" : [
+
+    ],
+    "faultChannel" : "",
+    "gauges" : [
+      {
+        "channel" : "acc_z_mg",
+        "decimalPlaces" : 0,
+        "id" : "uav_az",
+        "maxValue" : 3600,
+        "minValue" : 0,
+        "title" : "Z-Axis Vibration",
+        "unit" : "mg"
+      },
+      {
+        "channel" : "gyro_noise_mdps",
+        "decimalPlaces" : 0,
+        "id" : "uav_gn",
+        "maxValue" : 2500,
+        "minValue" : 0,
+        "title" : "Gyro Ripple",
+        "unit" : "mdps"
+      },
+      {
+        "channel" : "vbat_v",
+        "decimalPlaces" : 1,
+        "id" : "uav_vb",
+        "maxValue" : 30,
+        "minValue" : 0,
+        "title" : "Flight Pack",
+        "unit" : "V"
+      },
+      {
+        "channel" : "imu_temp_c",
+        "decimalPlaces" : 1,
+        "id" : "uav_tc",
+        "maxValue" : 85,
+        "minValue" : 0,
+        "title" : "IMU Temp",
+        "unit" : "°C"
+      }
+    ],
+    "modeChannel" : "",
+    "showAttitudeCard" : true
+  },
+  "dbcSource" : "",
+  "decoderEndian" : "little",
+  "mathChannels" : [
+
+  ],
+  "modbus" : {
+    "floatWordOrder" : "ABCD",
+    "quantity" : 8,
+    "registers" : [
+
+    ],
+    "startAddress" : 0,
+    "transport" : "Modbus RTU",
+    "unitID" : 1
+  },
+  "name" : "UAV 6-DoF Vibration Lab",
+  "parserMode" : "CSV Plot",
+  "plottedFieldNames" : [
+    "acc_z_mg",
+    "gyro_noise_mdps"
+  ],
+  "quickCommands" : [
+
+  ],
+  "rightAxisChannels" : [
+
+  ],
+  "scopeSplitLanes" : false,
+  "scopeWindowSeconds" : 6,
+  "uart" : {
+    "autoReconnect" : false,
+    "baudRate" : 921600,
+    "flowControl" : "none",
+    "framing" : {
+      "checksum" : "none",
+      "headerHex" : "AA 55",
+      "idleTimeoutMs" : 15,
+      "lengthFieldBytes" : 1,
+      "lengthFieldOffset" : 2,
+      "lengthIsTotalPacketSize" : false,
+      "mode" : "newline"
+    },
+    "lineCoding" : "8N1",
+    "match" : {
+
+    }
+  },
+  "version" : 2
+}

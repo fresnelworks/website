@@ -1,0 +1,64 @@
+{
+  "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+  "photos": [
+    {
+      "file": "photo-f126863690-960.jpg",
+      "files": [
+        "photo-f126863690-500.jpg",
+        "photo-f126863690-960.jpg"
+      ],
+      "id": "f126863690",
+      "alt": "Keysight InfiniiVision DSOX 4024A and digital multimeter and power supply in laboratory use",
+      "by": "Radarvector",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Keysight_InfiniiVision_DSOX_4024A_and_digital_multimeter_and_power_supply_in_laboratory_use.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "file": "photo-f176622840.jpg",
+      "files": [
+        "photo-f176622840-500.jpg",
+        "photo-f176622840-960.jpg",
+        "photo-f176622840.jpg"
+      ],
+      "id": "f176622840",
+      "alt": "NiceNano ProMicro nRF52 back P1089960",
+      "by": "-stk",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:NiceNano_ProMicro_nRF52_back_P1089960.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "file": "photo-f69306462.jpg",
+      "files": [
+        "photo-f69306462-500.jpg",
+        "photo-f69306462-960.jpg",
+        "photo-f69306462.jpg"
+      ],
+      "id": "f69306462",
+      "alt": "Quadcopter camera drone in flight",
+      "by": "Josh Sorenson",
+      "licence": "CC0",
+      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Quadcopter_camera_drone_in_flight.jpg",
+      "source": "Wikimedia Commons"
+    },
+    {
+      "file": "photo-f132339799.jpg",
+      "files": [
+        "photo-f132339799-500.jpg",
+        "photo-f132339799-960.jpg",
+        "photo-f132339799.jpg"
+      ],
+      "id": "f132339799",
+      "alt": "Reinraum BBS Automation Blaichach",
+      "by": "Clemenspool",
+      "licence": "CC0",
+      "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Reinraum_BBS_Automation_Blaichach.jpg",
+      "source": "Wikimedia Commons"
+    }
+  ]
+}

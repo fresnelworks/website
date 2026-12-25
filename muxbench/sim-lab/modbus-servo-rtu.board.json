@@ -1,0 +1,142 @@
+{
+  "autoRespondRules" : [
+
+  ],
+  "ble" : {
+    "characteristics" : [
+
+    ],
+    "deviceNamePrefix" : ""
+  },
+  "cStructSource" : "",
+  "csvColumnsText" : "",
+  "dashboard" : {
+    "ackReasonCodes" : [
+
+    ],
+    "attitude" : {
+      "pitchChannel" : "",
+      "rollChannel" : "",
+      "yawChannel" : ""
+    },
+    "controls" : [
+
+    ],
+    "faultChannel" : "",
+    "gauges" : [
+
+    ],
+    "modeChannel" : "",
+    "showAttitudeCard" : false
+  },
+  "dbcSource" : "",
+  "decoderEndian" : "little",
+  "mathChannels" : [
+
+  ],
+  "modbus" : {
+    "floatWordOrder" : "ABCD",
+    "quantity" : 8,
+    "registers" : [
+      {
+        "address" : 0,
+        "name" : "Target Speed",
+        "scale" : 1,
+        "signed" : false,
+        "unit" : "RPM",
+        "writable" : true
+      },
+      {
+        "address" : 1,
+        "name" : "Measured Speed",
+        "scale" : 1,
+        "signed" : false,
+        "unit" : "RPM",
+        "writable" : false
+      },
+      {
+        "address" : 2,
+        "name" : "Q-Axis Current",
+        "scale" : 1,
+        "signed" : true,
+        "unit" : "mA",
+        "writable" : false
+      },
+      {
+        "address" : 3,
+        "name" : "DC Bus Voltage",
+        "scale" : 0.1,
+        "signed" : false,
+        "unit" : "V",
+        "writable" : false
+      },
+      {
+        "address" : 4,
+        "name" : "MOSFET Temp",
+        "scale" : 0.1,
+        "signed" : true,
+        "unit" : "°C",
+        "writable" : false
+      },
+      {
+        "address" : 5,
+        "name" : "Closed-Loop Enable",
+        "scale" : 1,
+        "signed" : false,
+        "unit" : "",
+        "writable" : true
+      },
+      {
+        "address" : 6,
+        "name" : "Fault Register",
+        "scale" : 1,
+        "signed" : false,
+        "unit" : "",
+        "writable" : true
+      },
+      {
+        "address" : 7,
+        "name" : "Velocity Kp",
+        "scale" : 0.01,
+        "signed" : false,
+        "unit" : "",
+        "writable" : true
+      }
+    ],
+    "startAddress" : 0,
+    "transport" : "Modbus RTU",
+    "unitID" : 1
+  },
+  "name" : "Modbus RTU Servo Drive",
+  "parserMode" : "Key=Value",
+  "plottedFieldNames" : [
+
+  ],
+  "quickCommands" : [
+
+  ],
+  "rightAxisChannels" : [
+
+  ],
+  "scopeSplitLanes" : false,
+  "scopeWindowSeconds" : 6,
+  "uart" : {
+    "autoReconnect" : false,
+    "baudRate" : 115200,
+    "flowControl" : "none",
+    "framing" : {
+      "checksum" : "none",
+      "headerHex" : "AA 55",
+      "idleTimeoutMs" : 15,
+      "lengthFieldBytes" : 1,
+      "lengthFieldOffset" : 2,
+      "lengthIsTotalPacketSize" : false,
+      "mode" : "idle_timeout"
+    },
+    "lineCoding" : "8E1",
+    "match" : {
+
+    }
+  },
+  "version" : 2
+}

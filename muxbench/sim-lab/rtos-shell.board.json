@@ -1,0 +1,126 @@
+{
+  "autoRespondRules" : [
+
+  ],
+  "ble" : {
+    "characteristics" : [
+
+    ],
+    "deviceNamePrefix" : ""
+  },
+  "cStructSource" : "",
+  "csvColumnsText" : "",
+  "dashboard" : {
+    "ackReasonCodes" : [
+
+    ],
+    "attitude" : {
+      "pitchChannel" : "",
+      "rollChannel" : "",
+      "yawChannel" : ""
+    },
+    "controls" : [
+
+    ],
+    "faultChannel" : "",
+    "gauges" : [
+
+    ],
+    "modeChannel" : "",
+    "showAttitudeCard" : false
+  },
+  "dbcSource" : "",
+  "decoderEndian" : "little",
+  "mathChannels" : [
+
+  ],
+  "modbus" : {
+    "floatWordOrder" : "ABCD",
+    "quantity" : 8,
+    "registers" : [
+
+    ],
+    "startAddress" : 0,
+    "transport" : "Modbus RTU",
+    "unitID" : 1
+  },
+  "name" : "Zephyr RTOS Console",
+  "parserMode" : "Key=Value",
+  "plottedFieldNames" : [
+
+  ],
+  "quickCommands" : [
+    {
+      "checksum" : "none",
+      "delayAfterMs" : 200,
+      "group" : "Default",
+      "id" : "Shell Help",
+      "isEnabledInSequence" : true,
+      "label" : "Shell Help",
+      "lineEnding" : "CR",
+      "note" : "",
+      "target" : "uart",
+      "textPayload" : "help"
+    },
+    {
+      "checksum" : "none",
+      "delayAfterMs" : 200,
+      "group" : "Default",
+      "id" : "System Status",
+      "isEnabledInSequence" : true,
+      "label" : "System Status",
+      "lineEnding" : "CR",
+      "note" : "",
+      "target" : "uart",
+      "textPayload" : "status"
+    },
+    {
+      "checksum" : "none",
+      "delayAfterMs" : 200,
+      "group" : "Default",
+      "id" : "GPIO State",
+      "isEnabledInSequence" : true,
+      "label" : "GPIO State",
+      "lineEnding" : "CR",
+      "note" : "",
+      "target" : "uart",
+      "textPayload" : "gpio"
+    },
+    {
+      "checksum" : "none",
+      "delayAfterMs" : 200,
+      "group" : "Default",
+      "id" : "Thread Monitor (top)",
+      "isEnabledInSequence" : true,
+      "label" : "Thread Monitor (top)",
+      "lineEnding" : "CR",
+      "note" : "",
+      "target" : "uart",
+      "textPayload" : "top"
+    }
+  ],
+  "rightAxisChannels" : [
+
+  ],
+  "scopeSplitLanes" : false,
+  "scopeWindowSeconds" : 6,
+  "uart" : {
+    "autoReconnect" : false,
+    "baudRate" : 115200,
+    "flowControl" : "none",
+    "framing" : {
+      "checksum" : "none",
+      "headerHex" : "AA 55",
+      "idleTimeoutMs" : 15,
+      "lengthFieldBytes" : 1,
+      "lengthFieldOffset" : 2,
+      "lengthIsTotalPacketSize" : false,
+      "mode" : "newline"
+    },
+    "lineCoding" : "8N1",
+    "match" : {
+
+    }
+  },
+  "version" : 2
+}

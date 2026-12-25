@@ -1,0 +1,329 @@
+{
+  "autoRespondRules" : [],
+  "ble" : {
+    "characteristics" : [
+      {
+        "alias" : "CMD_WRITE",
+        "mode" : "write",
+        "uuid" : "FFE1"
+      },
+      {
+        "alias" : "STATE_NOTIFY",
+        "mode" : "notify",
+        "uuid" : "FFE2"
+      }
+    ],
+    "deviceNamePrefix" : "FOC_DRV_"
+  },
+  "cStructSource" : "struct __attribute__((packed)) TelemetryFrame {\n    uint16_t magic;\n    uint8_t  payload_len;\n    uint16_t rpm;            // unit: \"RPM\", plot: true\n    int16_t  temp_deci_c;    // scale: 0.1, unit: \"°C\"\n    int16_t  iq_ma;          // unit: \"mA\", plot: true\n    uint16_t vbus_deci_v;    // scale: 0.1, unit: \"V\"\n    int16_t  roll_deci_deg;  // scale: 0.1, unit: \"°\"\n    int16_t  pitch_deci_deg; // scale: 0.1, unit: \"°\"\n    int16_t  yaw_deci_deg;   // scale: 0.1, unit: \"°\"\n    uint8_t  mode : 4;\n    uint8_t  fault : 4;\n    uint16_t crc16;\n};",
+  "csvColumnsText" : "",
+  "dashboard" : {
+    "ackReasonCodes" : [
+      1,
+      "overcurrent fault active",
+      2,
+      "above 3200 RPM safe limit",
+      4,
+      "Kp outside 0.20..2.20 range",
+      3,
+      "bus undervoltage lockout"
+    ],
+    "attitude" : {
+      "pitchChannel" : "pitch_deci_deg",
+      "rollChannel" : "roll_deci_deg",
+      "yawChannel" : "yaw_deci_deg"
+    },
+    "controls" : [
+      {
+        "binaryValueScale" : 1,
+        "defaultValue" : 1,
+        "hexTemplate" : "AA 55 04 01 {{bool_u8}} {{tok_u16le}}",
+        "id" : "drive_enable",
+        "kind" : "toggle",
+        "label" : "FOC Drive",
+        "maxValue" : 1,
+        "minValue" : 0,
+        "presets" : [],
+        "step" : 1,
+        "target" : "uart",
+        "textTemplate" : "DRIVE {{int}} {{token}}\n",
+        "unit" : ""
+      },
+      {
+        "binaryValueScale" : 1,
+        "defaultValue" : 0,
+        "hexTemplate" : "AA 55 04 02 32 {{tok_u16le}}",
+        "id" : "torque_step",
+        "kind" : "button",
+        "label" : "Torque Step",
+        "maxValue" : 100,
+        "minValue" : 0,
+        "presets" : [],
+        "step" : 1,
+        "target" : "uart",
+        "textTemplate" : "STEP 50 {{token}}\n",
+        "unit" : ""
+      },
+      {
+        "binaryValueScale" : 1,
+        "defaultValue" : 0,
+        "hexTemplate" : "AA 55 03 00 {{tok_u16le}}",
+        "id" : "clear_faults",
+        "kind" : "button",
+        "label" : "Clear Fault",
+        "maxValue" : 100,
+        "minValue" : 0,
+        "presets" : [],
+        "step" : 1,
+        "target" : "uart",
+        "textTemplate" : "CLEAR {{token}}\n",
+        "unit" : ""
+      },
+      {
+        "binaryValueScale" : 1,
+        "defaultValue" : 1850,
+        "hexTemplate" : "AA 55 05 03 {{u16le}} {{tok_u16le}}",
+        "id" : "set_rpm",
+        "kind" : "slider",
+        "label" : "Target Speed Setpoint",
+        "maxValue" : 3600,
+        "minValue" : 0,
+        "presets" : [
+          600,
+          1200,
+          1850,
+          2600,
+          3200
+        ],
+        "step" : 50,
+        "target" : "uart",
+        "textTemplate" : "SP {{int}} {{token}}\n",
+        "unit" : "RPM",
+        "warnAbove" : 3200
+      },
+      {
+        "binaryValueScale" : 100,
+        "defaultValue" : 0.85,
+        "hexTemplate" : "AA 55 04 04 {{u8}} {{tok_u16le}}",
+        "id" : "set_kp",
+        "kind" : "slider",
+        "label" : "Velocity PI Gain (Kp)",
+        "maxValue" : 2.4,
+        "minValue" : 0.2,
+        "presets" : [],
+        "step" : 0.05,
+        "target" : "uart",
+        "textTemplate" : "KP {{value}} {{token}}\n",
+        "unit" : ""
+      }
+    ],
+    "faultChannel" : "fault",
+    "gauges" : [
+      {
+        "channel" : "rpm",
+        "decimalPlaces" : 0,
+        "id" : "g1",
+        "maxValue" : 3600,
+        "minValue" : 0,
+        "title" : "Motor Speed",
+        "unit" : "RPM",
+        "warnHigh" : 3200
+      },
+      {
+        "channel" : "iq_ma",
+        "criticalHigh" : 2000,
+        "decimalPlaces" : 0,
+        "id" : "g2",
+        "maxValue" : 2500,
+        "minValue" : 0,
+        "title" : "Q-Axis Current",
+        "unit" : "mA",
+        "warnHigh" : 1600
+      },
+      {
+        "channel" : "vbus_deci_v",
+        "decimalPlaces" : 1,
+        "id" : "g3",
+        "maxValue" : 36,
+        "minValue" : 0,
+        "title" : "DC Bus Voltage",
+        "unit" : "V",
+        "warnHigh" : 30,
+        "warnLow" : 18
+      },
+      {
+        "channel" : "temp_deci_c",
+        "criticalHigh" : 80,
+        "decimalPlaces" : 1,
+        "id" : "g4",
+        "maxValue" : 100,
+        "minValue" : 0,
+        "title" : "MOSFET Temp",
+        "unit" : "°C",
+        "warnHigh" : 68
+      }
+    ],
+    "modeChannel" : "mode",
+    "showAttitudeCard" : true
+  },
+  "dbcSource" : "",
+  "decoderEndian" : "little",
+  "mathChannels" : [
+    {
+      "enabled" : true,
+      "expression" : "",
+      "lhsChannel" : "vbus_deci_v",
+      "name" : "bus_power_w",
+      "offset" : 0,
+      "operation" : "A × B",
+      "rhsChannel" : "iq_ma",
+      "scale" : 0.001,
+      "unit" : "W"
+    }
+  ],
+  "modbus" : {
+    "floatWordOrder" : "ABCD",
+    "quantity" : 8,
+    "registers" : [
+      {
+        "address" : 0,
+        "name" : "Target Speed",
+        "scale" : 1,
+        "signed" : false,
+        "unit" : "RPM",
+        "writable" : true
+      },
+      {
+        "address" : 1,
+        "name" : "Measured Speed",
+        "scale" : 1,
+        "signed" : false,
+        "unit" : "RPM",
+        "writable" : false
+      },
+      {
+        "address" : 2,
+        "name" : "Q-Axis Current",
+        "scale" : 1,
+        "signed" : true,
+        "unit" : "mA",
+        "writable" : false
+      },
+      {
+        "address" : 3,
+        "name" : "DC Bus Voltage",
+        "scale" : 0.1,
+        "signed" : false,
+        "unit" : "V",
+        "writable" : false
+      },
+      {
+        "address" : 4,
+        "name" : "MOSFET Temp",
+        "scale" : 0.1,
+        "signed" : true,
+        "unit" : "°C",
+        "writable" : false
+      },
+      {
+        "address" : 5,
+        "name" : "Closed-Loop Enable",
+        "scale" : 1,
+        "signed" : false,
+        "unit" : "",
+        "writable" : true
+      },
+      {
+        "address" : 6,
+        "name" : "Fault Register",
+        "scale" : 1,
+        "signed" : false,
+        "unit" : "",
+        "writable" : true
+      },
+      {
+        "address" : 7,
+        "name" : "Velocity Kp",
+        "scale" : 0.01,
+        "signed" : false,
+        "unit" : "",
+        "writable" : true
+      }
+    ],
+    "startAddress" : 0,
+    "transport" : "Modbus RTU",
+    "unitID" : 1
+  },
+  "name" : "ESP32-S3 FOC Motor",
+  "parserMode" : "C Struct",
+  "plottedFieldNames" : [
+    "rpm",
+    "iq_ma"
+  ],
+  "quickCommands" : [
+    {
+      "checksum" : "none",
+      "delayAfterMs" : 200,
+      "group" : "Default",
+      "hexPayload" : "AA 55 02 01 01",
+      "id" : "BLE: Enable Closed-Loop",
+      "isEnabledInSequence" : true,
+      "label" : "Enable Closed-Loop",
+      "note" : "",
+      "target" : "uart"
+    },
+    {
+      "checksum" : "none",
+      "delayAfterMs" : 200,
+      "group" : "Default",
+      "hexPayload" : "AA 55 02 02 32",
+      "id" : "BLE: Inject Torque Step",
+      "isEnabledInSequence" : true,
+      "label" : "Inject Torque Step",
+      "note" : "",
+      "target" : "uart"
+    },
+    {
+      "checksum" : "none",
+      "delayAfterMs" : 200,
+      "group" : "Default",
+      "hexPayload" : "AA 55 02 FF 01",
+      "id" : "BLE: Overcurrent Fault",
+      "isEnabledInSequence" : true,
+      "label" : "Overcurrent Fault",
+      "note" : "",
+      "target" : "uart"
+    },
+    {
+      "checksum" : "none",
+      "delayAfterMs" : 200,
+      "group" : "Default",
+      "hexPayload" : "AA 55 01 00",
+      "id" : "UART: Clear Faults",
+      "isEnabledInSequence" : true,
+      "label" : "Clear Faults",
+      "note" : "",
+      "target" : "uart"
+    }
+  ],
+  "rightAxisChannels" : [],
+  "scopeSplitLanes" : false,
+  "scopeWindowSeconds" : 6,
+  "uart" : {
+    "autoReconnect" : true,
+    "baudRate" : 921600,
+    "flowControl" : "none",
+    "framing" : {
+      "checksum" : "crc16_modbus",
+      "headerHex" : "AA 55",
+      "idleTimeoutMs" : 15,
+      "lengthFieldBytes" : 1,
+      "lengthFieldOffset" : 2,
+      "lengthIsTotalPacketSize" : false,
+      "mode" : "header_length"
+    },
+    "lineCoding" : "8N1",
+    "match" : {}
+  },
+  "version" : 2
+}

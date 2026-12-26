@@ -1,65 +1,62 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-i18n-default-lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f4f7fc">
-  <title>Aria2Flow — 原生 macOS 本地与远程 aria2 下载客户端 · FresnelWorks</title>
-  <meta name="description" content="开源 Swift 6 与 SwiftUI 原生 macOS aria2 客户端，支持内置本机进程与远程 HTTPS/WSS 反向代理、精简/完整双模式与菜单栏实时网速。GNU GPL v3.0。">
+  <title>轻流 — 原生 macOS 本地与远程 aria2 下载客户端 · 菲涅尔工坊</title>
+  <meta name="description" content="轻流：免费开源的 Swift 6 与 SwiftUI 原生 macOS aria2 客户端，支持内置本机进程与远程 HTTPS/WSS 反向代理、精简/完整双模式与菜单栏实时网速。">
   <link rel="canonical" href="https://fresnelworks.com/aria2flow/zh/">
   <link rel="alternate" hreflang="en" href="https://fresnelworks.com/aria2flow/">
   <link rel="alternate" hreflang="zh-CN" href="https://fresnelworks.com/aria2flow/zh/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Aria2Flow — 原生 macOS aria2 客户端 · FresnelWorks">
-  <meta property="og:description" content="简洁轻量的 Swift 6 & SwiftUI 原生 macOS aria2 客户端，完美适配本机进程与远程 HTTPS/WSS 反向代理。">
+  <meta property="og:title" content="轻流 — 原生 macOS aria2 客户端 · 菲涅尔工坊">
+  <meta property="og:description" content="轻流：简洁轻量的 Swift 6 & SwiftUI 原生 macOS aria2 客户端，完美适配本机进程与远程 HTTPS/WSS 反向代理。">
   <meta property="og:image" content="https://fresnelworks.com/assets/apps/aria2flow-full.jpg">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/aria2flow-glass.css">
+  <link rel="stylesheet" href="/assets/i18n/i18n.css">
 </head>
-<body>
+<body data-i18n-page="aria2flow">
   <header class="topbar">
     <div class="container topbar__inner">
       <div class="brand-group">
-        <a class="brand-crumb" href="/zh/">
+        <a class="brand-crumb" href="/">
           <svg width="16" height="16" viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/>
             <polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/>
             <polygon points="12,43 24,43 24,50 17,56 12,56" fill="currentColor"/>
             <polygon points="45,27 52,27 45,36 38,36" fill="#155eef"/>
           </svg>
-          <span>FresnelWorks</span>
+          <span data-i18n="common.studioName">菲涅尔工坊</span>
         </a>
         <span class="brand-sep" aria-hidden="true">/</span>
-        <a class="brand-link" href="/aria2flow/zh/">
-          <img src="/assets/apps/aria2flow-icon.png" alt="" width="20" height="20" style="border-radius:5px">
-          <span>Aria2Flow</span>
-          <span class="brand-badge">GPL v3</span>
-        </a>
+        <div class="fw-app-switch" data-app-switcher="aria2flow" data-app-theme="light" data-app-badge-key="common.free" data-app-badge="免费"></div>
       </div>
 
       <nav class="nav-links" aria-label="主导航">
-        <a class="nav-link" href="#features">核心特性</a>
-        <a class="nav-link" href="#compare">对比</a>
-        <a class="nav-link" href="#install">安装</a>
+        <a class="nav-link" href="#features" data-i18n="aria2flow.nav.features">核心特性</a>
+        <a class="nav-link" href="#compare" data-i18n="aria2flow.nav.compare">对比</a>
+        <a class="nav-link" href="#install" data-i18n="aria2flow.nav.install">安装</a>
         <a class="nav-link" href="https://github.com/fresnelworks/Aria2Flow">GitHub</a>
-        <a class="nav-link" href="/about/zh/">关于</a>
+        <a class="nav-link" href="/about/" data-i18n="common.about">关于</a>
       </nav>
 
       <div class="nav-actions">
-        <a class="lang-pill" href="/aria2flow/" hreflang="en" title="Switch to English">EN</a>
-        <a class="btn btn--primary btn--sm nav-cta-desktop" href="https://github.com/fresnelworks/Aria2Flow/releases/latest">下载 DMG</a>
-        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-label="展开菜单">
+        <div class="fw-lang" data-lang-switcher data-lang-theme="light"></div>
+        <a class="btn btn--primary btn--sm nav-cta-desktop" href="https://github.com/fresnelworks/Aria2Flow/releases/latest" data-i18n="common.downloadDmg">下载 DMG</a>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-i18n-attr="aria-label:common.toggleMenu" aria-label="展开菜单">
           <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         </button>
       </div>
     </div>
     <div class="mobile-drawer" data-mobile-drawer hidden>
       <nav aria-label="移动端导航">
-        <a class="nav-link" href="/zh/">返回 FresnelWorks 首页</a>
-        <a class="nav-link" href="#features">核心特性</a>
-        <a class="nav-link" href="#compare">对比</a>
-        <a class="nav-link" href="#install">安装</a>
+        <a class="nav-link" href="/" data-i18n="common.home">返回菲涅尔工坊首页</a>
+        <a class="nav-link" href="#features" data-i18n="aria2flow.nav.features">核心特性</a>
+        <a class="nav-link" href="#compare" data-i18n="aria2flow.nav.compare">对比</a>
+        <a class="nav-link" href="#install" data-i18n="aria2flow.nav.install">安装</a>
         <a class="nav-link" href="https://github.com/fresnelworks/Aria2Flow">GitHub</a>
       </nav>
     </div>
@@ -73,30 +70,30 @@
             <div class="hero-brand-row">
               <img class="hero-app-icon" src="/assets/apps/aria2flow-icon.png" alt="Aria2Flow macOS 应用图标" width="48" height="48">
               <div class="hero-app-meta">
-                <strong>Aria2Flow for macOS</strong>
-                <span>Swift 6 &middot; SwiftUI &middot; macOS 14+ &middot; GPL v3</span>
+                <strong data-i18n="aria2flow.hero.appTitle">轻流 · macOS 原生版</strong>
+                <span>Swift 6 &middot; SwiftUI &middot; macOS 14+ &middot; <span data-i18n="common.free">免费</span></span>
               </div>
             </div>
-            <h1 class="hero-h1">简洁轻量的原生 macOS<br><span class="accent">本地与远程 aria2</span> 客户端。</h1>
-            <p class="hero-lead">
+            <h1 class="hero-h1" data-i18n-html="aria2flow.hero.h1Html">简洁轻量的原生 macOS<br><span class="accent">本地与远程 aria2</span> 客户端。</h1>
+            <p class="hero-lead" data-i18n-html="aria2flow.hero.leadHtml">
               从底层原生适配无端口 HTTPS/WSS 反向代理、复杂 RPC 密钥与本机 <code style="font-family:var(--font-mono);font-size:13px;color:var(--blue-deep)">aria2c</code> 守护进程；内置精简与完整双模式，常驻菜单栏安静守护每一次下载。
             </p>
             <div class="btn-row hero-actions">
-              <a class="btn btn--primary" href="https://github.com/fresnelworks/Aria2Flow/releases/latest">下载 macOS 安装包 &rarr;</a>
-              <a class="btn btn--glass" href="https://github.com/fresnelworks/Aria2Flow">查看 GitHub 源码</a>
+              <a class="btn btn--primary" href="https://github.com/fresnelworks/Aria2Flow/releases/latest" data-i18n="aria2flow.hero.ctaPrimary">下载 macOS 安装包 →</a>
+              <a class="btn btn--glass" href="https://github.com/fresnelworks/Aria2Flow" data-i18n="aria2flow.hero.ctaSecondary">查看 GitHub 源码</a>
             </div>
           </div>
 
-          <aside class="glass-card spec-card" aria-label="Aria2Flow 规格">
+          <aside class="glass-card spec-card" aria-label="轻流 规格">
             <div class="spec-card__bar">
-              <span>Aria2Flow</span>
-              <strong>通用架构</strong>
+              <span data-i18n="common.aria2flowBrand">轻流</span>
+              <strong data-i18n="aria2flow.spec.badge">通用架构</strong>
             </div>
             <div class="spec-list">
-              <div class="spec-kv"><span>芯片支持</span><span>Apple Silicon + Intel</span></div>
-              <div class="spec-kv"><span>连接方式</span><span>自动 WSS &rarr; HTTPS &middot; 本机</span></div>
-              <div class="spec-kv"><span>安全机制</span><span>系统钥匙串 &middot; TLS 证书固定</span></div>
-              <div class="spec-kv"><span>开源协议</span><span>GNU GPL v3.0 免费开源</span></div>
+              <div class="spec-kv"><span data-i18n="aria2flow.spec.archK">芯片支持</span><span data-i18n="aria2flow.spec.archV">Apple Silicon + Intel</span></div>
+              <div class="spec-kv"><span data-i18n="aria2flow.spec.transportK">连接方式</span><span data-i18n="aria2flow.spec.transportV">自动 WSS → HTTPS · 本机</span></div>
+              <div class="spec-kv"><span data-i18n="aria2flow.spec.securityK">安全机制</span><span data-i18n="aria2flow.spec.securityV">系统钥匙串 · TLS 证书固定</span></div>
+              <div class="spec-kv"><span data-i18n="aria2flow.spec.licenseK">许可方式</span><span data-i18n="aria2flow.spec.licenseV">免费开源</span></div>
             </div>
           </aside>
         </div>
@@ -104,25 +101,33 @@
         <div class="showcase" data-showcase>
           <div class="showcase__bar">
             <div class="showcase__caption">
-              <strong data-showcase-title>完整工作台模式</strong>
+              <strong data-showcase-title data-i18n="aria2flow.showcase.t1Title">完整工作台模式</strong>
               <span class="showcase__sep">&mdash;</span>
-              <span data-showcase-desc>半透明多服务器侧边栏、实时速度曲线与任务详情检视器</span>
+              <span data-showcase-desc data-i18n="aria2flow.showcase.t1Desc">半透明多服务器侧边栏、实时速度曲线与任务详情检视器</span>
             </div>
             <div class="seg" role="tablist" aria-label="Aria2Flow 界面预览">
               <button class="seg__btn" type="button" role="tab" aria-selected="true"
                 data-slide-btn
+                data-i18n="aria2flow.showcase.t1Label"
+                data-i18n-attr="data-title:aria2flow.showcase.t1Title,data-desc:aria2flow.showcase.t1Desc"
                 data-title="完整工作台模式"
                 data-desc="半透明多服务器侧边栏、实时速度曲线与任务详情检视器">完整模式</button>
               <button class="seg__btn" type="button" role="tab" aria-selected="false"
                 data-slide-btn
+                data-i18n="aria2flow.showcase.t2Label"
+                data-i18n-attr="data-title:aria2flow.showcase.t2Title,data-desc:aria2flow.showcase.t2Desc"
                 data-title="精简悬浮模式"
                 data-desc="轻量悬浮拖放窗口，专注快捷链接、磁力链与活跃下载队列">精简模式</button>
               <button class="seg__btn" type="button" role="tab" aria-selected="false"
                 data-slide-btn
+                data-i18n="aria2flow.showcase.t3Label"
+                data-i18n-attr="data-title:aria2flow.showcase.t3Title,data-desc:aria2flow.showcase.t3Desc"
                 data-title="HTTPS / WSS 智能识别"
                 data-desc="粘贴任意反代域名或含 token 链接，自动解析协议、端口与密钥">添加服务器</button>
               <button class="seg__btn" type="button" role="tab" aria-selected="false"
                 data-slide-btn
+                data-i18n="aria2flow.showcase.t4Label"
+                data-i18n-attr="data-title:aria2flow.showcase.t4Title,data-desc:aria2flow.showcase.t4Desc"
                 data-title="直觉化下载设置"
                 data-desc="简洁直观的常用选项：下载目录、MB/s 限速、连接数与一键追踪器">下载设置</button>
             </div>
@@ -150,8 +155,8 @@
       <div class="container">
         <div class="sec__head">
           <div>
-            <h2 class="sec__h2">为原生 macOS 与反向代理 aria2 而生</h2>
-            <p class="sec__sub">零 Electron 内存开销，纯 Swift 6、SwiftUI 与 Apple URLSession 构建。</p>
+            <h2 class="sec__h2" data-i18n="aria2flow.features.h2">为原生 macOS 与反向代理 aria2 而生</h2>
+            <p class="sec__sub" data-i18n="aria2flow.features.sub">零 Electron 内存开销，纯 Swift 6、SwiftUI 与 Apple URLSession 构建。</p>
           </div>
         </div>
 
@@ -160,32 +165,32 @@
             <div class="feat-icon" aria-hidden="true">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
             </div>
-            <h3>一流的 HTTPS / WSS 与反向代理支持</h3>
-            <p>直连 <code style="font-family:var(--font-mono);font-size:12px">https://aria2.example.com/jsonrpc</code> 等无端口反代域名（nginx / Caddy / Traefik / Cloudflare Tunnel），支持 WSS &rarr; HTTPS 自动降级与恢复、独立反代鉴权头与逐服务器 SHA-256 证书固定。</p>
+            <h3 data-i18n="aria2flow.features.f1Title">一流的 HTTPS / WSS 与反向代理支持</h3>
+            <p data-i18n-html="aria2flow.features.f1BodyHtml">直连 <code style="font-family:var(--font-mono);font-size:12px">https://aria2.example.com/jsonrpc</code> 等无端口反代域名（nginx / Caddy / Traefik / Cloudflare Tunnel），支持 WSS &rarr; HTTPS 自动降级与恢复、独立反代鉴权头与逐服务器 SHA-256 证书固定。</p>
           </article>
 
           <article class="glass-card feat-card">
             <div class="feat-icon" aria-hidden="true">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
             </div>
-            <h3>精简与完整双视图模式（&#8984;\）</h3>
-            <p>默认精简小窗支持链接粘贴与种子拖放；按 &#8984;\ 秒切完整工作台，拥有多节点并发状态、零延迟切换、实时网速波形与虚拟化多选任务列表。</p>
+            <h3 data-i18n="aria2flow.features.f2Title">精简与完整双视图模式（&#8984;\）</h3>
+            <p data-i18n="aria2flow.features.f2Body">默认精简小窗支持链接粘贴与种子拖放；按 &#8984;\ 秒切完整工作台，拥有多节点并发状态、零延迟切换、实时网速波形与虚拟化多选任务列表。</p>
           </article>
 
           <article class="glass-card feat-card">
             <div class="feat-icon" aria-hidden="true">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
             </div>
-            <h3>菜单栏后台伴侣与程序坞进度</h3>
-            <p>关闭主窗口即静默常驻 macOS 菜单栏（不占程序坞空间），实时显示聚合速率，支持下拉快捷粘贴链接、一键暂停恢复以及可选程序坞网速角标。</p>
+            <h3 data-i18n="aria2flow.features.f3Title">菜单栏后台伴侣与程序坞进度</h3>
+            <p data-i18n="aria2flow.features.f3Body">关闭主窗口即静默常驻 macOS 菜单栏（不占程序坞空间），实时显示聚合速率，支持下拉快捷粘贴链接、一键暂停恢复以及可选程序坞网速角标。</p>
           </article>
 
           <article class="glass-card feat-card">
             <div class="feat-icon" aria-hidden="true">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
             </div>
-            <h3>BT 文件树勾选与 NAS 路径映射</h3>
-            <p>在多层嵌套目录中自由勾选所需种子文件、查看分片位图与做种状态，并将远程 NAS 路径映射到本地挂载的 SMB/NFS 卷，一键在访达中定位文件。</p>
+            <h3 data-i18n="aria2flow.features.f4Title">BT 文件树勾选与 NAS 路径映射</h3>
+            <p data-i18n="aria2flow.features.f4Body">在多层嵌套目录中自由勾选所需种子文件、查看分片位图与做种状态，并将远程 NAS 路径映射到本地挂载的 SMB/NFS 卷，一键在访达中定位文件。</p>
           </article>
         </div>
       </div>
@@ -195,8 +200,8 @@
       <div class="container">
         <div class="sec__head">
           <div>
-            <h2 class="sec__h2">为什么选择 Aria2Flow</h2>
-            <p class="sec__sub">专为传统 macOS aria2 客户端最容易翻车的远程反代与原生交互场景打磨。</p>
+            <h2 class="sec__h2" data-i18n="aria2flow.compare.h2">为什么选择轻流</h2>
+            <p class="sec__sub" data-i18n="aria2flow.compare.sub">专为传统 macOS aria2 客户端最容易翻车的远程反代与原生交互场景打磨。</p>
           </div>
         </div>
 
@@ -204,54 +209,54 @@
           <table class="cmp-table">
             <thead>
               <tr>
-                <th scope="col">核心能力</th>
-                <th scope="col" class="is-hl">Aria2Flow</th>
+                <th scope="col" data-i18n="aria2flow.compare.colCap">核心能力</th>
+                <th scope="col" class="is-hl" data-i18n="common.aria2flowBrand">轻流</th>
                 <th scope="col">Aria2D</th>
-                <th scope="col">Web UI (AriaNg)</th>
+                <th scope="col" data-i18n="aria2flow.compare.colWeb">Web UI (AriaNg)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">无端口 HTTPS / WSS 域名（<code>https://aria2.example.com/jsonrpc</code>）</th>
-                <td class="is-hl">原生支持</td>
-                <td>需显式填写端口</td>
-                <td>支持</td>
+                <th scope="row" data-i18n-html="aria2flow.compare.r1">无端口 HTTPS / WSS 域名（<code>https://aria2.example.com/jsonrpc</code>）</th>
+                <td class="is-hl" data-i18n="aria2flow.compare.yes">原生支持</td>
+                <td data-i18n="aria2flow.compare.r1b">需显式填写端口</td>
+                <td data-i18n="aria2flow.compare.yes">原生支持</td>
               </tr>
               <tr>
-                <th scope="row">含特殊字符的复杂 <code>--rpc-secret</code>（经 JSON-RPC params 传输）</th>
-                <td class="is-hl">原生支持</td>
-                <td>部分支持</td>
-                <td>支持</td>
+                <th scope="row" data-i18n-html="aria2flow.compare.r2">含特殊字符的复杂 <code>--rpc-secret</code>（经 JSON-RPC params 传输）</th>
+                <td class="is-hl" data-i18n="aria2flow.compare.yes">原生支持</td>
+                <td data-i18n="aria2flow.compare.r2b">部分支持</td>
+                <td data-i18n="aria2flow.compare.yes">原生支持</td>
               </tr>
               <tr>
-                <th scope="row">反代环境 WSS &rarr; HTTPS 自动降级与恢复</th>
-                <td class="is-hl">自动处理</td>
-                <td>仅 WS/WSS</td>
-                <td>需手动切换</td>
+                <th scope="row" data-i18n-html="aria2flow.compare.r3">反代环境 WSS &rarr; HTTPS 自动降级与恢复</th>
+                <td class="is-hl" data-i18n="aria2flow.compare.yes">原生支持</td>
+                <td data-i18n="aria2flow.compare.r3b">仅 WS/WSS</td>
+                <td data-i18n="aria2flow.compare.r3c">需手动切换</td>
               </tr>
               <tr>
-                <th scope="row">独立反向代理鉴权（Basic / Bearer / 自定义请求头）</th>
-                <td class="is-hl">支持</td>
-                <td>不支持</td>
-                <td>依赖浏览器</td>
+                <th scope="row" data-i18n="aria2flow.compare.r4">独立反向代理鉴权（Basic / Bearer / 自定义请求头）</th>
+                <td class="is-hl" data-i18n="aria2flow.compare.yes">原生支持</td>
+                <td data-i18n="aria2flow.compare.no">不支持</td>
+                <td data-i18n="aria2flow.compare.r4c">依赖浏览器</td>
               </tr>
               <tr>
-                <th scope="row">逐服务器 TLS 策略（系统信任 / SHA-256 证书固定 / 局域网自签）</th>
-                <td class="is-hl">支持</td>
-                <td>有限支持</td>
-                <td>依赖浏览器</td>
+                <th scope="row" data-i18n="aria2flow.compare.r5">逐服务器 TLS 策略（系统信任 / SHA-256 证书固定 / 局域网自签）</th>
+                <td class="is-hl" data-i18n="aria2flow.compare.yes">原生支持</td>
+                <td data-i18n="aria2flow.compare.r5b">有限支持</td>
+                <td data-i18n="aria2flow.compare.r4c">依赖浏览器</td>
               </tr>
               <tr>
-                <th scope="row">托管本机 <code>aria2c</code> + 远程 NAS SMB 访达路径映射</th>
-                <td class="is-hl">均支持</td>
-                <td>仅本机</td>
-                <td>不支持</td>
+                <th scope="row" data-i18n-html="aria2flow.compare.r6">托管本机 <code>aria2c</code> + 远程 NAS SMB 访达路径映射</th>
+                <td class="is-hl" data-i18n="aria2flow.compare.yes">原生支持</td>
+                <td data-i18n="aria2flow.compare.r6b">仅本机</td>
+                <td data-i18n="aria2flow.compare.no">不支持</td>
               </tr>
               <tr>
-                <th scope="row">原生 Swift 6 / SwiftUI 通用架构（<code>arm64</code> + <code>x86_64</code>）</th>
-                <td class="is-hl">原生</td>
-                <td>旧版架构</td>
-                <td>浏览器标签页</td>
+                <th scope="row" data-i18n-html="aria2flow.compare.r7">原生 Swift 6 / SwiftUI 通用架构（<code>arm64</code> + <code>x86_64</code>）</th>
+                <td class="is-hl" data-i18n="aria2flow.compare.yes">原生支持</td>
+                <td data-i18n="aria2flow.compare.r7b">旧版架构</td>
+                <td data-i18n="aria2flow.compare.r7c">浏览器标签页</td>
               </tr>
             </tbody>
           </table>
@@ -263,33 +268,33 @@
       <div class="container">
         <div class="two-col">
           <div class="glass-card panel-box">
-            <h3>通过 Homebrew 安装</h3>
-            <p>从 FresnelWorks 官方 Homebrew Tap 安装已公证的通用架构版本，或前往 GitHub Releases 下载最新 DMG。</p>
+            <h3 data-i18n="aria2flow.install.h3">通过 Homebrew 安装</h3>
+            <p data-i18n="aria2flow.install.body">从菲涅尔工坊官方 Homebrew Tap 安装已公证的通用架构版本，或前往 GitHub Releases 下载最新 DMG。</p>
             <div class="code-shell">
-              <button class="copy-btn" type="button" data-copy-target="a2-brew-zh" data-copied-label="已复制">复制</button>
+              <button class="copy-btn" type="button" data-copy-target="a2-brew-zh" data-i18n="common.copy" data-i18n-attr="data-copied-label:common.copied" data-copied-label="已复制">复制</button>
 <pre id="a2-brew-zh" style="margin:0">brew install --cask fresnelworks/tap/aria2flow</pre>
             </div>
             <div class="btn-row" style="margin-top:4px">
-              <a class="btn btn--primary btn--sm" href="https://github.com/fresnelworks/Aria2Flow/releases/latest">下载最新 DMG &rarr;</a>
-              <a class="btn btn--glass btn--sm" href="https://github.com/fresnelworks/Aria2Flow">GitHub 源码</a>
+              <a class="btn btn--primary btn--sm" href="https://github.com/fresnelworks/Aria2Flow/releases/latest" data-i18n="aria2flow.install.latestDmg">下载最新 DMG →</a>
+              <a class="btn btn--glass btn--sm" href="https://github.com/fresnelworks/Aria2Flow" data-i18n="common.sourceCode">GitHub 源码</a>
             </div>
           </div>
 
           <div class="glass-card panel-box">
-            <h3>同工作室出品</h3>
-            <p>探索 FresnelWorks 的其他本地优先桌面工具。</p>
+            <h3 data-i18n="common.alsoByStudio">同工作室出品</h3>
+            <p data-i18n="common.alsoByStudioLead">探索菲涅尔工坊的其他本地优先桌面工具。</p>
             <div class="portal-links">
-              <a class="portal-row" href="/muxbench/zh/">
+              <a class="portal-row" href="/muxbench/">
                 <div style="display:flex;align-items:center;gap:10px">
                   <img src="/assets/apps/muxbench-icon.png" alt="" width="28" height="28" style="border-radius:7px">
-                  <div><strong>MuxBench</strong><span>原生 macOS 硬件遥测与串口工作台</span></div>
+                  <div><strong data-i18n="common.muxbenchBrand">汇测</strong><span data-i18n="home.muxDesc">原生 macOS 硬件遥测工作台与纯 VT100 串口终端</span></div>
                 </div>
                 <span style="color:var(--blue);font-weight:600">&rarr;</span>
               </a>
-              <a class="portal-row" href="/veildesk/zh">
+              <a class="portal-row" href="/veildesk/">
                 <div style="display:flex;align-items:center;gap:10px">
                   <img src="/assets/apps/veildesk-icon-dark.png" alt="" width="28" height="28" style="border-radius:7px">
-                  <div><strong>VeilDesk</strong><span>零联网可逆文档与 PDF 脱敏工作台</span></div>
+                  <div><strong data-i18n="common.veildeskBrand">隐案</strong><span data-i18n="home.veilDesc">零联网可逆文档、PDF 与截图脱敏工作台</span></div>
                 </div>
                 <span style="color:var(--blue);font-weight:600">&rarr;</span>
               </a>
@@ -303,19 +308,20 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-bottom">
-        <span>&copy; 2026 <a href="/zh/" style="color:var(--ink);font-weight:500">FresnelWorks</a> &middot; Aria2Flow (GNU GPL v3.0)</span>
+        <span>&copy; 2026 <a href="/" style="color:var(--ink);font-weight:500" data-i18n="common.studioName">菲涅尔工坊</a> &middot; <span data-i18n="common.aria2flowBrand">轻流</span></span>
         <div class="footer-bottom__links">
-          <a href="/aria2flow/" hreflang="en">English</a>
+          <a href="https://github.com/fresnelworks/Aria2Flow/releases" data-i18n="common.releases">版本历史</a>
           <span>&middot;</span>
-          <a href="https://github.com/fresnelworks/Aria2Flow/releases">版本历史</a>
+          <a href="https://github.com/fresnelworks/Aria2Flow/issues" data-i18n="common.issues">问题反馈</a>
           <span>&middot;</span>
-          <a href="https://github.com/fresnelworks/Aria2Flow/issues">问题反馈</a>
-          <span>&middot;</span>
-          <a href="mailto:hi@fresnelworks.com">邮件支持</a>
+          <a href="mailto:hi@fresnelworks.com" data-i18n="common.support">邮件支持</a>
         </div>
       </div>
     </div>
   </footer>
+  <script src="/assets/i18n/vendor/i18next.min.js" defer></script>
+  <script src="/assets/i18n/vendor/i18nextBrowserLanguageDetector.min.js" defer></script>
+  <script src="/assets/i18n/i18n.js" defer></script>
   <script src="/assets/studio.js" defer></script>
 </body>
 </html>

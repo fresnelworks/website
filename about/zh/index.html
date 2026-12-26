@@ -1,97 +1,97 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-i18n-default-lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b0c0e">
-  <title>关于 FresnelWorks — 原生桌面软件工作室</title>
-  <meta name="description" content="关于 FresnelWorks：专注打造本地优先、原生高性能 macOS 与 Windows 桌面工具的独立软件工作室。">
+  <title>关于 — 菲涅尔工坊</title>
+  <meta name="description" content="菲涅尔工坊是一家独立软件工作室，为 macOS 与 Windows 打磨历久弥新的本地优先原生仪器级桌面软件。">
   <link rel="canonical" href="https://fresnelworks.com/about/zh/">
   <link rel="alternate" hreflang="en" href="https://fresnelworks.com/about/">
   <link rel="alternate" hreflang="zh-CN" href="https://fresnelworks.com/about/zh/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/precision.css">
+  <link rel="stylesheet" href="/assets/i18n/i18n.css">
 </head>
-<body>
+<body class="is-home" data-i18n-page="about">
   <header class="topbar">
-    <div class="container topbar__inner">
+    <div class="home-wrap topbar__inner">
       <div class="brand-group">
-        <a class="brand-link" href="/zh/">
-          <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <a class="brand-link" href="/">
+          <svg width="19" height="19" viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/>
             <polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/>
             <polygon points="12,43 24,43 24,50 17,56 12,56" fill="currentColor"/>
             <polygon points="45,27 52,27 45,36 38,36" fill="#e57a2e"/>
           </svg>
-          <span>FresnelWorks</span>
+          <span data-i18n="common.studioName">菲涅尔工坊</span>
         </a>
       </div>
-      <nav class="nav-links" aria-label="主导航">
-        <a class="nav-link" href="/muxbench/zh/">MuxBench</a>
-        <a class="nav-link" href="/veildesk/zh">VeilDesk</a>
-        <a class="nav-link" href="/aria2flow/zh/">Aria2Flow</a>
-        <a class="nav-link" href="https://license.fresnelworks.com/manage">授权管理</a>
-        <a class="nav-link" href="/about/zh/" aria-current="page">关于</a>
-      </nav>
-      <div class="nav-actions">
-        <a class="lang-pill" href="/about/" hreflang="en">EN</a>
-        <a class="btn btn--primary btn--sm nav-cta-desktop" href="/zh/#apps">浏览应用</a>
-        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-label="展开菜单">
+      <div class="home-nav-right">
+        <nav class="home-nav-links-desktop" aria-label="主导航" style="display:flex;align-items:center;gap:2px">
+          <a class="home-nav-link" href="/muxbench/" data-i18n="common.muxbenchBrand">汇测</a>
+          <a class="home-nav-link" href="/veildesk/" data-i18n="common.veildeskBrand">隐案</a>
+          <a class="home-nav-link" href="/aria2flow/" data-i18n="common.aria2flowBrand">轻流</a>
+          <a class="home-nav-link" href="https://license.fresnelworks.com/manage" data-i18n="common.licenses">授权管理</a>
+          <a class="home-nav-link" href="/about/" aria-current="page" data-i18n="common.about" style="color:var(--ink)">关于</a>
+        </nav>
+        <div class="fw-lang" data-lang-switcher></div>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-i18n-attr="aria-label:common.toggleMenu" aria-label="展开菜单">
           <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         </button>
       </div>
     </div>
     <div class="mobile-drawer" data-mobile-drawer hidden>
-      <nav aria-label="移动端导航">
-        <a class="nav-link" href="/muxbench/zh/">MuxBench</a>
-        <a class="nav-link" href="/veildesk/zh">VeilDesk</a>
-        <a class="nav-link" href="/aria2flow/zh/">Aria2Flow</a>
-        <a class="nav-link" href="https://license.fresnelworks.com/manage">授权管理</a>
-        <a class="nav-link" href="/about/zh/" aria-current="page">关于</a>
+      <nav class="home-wrap" aria-label="移动端导航" style="padding-inline:0">
+        <a class="nav-link" href="/muxbench/" data-i18n="common.muxbenchBrand">汇测</a>
+        <a class="nav-link" href="/veildesk/" data-i18n="common.veildeskBrand">隐案</a>
+        <a class="nav-link" href="/aria2flow/" data-i18n="common.aria2flowBrand">轻流</a>
+        <a class="nav-link" href="https://license.fresnelworks.com/manage" data-i18n="common.licenses">授权管理</a>
+        <a class="nav-link" href="/about/" aria-current="page" data-i18n="common.about">关于</a>
       </nav>
     </div>
   </header>
 
-  <main class="hero-sec">
-    <div class="container">
-      <article class="prose-shell">
+  <main class="home-main">
+    <div class="home-wrap">
+      <article class="prose-shell" style="max-width:none">
         <div>
-          <h1 class="hero-h1">专注做好本地运行的原生桌面软件。</h1>
+          <h1 class="home-h1" data-i18n="about.h1">以精密仪器之法，造桌面软件。</h1>
         </div>
-        <p>FresnelWorks 取名自能够将发散光线汇聚成精准平行光束的菲涅尔阶梯透镜，是一家专注于 macOS 与 Windows 本地优先原生工具的独立软件工作室。</p>
+        <p data-i18n="about.intro" style="font-size:0.9375rem;line-height:1.7">菲涅尔工坊取名自将散射光线汇聚成一束锐利平行光的菲涅尔透镜。作为一家独立软件工作室，我们为 macOS 与 Windows 打磨少量而专注的桌面工具——克制边界，深耕细节，力求历久弥新。</p>
 
-        <h2>我们的产品原则</h2>
+        <h2 data-i18n="about.principlesTitle">工作室准则</h2>
         <ul>
-          <li><strong>原生工具链构建：</strong>坚持采用 Swift、SwiftUI、Metal、Rust 与 WinUI 开发，确保秒级启动、极低内存占用与纯正的系统交互手感。</li>
-          <li><strong>默认完全本地运行：</strong>硬件采集波形、机密法务财报与下载任务始终留在你的本机磁盘上，无后台静默上传。</li>
-          <li><strong>透明直接的分发模式：</strong><a href="/muxbench/zh/">MuxBench</a> 与 <a href="/veildesk/zh">VeilDesk</a> 采用一次买断、离线可验证的授权机制，同时开源免费维护 <a href="/aria2flow/zh/">Aria2Flow</a>（GNU GPL v3.0）。</li>
+          <li data-i18n-html="about.p1"><strong>原生贴近底层：</strong>坚持采用 Swift、SwiftUI、Metal、Rust 与 WinUI 构建，安静、迅捷，与操作系统浑然一体。</li>
+          <li data-i18n-html="about.p2"><strong>架构级隐私：</strong>硬件遥测波形、机密案卷与下载任务始终留存于你的本机磁盘——免账号、零遥测、无后台静默上传。</li>
+          <li data-i18n-html="about.p3"><strong>克制而长久：</strong><a href="/muxbench/zh/">汇测</a> 与 <a href="/veildesk/zh">隐案</a> 提供一次买断、离线可验的永久授权；<a href="/aria2flow/zh/">轻流</a> 则以免费开源方式长期维护。</li>
         </ul>
 
-        <h2>支持与商务联系</h2>
-        <p>
+        <h2 data-i18n="about.contactTitle">联系与授权</h2>
+        <p data-i18n-html="about.contactHtml">
           技术支持：<a href="mailto:hi@fresnelworks.com">hi@fresnelworks.com</a><br>
-          团队采购与发票：<a href="mailto:sales@fresnelworks.com">sales@fresnelworks.com</a><br>
-          自助席位管理与离线激活：<a href="https://license.fresnelworks.com/manage">license.fresnelworks.com</a>
+          团队与企业授权：<a href="mailto:sales@fresnelworks.com">sales@fresnelworks.com</a><br>
+          席位管理与离线激活：<a href="https://license.fresnelworks.com/manage">license.fresnelworks.com</a>
         </p>
       </article>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-bottom" style="margin-top:0;padding-top:0;border-top:0">
-        <span>&copy; 2026 FresnelWorks</span>
-        <div class="footer-bottom__links">
-          <a href="/about/" hreflang="en">English</a>
-          <span>&middot;</span>
-          <a href="/zh/">全部应用</a>
-          <span>&middot;</span>
-          <a href="https://github.com/fresnelworks">GitHub</a>
-        </div>
-      </div>
+  <footer class="home-footer">
+    <div class="home-wrap home-footer__inner">
+      <span>&copy; 2026 <span data-i18n="common.studioName">菲涅尔工坊</span></span>
+      <nav class="home-footer__links" aria-label="页脚链接">
+        <a href="/" data-i18n="common.allApps">全部应用</a>
+        <a href="https://license.fresnelworks.com/manage" data-i18n="common.seatManager">席位管理</a>
+        <a href="https://github.com/fresnelworks">GitHub</a>
+        <a href="mailto:hi@fresnelworks.com" data-i18n="common.contact">联系支持</a>
+      </nav>
     </div>
   </footer>
+  <script src="/assets/i18n/vendor/i18next.min.js" defer></script>
+  <script src="/assets/i18n/vendor/i18nextBrowserLanguageDetector.min.js" defer></script>
+  <script src="/assets/i18n/i18n.js" defer></script>
   <script src="/assets/studio.js" defer></script>
 </body>
 </html>

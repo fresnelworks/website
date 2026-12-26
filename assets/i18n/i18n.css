@@ -1,0 +1,390 @@
+/* FresnelWorks Unified i18n Language Switcher (Dark Graphite + Light Glass themes) */
+.fw-lang {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.fw-lang__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-block-size: 28px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: transparent;
+  color: #d4d7de;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+.fw-lang__btn:hover,
+.fw-lang__btn[aria-expanded="true"] {
+  border-color: rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+.fw-lang__btn:focus-visible {
+  outline: 2px solid #e57a2e;
+  outline-offset: 2px;
+}
+.fw-lang__globe {
+  inline-size: 13px;
+  block-size: 13px;
+  flex: none;
+  opacity: 0.78;
+}
+.fw-lang__chev {
+  inline-size: 10px;
+  block-size: 10px;
+  flex: none;
+  opacity: 0.65;
+  transition: transform 150ms ease;
+}
+.fw-lang__btn[aria-expanded="true"] .fw-lang__chev {
+  transform: rotate(180deg);
+}
+
+.fw-lang__menu {
+  position: absolute;
+  inset-block-start: calc(100% + 6px);
+  inset-inline-end: 0;
+  z-index: 90;
+  min-inline-size: 162px;
+  padding: 5px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(16, 18, 22, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  display: grid;
+  gap: 2px;
+}
+.fw-lang__menu[hidden] {
+  display: none !important;
+}
+
+.fw-lang__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  inline-size: 100%;
+  min-block-size: 32px;
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #c8cdd8;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 450;
+  line-height: 1.25;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.fw-lang__item::before {
+  content: "";
+  inline-size: 13px;
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #e57a2e;
+  text-align: center;
+}
+.fw-lang__item[aria-checked="true"] {
+  color: #ffffff;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.06);
+}
+.fw-lang__item[aria-checked="true"]::before {
+  content: "✓";
+  content: "✓" / "";
+}
+.fw-lang__item:hover,
+.fw-lang__item:focus-visible {
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+  outline: none;
+}
+.fw-lang__code {
+  margin-inline-start: auto;
+  font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  color: #717784;
+}
+
+@media (pointer: coarse) {
+  .fw-lang__btn { min-block-size: 36px; padding: 0 11px; }
+  .fw-lang__item { min-block-size: 40px; font-size: 13.5px; }
+}
+
+/* Light Glassmorphism Theme (Aria2Flow pages) */
+.fw-lang--light .fw-lang__btn {
+  border-color: rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.72);
+  color: #1e293b;
+}
+.fw-lang--light .fw-lang__btn:hover,
+.fw-lang--light .fw-lang__btn[aria-expanded="true"] {
+  border-color: rgba(21, 94, 239, 0.35);
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f172a;
+}
+.fw-lang--light .fw-lang__btn:focus-visible {
+  outline-color: #155eef;
+}
+.fw-lang--light .fw-lang__menu {
+  border-color: rgba(15, 23, 42, 0.11);
+  background: rgba(255, 255, 255, 0.985);
+  box-shadow: 0 16px 38px -12px rgba(15, 23, 42, 0.2), 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+.fw-lang--light .fw-lang__item {
+  color: #334155;
+}
+.fw-lang--light .fw-lang__item::before {
+  color: #155eef;
+}
+.fw-lang--light .fw-lang__item[aria-checked="true"] {
+  color: #0f172a;
+  background: rgba(21, 94, 239, 0.08);
+}
+.fw-lang--light .fw-lang__item:hover,
+.fw-lang--light .fw-lang__item:focus-visible {
+  background: rgba(21, 94, 239, 0.11);
+  color: #0f172a;
+}
+.fw-lang--light .fw-lang__code {
+  color: #64748b;
+}
+
+/* ==========================================================================
+   Navbar Product Switcher Dropdown (FresnelWorks / [App v])
+   ========================================================================== */
+.fw-app-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.fw-app-switch__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-block-size: 30px;
+  padding: 2px 8px 2px 5px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #f2f3f5;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.fw-app-switch__btn:hover,
+.fw-app-switch__btn[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.11);
+  color: #ffffff;
+}
+.fw-app-switch__btn:focus-visible {
+  outline: 2px solid #e57a2e;
+  outline-offset: 2px;
+}
+.fw-app-switch__btn img {
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: 5px;
+  object-fit: contain;
+  flex: none;
+}
+:where(.fw-app-switch__btn .brand-badge) {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.045);
+  font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #969ba6;
+}
+.fw-app-switch__chev {
+  inline-size: 11px;
+  block-size: 11px;
+  flex: none;
+  opacity: 0.6;
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+.fw-app-switch__btn:hover .fw-app-switch__chev,
+.fw-app-switch__btn[aria-expanded="true"] .fw-app-switch__chev {
+  opacity: 0.95;
+}
+.fw-app-switch__btn[aria-expanded="true"] .fw-app-switch__chev {
+  transform: rotate(180deg);
+}
+
+.fw-app-switch__menu {
+  position: absolute;
+  inset-block-start: calc(100% + 7px);
+  inset-inline-start: 0;
+  z-index: 95;
+  inline-size: min(304px, calc(100vw - 24px));
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(16, 18, 22, 0.97);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 20px 46px -14px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(0, 0, 0, 0.45);
+  display: grid;
+  gap: 2px;
+}
+.fw-app-switch__menu[hidden] {
+  display: none !important;
+}
+
+.fw-app-switch__item {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 9px;
+  border-radius: 8px;
+  text-decoration: none !important;
+  color: #e4e7ee;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.fw-app-switch__item:hover,
+.fw-app-switch__item:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  outline: none;
+}
+.fw-app-switch__item[aria-current="page"] {
+  background: rgba(255, 255, 255, 0.055);
+}
+.fw-app-switch__item img {
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 7px;
+  object-fit: contain;
+}
+.fw-app-switch__info {
+  min-inline-size: 0;
+}
+.fw-app-switch__name {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: #f4f5f7;
+}
+.fw-app-switch__desc {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: #8f96a3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fw-app-switch__check {
+  font-size: 12px;
+  font-weight: 700;
+  color: #e57a2e;
+  inline-size: 14px;
+  text-align: center;
+}
+
+.fw-app-switch__sep {
+  margin: 4px 6px;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.fw-app-switch__all {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #9ba1ad;
+  text-decoration: none !important;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.fw-app-switch__all:hover,
+.fw-app-switch__all:focus-visible {
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffffff;
+  outline: none;
+}
+
+/* Light Glassmorphism Theme (Aria2Flow) */
+.fw-app-switch--light .fw-app-switch__btn {
+  color: #0f172a;
+}
+.fw-app-switch--light .fw-app-switch__btn:hover,
+.fw-app-switch--light .fw-app-switch__btn[aria-expanded="true"] {
+  background: rgba(15, 23, 42, 0.055);
+  border-color: rgba(15, 23, 42, 0.09);
+  color: #0f172a;
+}
+.fw-app-switch--light .fw-app-switch__btn:focus-visible {
+  outline-color: #155eef;
+}
+.fw-app-switch--light .fw-app-switch__menu {
+  border-color: rgba(15, 23, 42, 0.11);
+  background: rgba(255, 255, 255, 0.985);
+  box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.2), 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+.fw-app-switch--light .fw-app-switch__item {
+  color: #1e293b;
+}
+.fw-app-switch--light .fw-app-switch__item:hover,
+.fw-app-switch--light .fw-app-switch__item:focus-visible {
+  background: rgba(21, 94, 239, 0.08);
+  color: #0f172a;
+}
+.fw-app-switch--light .fw-app-switch__item[aria-current="page"] {
+  background: rgba(21, 94, 239, 0.06);
+}
+.fw-app-switch--light .fw-app-switch__name {
+  color: #0f172a;
+}
+.fw-app-switch--light .fw-app-switch__desc {
+  color: #64748b;
+}
+.fw-app-switch--light .fw-app-switch__check {
+  color: #155eef;
+}
+.fw-app-switch--light .fw-app-switch__sep {
+  border-top-color: rgba(15, 23, 42, 0.08);
+}
+.fw-app-switch--light .fw-app-switch__all {
+  color: #475569;
+}
+.fw-app-switch--light .fw-app-switch__all:hover,
+.fw-app-switch--light .fw-app-switch__all:focus-visible {
+  background: rgba(21, 94, 239, 0.08);
+  color: #0f172a;
+}
+

@@ -5,431 +5,141 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b0c0e">
-  <title>FresnelWorks — Native Desktop Tools Built to Run Locally</title>
-  <meta name="description" content="Independent software studio building local-first desktop tools for macOS and Windows: MuxBench for hardware telemetry, VeilDesk for offline document redaction, and Aria2Flow for aria2 downloads.">
+  <title>FresnelWorks — Engineered with Optical Precision</title>
+  <meta name="description" content="Independent software studio building local-first desktop tools for macOS and Windows: MuxBench, VeilDesk, and Aria2Flow.">
   <link rel="canonical" href="https://fresnelworks.com/">
   <link rel="alternate" hreflang="en" href="https://fresnelworks.com/">
   <link rel="alternate" hreflang="zh-CN" href="https://fresnelworks.com/zh/">
   <link rel="alternate" hreflang="x-default" href="https://fresnelworks.com/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="FresnelWorks — Native Desktop Tools Built to Run Locally">
-  <meta property="og:description" content="MuxBench, VeilDesk, and Aria2Flow: precision native software for macOS and Windows.">
+  <meta property="og:title" content="FresnelWorks — Engineered with Optical Precision">
+  <meta property="og:description" content="MuxBench, VeilDesk, and Aria2Flow: fast, local-first native software for macOS and Windows.">
   <meta property="og:image" content="https://fresnelworks.com/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/precision.css">
+  <link rel="stylesheet" href="/assets/i18n/i18n.css">
 </head>
-<body>
+<body class="is-home" data-i18n-page="home">
   <header class="topbar">
-    <div class="container topbar__inner">
+    <div class="home-wrap topbar__inner">
       <div class="brand-group">
         <a class="brand-link" href="/">
-          <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/>
             <polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/>
             <polygon points="12,43 24,43 24,50 17,56 12,56" fill="currentColor"/>
             <polygon points="45,27 52,27 45,36 38,36" fill="#e57a2e"/>
           </svg>
-          <span>FresnelWorks</span>
+          <span data-i18n="common.studioName">FresnelWorks</span>
         </a>
       </div>
 
-      <nav class="nav-links" aria-label="Main">
-        <a class="nav-link" href="/muxbench/">MuxBench</a>
-        <a class="nav-link" href="/veildesk/">VeilDesk</a>
-        <a class="nav-link" href="/aria2flow/">Aria2Flow</a>
-        <a class="nav-link" href="https://license.fresnelworks.com/manage">Licenses</a>
-        <a class="nav-link" href="/about/">About</a>
-      </nav>
-
-      <div class="nav-actions">
-        <a class="lang-pill" href="/zh/" hreflang="zh-CN" title="切换到简体中文">中文</a>
-        <a class="btn btn--primary btn--sm nav-cta-desktop" href="#apps">Explore Apps</a>
-        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-label="Toggle Menu">
+      <div class="home-nav-right">
+        <nav class="home-nav-links-desktop" aria-label="Main" style="display:flex;align-items:center;gap:2px">
+          <a class="home-nav-link" href="https://license.fresnelworks.com/manage" data-i18n="common.licenses">Licenses</a>
+          <a class="home-nav-link" href="/about/" data-i18n="common.about">About</a>
+        </nav>
+        <div class="fw-lang" data-lang-switcher></div>
+        <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-i18n-attr="aria-label:common.toggleMenu" aria-label="Toggle Menu">
           <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         </button>
       </div>
     </div>
     <div class="mobile-drawer" data-mobile-drawer hidden>
-      <nav aria-label="Mobile Navigation">
-        <a class="nav-link" href="/muxbench/">MuxBench</a>
-        <a class="nav-link" href="/veildesk/">VeilDesk</a>
-        <a class="nav-link" href="/aria2flow/">Aria2Flow</a>
-        <a class="nav-link" href="https://license.fresnelworks.com/manage">Seat Manager</a>
-        <a class="nav-link" href="/about/">About</a>
+      <nav class="home-wrap" aria-label="Mobile Navigation" style="padding-inline:0">
+        <a class="nav-link" href="/muxbench/" data-i18n="common.muxbenchBrand">MuxBench</a>
+        <a class="nav-link" href="/veildesk/" data-i18n="common.veildeskBrand">VeilDesk</a>
+        <a class="nav-link" href="/aria2flow/" data-i18n="common.aria2flowBrand">Aria2Flow</a>
+        <a class="nav-link" href="https://license.fresnelworks.com/manage" data-i18n="common.licenses">Licenses</a>
+        <a class="nav-link" href="/about/" data-i18n="common.about">About</a>
       </nav>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Compact Asymmetric Precision Hero -->
-    <section class="hero-sec">
-      <div class="container">
-        <div class="hero-grid">
-          <div>
-            <h1 class="hero-h1">Precision desktop tools built to run locally.</h1>
-            <p class="hero-lead">
-              Three focused apps from one independent studio: MuxBench for hardware telemetry, VeilDesk for offline document redaction, and Aria2Flow for aria2 downloads. No accounts, no cloud lock-in.
-            </p>
-            <div class="btn-row hero-actions">
-              <a class="btn btn--primary" href="#apps">Explore Apps &rarr;</a>
-              <a class="btn btn--secondary" href="https://license.fresnelworks.com/manage">Manage License Seats</a>
-            </div>
-          </div>
+  <main class="home-main" id="top">
+    <div class="home-wrap">
+      <section class="home-intro" aria-labelledby="home-title">
+        <h1 class="home-h1" id="home-title" data-i18n="home.h1">Engineered with optical precision.</h1>
+        <p class="home-lead" data-i18n="home.lead">
+          An independent studio crafting enduring native instruments for macOS and Windows. Purely local, quietly fast, free of cloud clutter.
+        </p>
+      </section>
 
-          <aside class="ledger" aria-label="Studio Portfolio">
-            <div class="ledger__bar">
-              <span>Studio Portfolio</span>
-              <strong>3 Native Apps</strong>
-            </div>
-            <div class="ledger__list">
-              <a class="ledger__row" href="/muxbench/">
-                <div class="ledger__app">
-                  <img class="ledger__icon" src="/assets/apps/muxbench-icon.png" alt="" width="22" height="22">
-                  <div style="min-width:0">
-                    <div class="ledger__name">MuxBench</div>
-                    <div class="ledger__desc">UART, BLE, CAN/DBC, Modbus &amp; FFT</div>
-                  </div>
-                </div>
-                <span class="ledger__meta">macOS</span>
-              </a>
-              <a class="ledger__row" href="/veildesk/">
-                <div class="ledger__app">
-                  <img class="ledger__icon" src="/assets/apps/veildesk-icon-dark.png" alt="" width="22" height="22">
-                  <div style="min-width:0">
-                    <div class="ledger__name">VeilDesk</div>
-                    <div class="ledger__desc">Offline Office, PDF &amp; OCR redaction</div>
-                  </div>
-                </div>
-                <span class="ledger__meta">macOS · Win</span>
-              </a>
-              <a class="ledger__row" href="/aria2flow/">
-                <div class="ledger__app">
-                  <img class="ledger__icon" src="/assets/apps/aria2flow-icon.png" alt="" width="22" height="22">
-                  <div style="min-width:0">
-                    <div class="ledger__name">Aria2Flow</div>
-                    <div class="ledger__desc">Native macOS client for aria2 RPC</div>
-                  </div>
-                </div>
-                <span class="ledger__meta">GPL v3</span>
-              </a>
-            </div>
-          </aside>
+      <section class="home-index" id="apps" aria-label="Software">
+        <div class="home-index__head">
+          <span data-i18n="home.indexLabel">Software</span>
+          <span>03</span>
         </div>
 
-        <!-- Interactive Showcase Frame -->
-        <div class="showcase" data-showcase>
-          <div class="showcase__bar">
-            <div class="showcase__caption">
-              <strong data-showcase-title>MuxBench</strong>
-              <span style="margin:0 6px;color:var(--faint)">—</span>
-              <span data-showcase-desc>3D Attitude, 120 Hz Metal Oscilloscope &amp; Acknowledged Hardware Controls</span>
-            </div>
-            <div class="showcase__controls">
-              <div class="seg" role="tablist" aria-label="Showcase App">
-                <button class="seg__btn" type="button" role="tab" aria-selected="true"
-                  data-slide-btn
-                  data-title="MuxBench"
-                  data-desc="3D Attitude, 120 Hz Metal Oscilloscope &amp; Acknowledged Hardware Controls"
-                  data-href="/muxbench/"
-                  data-open-label="Open MuxBench →">
-                  <img src="/assets/apps/muxbench-icon.png" alt="" width="14" height="14">MuxBench
-                </button>
-                <button class="seg__btn" type="button" role="tab" aria-selected="false"
-                  data-slide-btn
-                  data-title="VeilDesk"
-                  data-desc="Zero-Network Office &amp; PDF Redaction with Encrypted Argon2id Vault"
-                  data-href="/veildesk/"
-                  data-open-label="Open VeilDesk →">
-                  <img src="/assets/apps/veildesk-icon-dark.png" alt="" width="14" height="14">VeilDesk
-                </button>
-                <button class="seg__btn" type="button" role="tab" aria-selected="false"
-                  data-slide-btn
-                  data-title="Aria2Flow"
-                  data-desc="Native SwiftUI Download Manager for Local &amp; Remote HTTPS/WSS aria2"
-                  data-href="/aria2flow/"
-                  data-open-label="Open Aria2Flow →">
-                  <img src="/assets/apps/aria2flow-icon.png" alt="" width="14" height="14">Aria2Flow
-                </button>
+        <ul class="index-list">
+          <li>
+            <a class="index-row index-row--amber" href="/muxbench/">
+              <img class="index-row__icon" src="/assets/apps/muxbench-icon.png" alt="" width="40" height="40">
+              <div class="index-row__body">
+                <div class="index-row__title">
+                  <span class="index-row__name" data-i18n="common.muxbenchName">MuxBench</span>
+                </div>
+                <p class="index-row__desc" data-i18n="home.muxDesc">Hardware telemetry workbench and VT100 serial terminal</p>
               </div>
-              <a class="showcase__open" data-showcase-open href="/muxbench/">Open MuxBench &rarr;</a>
-            </div>
-          </div>
+              <span class="index-row__right">
+                <span class="index-row__meta" data-i18n="home.muxMeta">macOS</span>
+                <span class="index-row__arrow" aria-hidden="true">&rarr;</span>
+              </span>
+            </a>
+          </li>
 
-          <div class="showcase__stage">
-            <div class="showcase__slide" data-slide-panel>
-              <img src="/assets/apps/muxbench-dashboard.jpg" alt="MuxBench macOS hardware telemetry dashboard with 3D horizon and Metal gauges" width="1420" height="892" fetchpriority="high">
-            </div>
-
-            <div class="showcase__slide" data-slide-panel hidden>
-              <div class="vd-stage" role="img" aria-label="VeilDesk multi-pane offline document redaction workbench">
-                <div class="vd-stage__top">
-                  <div style="display:flex;align-items:center">
-                    <span class="vd-dots"><i></i><i></i><i></i></span>
-                    <span>VeilDesk — Series B Deal Room · 4 files</span>
-                  </div>
-                  <span class="vd-pill">AIR-GAPPED · ×0.4317</span>
+          <li>
+            <a class="index-row index-row--cyan" href="/veildesk/">
+              <img class="index-row__icon" src="/assets/apps/veildesk-icon-dark.png" alt="" width="40" height="40">
+              <div class="index-row__body">
+                <div class="index-row__title">
+                  <span class="index-row__name" data-i18n="common.veildeskName">VeilDesk</span>
                 </div>
-                <div class="vd-stage__grid">
-                  <div class="vd-pane vd-pane--side">
-                    <div class="vd-pane__label">Workspace Files</div>
-                    <div class="vd-file is-active">
-                      <div><b>SPA_Draft_v4.docx</b><small>18 entities · Word Track Changes</small></div>
-                      <span class="vd-file__ok">OK</span>
-                    </div>
-                    <div class="vd-file">
-                      <div><b>FY26_PnL.xlsx</b><small>42 formulas · Ratio preserved</small></div>
-                      <span class="vd-file__ok">OK</span>
-                    </div>
-                    <div class="vd-file">
-                      <div><b>Escrow_Schedule.pdf</b><small>Offline Vision OCR · 6 boxes</small></div>
-                      <span class="vd-file__ok">OK</span>
-                    </div>
-                    <div class="vd-file">
-                      <div><b>Board_Consent.docx</b><small>9 signatories masked</small></div>
-                      <span class="vd-file__ok">OK</span>
-                    </div>
-                  </div>
-                  <div class="vd-pane">
-                    <div class="vd-pane__label">Scrubbed Document &amp; AI Re-Hydration</div>
-                    <div class="vd-doc">
-                      <h4 class="vd-doc__title">Section 8.2 — Purchase Price and Escrow Holdback</h4>
-                      <p>At closing, <span class="vd-tok">[COMPANY_1]</span> shall remit <span class="vd-tok">$802,962.00</span> to the designated account of <span class="vd-tok">[COMPANY_2]</span>. All financial schedules in FY26_PnL.xlsx retain live SUM and gross-margin formulas while masking true revenue scale.</p>
-                      <div class="vd-diff">
-                        <div class="vd-diff__hd">FUZZY RE-HYDRATOR · NATIVE WORD TRACK CHANGES</div>
-                        Restored <span class="vd-rest">Meridian Robotics, Inc.</span> indemnity cap <span class="vd-rest">$1,860,000.00</span> signed by <span class="vd-rest">Sarah Lin</span> · Zero residual entities detected.
-                      </div>
-                    </div>
-                  </div>
-                  <div class="vd-pane vd-pane--vault">
-                    <div class="vd-pane__label">Encrypted Local Vault</div>
-                    <div class="vd-vrow"><code>[COMPANY_1]</code><span>Meridian Robotics, Inc.</span></div>
-                    <div class="vd-vrow"><code>[COMPANY_2]</code><span>Apex Ventures LP</span></div>
-                    <div class="vd-vrow"><code>[PERSON_1]</code><span>Sarah Lin (VP Legal)</span></div>
-                    <div class="vd-vrow"><code>SCALE ×0.4317</code><span>$1,860,000 &rarr; $802,962</span></div>
-                    <div class="vd-vrow"><code>SHA-256 AUDIT</code><span>Argon2id + AES-256-GCM</span></div>
-                  </div>
-                </div>
+                <p class="index-row__desc" data-i18n="home.veilDesc">Zero-network reversible document, PDF, and screenshot redaction</p>
               </div>
-            </div>
+              <span class="index-row__right">
+                <span class="index-row__meta" data-i18n="home.veilMeta">macOS · Win</span>
+                <span class="index-row__arrow" aria-hidden="true">&rarr;</span>
+              </span>
+            </a>
+          </li>
 
-            <div class="showcase__slide" data-slide-panel hidden>
-              <img src="/assets/apps/aria2flow-full.jpg" alt="Aria2Flow macOS download manager window showing active transfers and server sidebar" width="1600" height="977" loading="lazy">
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Three Flagship Products -->
-    <section class="sec" id="apps">
-      <div class="container">
-        <div class="sec__head">
-          <div>
-            <h2 class="sec__h2">Three apps built for demanding local workflows</h2>
-            <p class="sec__sub">Each tool targets one technical domain deeply with native performance, direct downloads, and zero account requirements.</p>
-          </div>
-        </div>
-
-        <div class="app-grid">
-          <!-- MuxBench -->
-          <a class="app-card" href="/muxbench/">
-            <div class="app-card__top">
-              <div class="app-card__id">
-                <img class="app-card__icon" src="/assets/apps/muxbench-icon.png" alt="MuxBench icon" width="32" height="32" loading="lazy">
-                <div>
-                  <h3>MuxBench</h3>
-                  <span>macOS 14+ · Apple Silicon</span>
+          <li>
+            <a class="index-row index-row--mint" href="/aria2flow/">
+              <img class="index-row__icon" src="/assets/apps/aria2flow-icon.png" alt="" width="40" height="40">
+              <div class="index-row__body">
+                <div class="index-row__title">
+                  <span class="index-row__name" data-i18n="common.aria2flowName">Aria2Flow</span>
                 </div>
+                <p class="index-row__desc" data-i18n="home.ariaDesc">Native macOS client for local and remote aria2 servers</p>
               </div>
-              <span class="app-tag app-tag--amber">$39 One-Time</span>
-            </div>
-            <div class="app-card__media">
-              <img src="/assets/apps/muxbench-can-stage.jpg" alt="MuxBench CAN bus DBC signal decoder and live trace" width="1100" height="691" loading="lazy">
-            </div>
-            <div class="app-card__body">
-              <p class="app-card__desc">Multi-window hardware telemetry workbench and VT100 serial terminal for firmware, robotics, and embedded engineering.</p>
-              <ul class="app-card__list">
-                <li>UART up to 3 Mbps, BLE GATT, CAN/CAN-FD .dbc &amp; Modbus RTU/TCP</li>
-                <li>120 Hz Metal oscilloscope, 3D attitude &amp; Accelerate vDSP FFT</li>
-                <li>14 active-day free trial &amp; local MCP hardware gateway</li>
-              </ul>
-              <div class="app-card__foot">
-                <span>View MuxBench</span>
-                <span>&rarr;</span>
-              </div>
-            </div>
-          </a>
-
-          <!-- VeilDesk -->
-          <a class="app-card app-card--cyan" href="/veildesk/">
-            <div class="app-card__top">
-              <div class="app-card__id">
-                <img class="app-card__icon" src="/assets/apps/veildesk-icon-dark.png" alt="VeilDesk icon" width="32" height="32" loading="lazy">
-                <div>
-                  <h3>VeilDesk</h3>
-                  <span>macOS, Windows &amp; CLI</span>
-                </div>
-              </div>
-              <span class="app-tag app-tag--cyan">$49 Zero-Network</span>
-            </div>
-            <div class="app-card__media">
-              <div style="height:100%;padding:14px;background:#0d1016;display:grid;align-content:center;gap:8px;font-family:var(--font-mono);font-size:11.5px;">
-                <div style="display:flex;justify-content:space-between;color:var(--muted);font-size:10.5px;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:6px;">
-                  <span>SPA_Draft_v4.docx · Vault</span>
-                  <span style="color:#8ad6f3;">AIR-GAPPED</span>
-                </div>
-                <div style="padding:7px 9px;border-radius:5px;background:#141821;border:1px solid rgba(255,255,255,0.07);color:#d4d7de;">
-                  Scrubbed: <span style="color:#8ad6f3;background:rgba(75,180,222,0.16);padding:1px 4px;border-radius:3px;">[COMPANY_1]</span> cap <span style="color:#8ad6f3;background:rgba(75,180,222,0.16);padding:1px 4px;border-radius:3px;">$802,962</span>
-                </div>
-                <div style="padding:7px 9px;border-radius:5px;background:#141821;border:1px solid rgba(52,179,126,0.22);color:#d4d7de;">
-                  Restored: <span style="color:#86efac;background:rgba(52,179,126,0.16);padding:1px 4px;border-radius:3px;">Meridian Robotics</span> <span style="color:#86efac;background:rgba(52,179,126,0.16);padding:1px 4px;border-radius:3px;">$1,860,000</span>
-                </div>
-              </div>
-            </div>
-            <div class="app-card__body">
-              <p class="app-card__desc">Zero-network reversible document, Excel, PDF, and screenshot redaction workbench for safe AI review.</p>
-              <ul class="app-card__list">
-                <li>Preserves Word styles, Track Changes &amp; live Excel formulas</li>
-                <li>True PDF glyph removal, offline OCR &amp; Argon2id encrypted vault</li>
-                <li>Includes free offline browser demo &amp; open-core Rust CLI</li>
-              </ul>
-              <div class="app-card__foot">
-                <span>View VeilDesk</span>
-                <span>&rarr;</span>
-              </div>
-            </div>
-          </a>
-
-          <!-- Aria2Flow -->
-          <a class="app-card app-card--mint" href="/aria2flow/">
-            <div class="app-card__top">
-              <div class="app-card__id">
-                <img class="app-card__icon" src="/assets/apps/aria2flow-icon.png" alt="Aria2Flow icon" width="32" height="32" loading="lazy">
-                <div>
-                  <h3>Aria2Flow</h3>
-                  <span>macOS 14+ · Universal</span>
-                </div>
-              </div>
-              <span class="app-tag app-tag--mint">Free · GPL v3</span>
-            </div>
-            <div class="app-card__media">
-              <img src="/assets/apps/aria2flow-minimal.jpg" alt="Aria2Flow compact download monitor mode on macOS" width="788" height="672" loading="lazy">
-            </div>
-            <div class="app-card__body">
-              <p class="app-card__desc">Clean native Swift 6 &amp; SwiftUI macOS client for local aria2c daemons and remote HTTPS/WSS NAS servers.</p>
-              <ul class="app-card__list">
-                <li>Bundled local aria2c plus TLS certificate-pinned remote RPC</li>
-                <li>Menu bar speed monitor, compact popover &amp; Dock progress</li>
-                <li>Nested BitTorrent file selection &amp; NAS Finder path mapping</li>
-              </ul>
-              <div class="app-card__foot">
-                <span>View Aria2Flow</span>
-                <span>&rarr;</span>
-              </div>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Install & Licensing -->
-    <section class="sec">
-      <div class="container">
-        <div class="two-col">
-          <div class="panel-box">
-            <h3>Install via Homebrew Cask</h3>
-            <p>Install signed macOS builds for any FresnelWorks app directly from our official Homebrew tap.</p>
-            <div class="code-shell">
-              <button class="copy-btn" type="button" data-copy-target="brew-cmd" data-copied-label="Copied">Copy</button>
-<pre id="brew-cmd" style="margin:0"><span class="cm"># Add FresnelWorks tap once</span>
-brew tap fresnelworks/tap
-
-brew install --cask fresnelworks/tap/muxbench
-brew install --cask fresnelworks/tap/veildesk
-brew install --cask fresnelworks/tap/aria2flow</pre>
-            </div>
-          </div>
-
-          <div class="panel-box">
-            <h3>Account-Free Offline Licensing</h3>
-            <p>MuxBench and VeilDesk use one-time perpetual licenses verified locally with Ed25519 certificates. Move seats or activate air-gapped machines without registering an account.</p>
-            <div class="portal-links">
-              <a class="portal-row" href="https://license.fresnelworks.com/manage">
-                <div>
-                  <strong>Self-Service Seat Manager</strong>
-                  <span>license.fresnelworks.com/manage</span>
-                </div>
-                <span style="color:var(--primary)">&rarr;</span>
-              </a>
-              <a class="portal-row" href="https://license.fresnelworks.com/offline">
-                <div>
-                  <strong>Air-Gapped Offline Activation Portal</strong>
-                  <span>license.fresnelworks.com/offline</span>
-                </div>
-                <span style="color:var(--primary)">&rarr;</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+              <span class="index-row__right">
+                <span class="index-row__meta" data-i18n="home.ariaMeta">macOS · Free</span>
+                <span class="index-row__arrow" aria-hidden="true">&rarr;</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="brand-link" href="/">
-            <svg width="20" height="20" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-              <polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/>
-              <polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/>
-              <polygon points="12,43 24,43 24,50 17,56 12,56" fill="currentColor"/>
-              <polygon points="45,27 52,27 45,36 38,36" fill="#e57a2e"/>
-            </svg>
-            <span>FresnelWorks</span>
-          </a>
-          <p>Independent software studio building fast, local-first native desktop applications for macOS and Windows.</p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Products</h4>
-          <ul>
-            <li><a href="/muxbench/">MuxBench</a></li>
-            <li><a href="/veildesk/">VeilDesk</a></li>
-            <li><a href="/aria2flow/">Aria2Flow</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Licensing</h4>
-          <ul>
-            <li><a href="https://license.fresnelworks.com/manage">Seat Manager</a></li>
-            <li><a href="https://license.fresnelworks.com/offline">Offline Activation</a></li>
-            <li><a href="mailto:sales@fresnelworks.com">Team &amp; Volume Sales</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Studio</h4>
-          <ul>
-            <li><a href="/about/">About FresnelWorks</a></li>
-            <li><a href="https://github.com/fresnelworks">GitHub</a></li>
-            <li><a href="mailto:hi@fresnelworks.com">hi@fresnelworks.com</a></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>&copy; 2026 FresnelWorks</span>
-        <div class="footer-bottom__links">
-          <a href="/zh/" hreflang="zh-CN">简体中文</a>
-          <span>&middot;</span>
-          <a href="https://github.com/fresnelworks/homebrew-tap">Homebrew Tap</a>
-        </div>
-      </div>
+  <footer class="home-footer">
+    <div class="home-wrap home-footer__inner">
+      <span>&copy; 2026 <span data-i18n="common.studioName">FresnelWorks</span></span>
+      <nav class="home-footer__links" aria-label="Footer">
+        <a href="https://license.fresnelworks.com/manage" data-i18n="common.seatManager">Seat Manager</a>
+        <a href="https://license.fresnelworks.com/offline" data-i18n="common.offlineActivation">Offline Activation</a>
+        <a href="https://github.com/fresnelworks/homebrew-tap">Homebrew</a>
+        <a href="https://github.com/fresnelworks">GitHub</a>
+        <a href="mailto:hi@fresnelworks.com" data-i18n="common.contact">Contact</a>
+      </nav>
     </div>
   </footer>
+  <script src="/assets/i18n/vendor/i18next.min.js" defer></script>
+  <script src="/assets/i18n/vendor/i18nextBrowserLanguageDetector.min.js" defer></script>
+  <script src="/assets/i18n/i18n.js" defer></script>
   <script src="/assets/studio.js" defer></script>
 </body>
 </html>

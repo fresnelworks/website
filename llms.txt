@@ -1,0 +1,33 @@
+# FresnelWorks（菲涅尔工坊）
+
+> Independent software studio crafting enduring, local-first native macOS desktop instruments (with Windows in development): MuxBench, VeilDesk, and Aria2Flow. Zero accounts, zero analytics telemetry, offline-verifiable perpetual licensing.
+
+## Products
+
+- **[MuxBench (汇测)](https://fresnelworks.com/muxbench/)**: Native macOS 14+ (Apple Silicon) hardware telemetry workbench and VT100/Xterm-256color serial terminal. Built-in user-space IOKit USB-UART drivers (FTDI, PL2303, CH34x, CP210x), 120 Hz Metal oscilloscope, C struct & Vector CAN/CAN-FD `.dbc` decoders, Accelerate vDSP FFT, Modbus RTU/TCP, and local MCP gateway (`127.0.0.1:7777`). 14 active-day free trial; perpetual offline Ed25519 license ($39 Personal / $199 Team 5 seats).
+- **[VeilDesk (隐案)](https://fresnelworks.com/veildesk/)**: Zero-network reversible redaction workbench for Word, Excel, PowerPoint, scanned PDFs (offline Apple Vision OCR), screenshots, and DICOMs. Preserves Excel formulas via proportional scaling, stores local Argon2id + AES-256-GCM vaults, and restores AI edits back into Word with native Track Changes. Native macOS 14+ early access ($49 Personal / $249 Team 5 seats; China pricing ¥149 / ¥1,199; Windows WinUI 3 client in development).
+- **[Aria2Flow (轻流)](https://fresnelworks.com/aria2flow/)**: Free & open-source (GNU GPL v3.0) Swift 6 & SwiftUI native macOS Universal client (Apple Silicon + Intel) for local `aria2c` and remote portless HTTPS/WSS reverse-proxy aria2 servers, with Minimal & Full modes, menu bar throughput, Keychain RPC storage, TLS pinning, and NAS path mapping.
+
+## Canonical URLs
+
+- [Home (English)](https://fresnelworks.com/)
+- [首页 (简体中文)](https://fresnelworks.com/zh/)
+- [About FresnelWorks](https://fresnelworks.com/about/)
+- [关于菲涅尔工坊](https://fresnelworks.com/about/zh/)
+- [MuxBench Overview](https://fresnelworks.com/muxbench/) | [中文](https://fresnelworks.com/muxbench/zh/)
+- [MuxBench Download](https://fresnelworks.com/muxbench/download/) | [中文](https://fresnelworks.com/muxbench/zh/download/)
+- [MuxBench Examples](https://fresnelworks.com/muxbench/examples/) | [中文](https://fresnelworks.com/muxbench/zh/examples/)
+- [MuxBench llms.txt](https://fresnelworks.com/muxbench/llms.txt)
+- [VeilDesk Overview](https://fresnelworks.com/veildesk/) | [中文](https://fresnelworks.com/veildesk/zh)
+- [Aria2Flow Overview](https://fresnelworks.com/aria2flow/) | [中文](https://fresnelworks.com/aria2flow/zh/)
+- [Privacy Policy](https://fresnelworks.com/privacy/) | [隐私政策](https://fresnelworks.com/privacy/zh/)
+- [License Terms](https://fresnelworks.com/terms/) | [许可条款](https://fresnelworks.com/terms/zh/)
+- [14-Day Refund Policy](https://fresnelworks.com/refund/) | [14 天退款政策](https://fresnelworks.com/refund/zh/)
+
+## Licensing & Support
+
+- [Self-Service Seat Manager](https://license.fresnelworks.com/manage)
+- [Air-Gapped Offline Activation Portal](https://license.fresnelworks.com/offline)
+- [GitHub Organization](https://github.com/fresnelworks)
+- Support: hi@fresnelworks.com
+- Team & Volume Licensing: sales@fresnelworks.com

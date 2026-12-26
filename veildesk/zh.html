@@ -4,16 +4,79 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>隐案 — 本地离线文档、财报与扫描 PDF 脱敏还原工作台</title>
-<meta name="description" content="隐案：零联网本地脱敏 Word、Excel、PPT、扫描版 PDF、截图与 DICOM 影像：中英公司归并、金额等比缩放保公式、临床日期平移、AI 改完容错还原并生成 Word 原生修订红线。macOS 原生版与开源 CLI，断网可用。">
+<meta name="description" content="隐案：零联网本地脱敏 Word、Excel、PPT、扫描版 PDF、截图与 DICOM 影像：中英公司归并、金额等比缩放保公式、临床日期平移、AI 改完容错还原并生成 Word 原生修订红线。">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="菲涅尔工坊">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://fresnelworks.com/veildesk/zh">
 <meta property="og:title" content="隐案 — 本地离线文档、财报与扫描 PDF 脱敏还原工作台">
 <meta property="og:description" content="零外网上传、不破坏排版与 Excel 公式。支持 Office、扫描件离线 OCR、红章/二维码烧毁、全局剪贴板与截图脱敏，收到 AI 修改意见后容错还原并生成 Word 修订红线。">
-<meta property="og:image" content="share.jpg">
+<meta property="og:image" content="https://fresnelworks.com/veildesk/share.jpg">
+<meta property="og:image:alt" content="隐案本地离线文档、财报与扫描 PDF 脱敏还原工作台">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="隐案 — 本地离线文档、财报与扫描 PDF 脱敏还原工作台">
+<meta name="twitter:description" content="零外网上传、保留排版与 Excel 公式，收到 AI 修改意见后一键容错还原并生成 Word 修订红线。">
+<meta name="twitter:image" content="https://fresnelworks.com/veildesk/share.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0c0e">
-<link rel="canonical" href="https://fresnelworks.com/veildesk/zh"><meta name="site-kind" content="software">
+<link rel="canonical" href="https://fresnelworks.com/veildesk/zh">
+<link rel="alternate" hreflang="en" href="https://fresnelworks.com/veildesk/">
+<link rel="alternate" hreflang="zh-CN" href="https://fresnelworks.com/veildesk/zh">
+<link rel="alternate" hreflang="x-default" href="https://fresnelworks.com/veildesk/">
+<meta name="site-kind" content="software">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://fresnelworks.com/veildesk/#software",
+      "name": "隐案 (VeilDesk)",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "本地离线文档与合规脱敏工作台",
+      "operatingSystem": "macOS 14.0 及以上",
+      "url": "https://fresnelworks.com/veildesk/zh",
+      "image": "https://fresnelworks.com/veildesk/share.jpg",
+      "description": "零联网本地脱敏 Word、Excel、PPT、扫描版 PDF、截图与 DICOM 影像，保留 Excel 公式并支持 AI 修改稿一键还原生成 Word 原生修订红线。",
+      "offers": [
+        { "@type": "Offer", "name": "隐案个人版买断授权", "price": "149", "priceCurrency": "CNY", "url": "https://fresnelworks.com/veildesk/zh#pricing" },
+        { "@type": "Offer", "name": "隐案团队版（5 席位）", "price": "1199", "priceCurrency": "CNY", "url": "https://fresnelworks.com/veildesk/zh#pricing" }
+      ],
+      "publisher": { "@type": "Organization", "name": "菲涅尔工坊", "url": "https://fresnelworks.com/zh/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "怎么确认隐案真的不联网？",
+          "acceptedAnswer": { "@type": "Answer", "text": "核心脱敏引擎用 Rust 编写，零外联依赖，且默认关闭自动更新检查，断掉 Wi-Fi 照常工作。" }
+        },
+        {
+          "@type": "Question",
+          "name": "Excel 里的公式和毛利率会被改坏吗？",
+          "acceptedAnswer": { "@type": "Answer", "text": "不会。隐案不会改动公式单元格，也会跳过年份和比例数值，只对原始金额做等比缩放。" }
+        },
+        {
+          "@type": "Question",
+          "name": "1 年免费更新到期后还能继续用吗？",
+          "acceptedAnswer": { "@type": "Answer", "text": "可以。已买断的版本永久离线可用，不会锁机或限制功能。" }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "菲涅尔工坊", "item": "https://fresnelworks.com/zh/" },
+        { "@type": "ListItem", "position": 2, "name": "隐案", "item": "https://fresnelworks.com/veildesk/zh" }
+      ]
+    }
+  ]
+}
+</script>
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -192,7 +255,7 @@ main > .hero { padding-top: var(--hgap) !important; height: calc(100svh - 52px) 
 <header class="fw-topbar">
   <div class="fw-topbar__in">
     <div class="fw-topbar__brand">
-      <a class="fw-topbar__crumb" href="/"><svg width="16" height="16" viewBox="0 0 64 64" fill="none" aria-hidden="true"><polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/><polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/><polygon points="12,43 24,43 24,50 17,56 12,56" fill="currentColor"/><polygon points="45,27 52,27 45,36 38,36" fill="#e57a2e"/></svg><span data-i18n="common.studioName">菲涅尔工坊</span></a>
+      <a class="fw-topbar__crumb" href="/zh/" data-en-href="/" data-zh-href="/zh/"><svg width="16" height="16" viewBox="0 0 64 64" fill="none" aria-hidden="true"><polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/><polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/><polygon points="12,43 24,43 24,50 17,56 12,56" fill="currentColor"/><polygon points="45,27 52,27 45,36 38,36" fill="#e57a2e"/></svg><span data-i18n="common.studioName">菲涅尔工坊</span></a>
       <span class="fw-topbar__sep" aria-hidden="true">/</span>
       <div class="fw-app-switch" data-app-switcher="veildesk"></div>
     </div>
@@ -226,10 +289,10 @@ main > .hero { padding-top: var(--hgap) !important; height: calc(100svh - 52px) 
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
         <h1 id="hero-h" data-i18n="veildesk.hero.h1">本地脱敏合同、财报与扫描 PDF</h1>
-        <p class="hero__lead" data-i18n="veildesk.hero.lead">发给 AI 之前，先在本地把公司名和人名替换掉、把财报金额等比缩放（保留全部 Excel 公式）、对扫描件 PDF 与框选截图（⌃⌥S）离线 OCR 涂黑烧毁，并支持 ⌃⌥C/⌃⌥V 剪贴板一键脱敏还原、⌃⌥E 实体速查卡与全量实体零残留扫雷。拿到 Claude、ChatGPT 或 DeepSeek 的修改意见后，一键容错还原并生成 Word 原生修订红线。</p>
+        <p class="hero__lead" data-i18n="veildesk.hero.lead">发给 AI 之前，在本地完成公司与人名替换、财报金额等比缩放（保留全部 Excel 公式）以及扫描件 PDF、截图与 DICOM 离线 OCR 烧毁；拿到 Claude、ChatGPT 或 DeepSeek 的修改意见后，一键容错还原并生成 Word 原生修订红线。</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="https://github.com/fresnelworks/VeilDesk/releases/latest" data-i18n="veildesk.hero.ctaPrimary">下载 macOS 原生版 (.dmg)</a>
-          <a class="btn btn--secondary" href="https://github.com/fresnelworks/VeilDesk" data-i18n="veildesk.hero.ctaSecondary">查看开源 CLI（GitHub）</a>
+          <a class="btn btn--primary" href="mailto:hi@fresnelworks.com?subject=%E9%9A%90%E6%A1%88%20VeilDesk%20macOS%20%E6%8A%A2%E5%85%88%E4%BD%93%E9%AA%8C" data-download-product="veildesk" data-live-label-en="Download macOS (.dmg)" data-live-label-zh="下载 macOS 原生版 (.dmg)" data-i18n="veildesk.hero.ctaPrimary">申请 macOS 抢先体验</a>
+          <a class="btn btn--secondary" href="#workbench" data-i18n="veildesk.hero.ctaSecondary">查看工作台演示</a>
         </div>
       </div>
       <div class="hero__window" role="img" aria-label="VeilDesk 本地脱敏股权转让协议与利润表并还原 AI 修改意见">
@@ -309,7 +372,7 @@ main > .hero { padding-top: var(--hgap) !important; height: calc(100svh - 52px) 
             </article>
             <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
               <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>名称归并</span></div>
-              <div class="ui-doc__msg" data-doc-msg>Bramwell Tooling, Inc. 在全部 9 份文件中统一替换为 [COMPANY_2]。</div>
+              <div class="ui-doc__msg" data-doc-msg>华擎精密制造有限公司 在全部 9 份文件中统一替换为 [COMPANY_2]。</div>
               <div class="ui-doc__where" data-doc-where>本地加密保存 · Argon2id + AES-256-GCM</div>
             </aside>
           </div>
@@ -441,14 +504,14 @@ main > .hero { padding-top: var(--hgap) !important; height: calc(100svh - 52px) 
     <div class="wrap">
       <div class="section-head">
         <h2 id="pricing-h" data-i18n="veildesk.pricing.h2">macOS 原生版现已开放 · 一次性买断</h2>
-        <p data-i18n="veildesk.pricing.lead">macOS 14+ 原生 SwiftUI 版与跨平台开源 CLI 现已开放（安装只需打开 .dmg 拖入应用程序；Windows 原生版开发中）。单文件基础体验免费且无需注册；买断含 1 年更新，到期后永久离线可用。</p>
+        <p data-i18n="veildesk.pricing.lead">公开 CDN 与自助结账上线前，macOS 14+ 原生抢先版可直接邮件获取安装包（Windows WinUI 3 客户端开发中）。买断含 1 年更新、到期后永久离线可用，并享有 14 天无理由退款保障。</p>
       </div>
       <div class="grid">
         <article class="card card--plan is-featured span-6">
           <h3 data-i18n="veildesk.pricing.pTitle">个人版</h3>
           <p data-i18n="veildesk.pricing.pSub">适合律师、投行财务顾问与临床科研人员</p>
           <div class="price"><span class="t-stat" data-i18n="veildesk.pricing.pPrice">¥149</span><span class="t-small muted" data-i18n="veildesk.pricing.pNote">原价 ¥249 · 含 1 年更新 · 支持开票</span></div>
-          <a class="btn btn--primary" href="https://github.com/fresnelworks/VeilDesk/releases/latest" data-i18n="veildesk.pricing.pCta">下载 macOS 安装包 (.dmg)</a>
+          <a class="btn btn--primary" href="mailto:sales@fresnelworks.com?subject=%E9%9A%90%E6%A1%88%20VeilDesk%20%E4%B8%AA%E4%BA%BA%E4%B9%B0%E6%96%AD%E7%89%88%20(%C2%A5149)" data-checkout-sku="veildesk:personal" data-i18n="veildesk.pricing.pCta">购买个人买断版 (¥149)</a>
           <ul class="plan__list">
             <li data-i18n="veildesk.pricing.p1">整文件夹批量脱敏与访达右键快速操作（Office / PDF / 图片 / DICOM）</li>
             <li data-i18n="veildesk.pricing.p2">扫描 PDF 离线 OCR、全 PDF 查词标黑、红章/二维码自动涂黑</li>
@@ -462,7 +525,7 @@ main > .hero { padding-top: var(--hgap) !important; height: calc(100svh - 52px) 
           <h3 data-i18n="veildesk.pricing.tTitle">团队版（5 席位）</h3>
           <p data-i18n="veildesk.pricing.tSub">适合律所、尽调小组、财务审计与医疗科研团队（支持对公转账与增值税发票）</p>
           <div class="price"><span class="t-stat" data-i18n="veildesk.pricing.tPrice">¥1,199</span><span class="t-small muted" data-i18n="veildesk.pricing.tNote">一次性买断 · 5 台电脑离线激活</span></div>
-          <a class="btn btn--secondary" href="mailto:sales@fresnelworks.com?subject=VeilDesk%20%E5%9B%A2%E9%98%9F%E7%89%88%E9%87%87%E8%B4%AD%20%2F%20Windows%20%E7%89%88%E9%A2%84%E7%BA%A6" data-i18n="veildesk.pricing.tCta">邮件咨询团队采购 / 预约 Windows 版</a>
+          <a class="btn btn--secondary" href="mailto:sales@fresnelworks.com?subject=VeilDesk%20%E5%9B%A2%E9%98%9F%E7%89%88%E9%87%87%E8%B4%AD%20%2F%20Windows%20%E7%89%88%E9%A2%84%E7%BA%A6" data-checkout-sku="veildesk:team" data-i18n="veildesk.pricing.tCta">邮件咨询团队采购 / 预约 Windows 版</a>
           <ul class="plan__list">
             <li data-i18n="veildesk.pricing.t1">包含 5 个个人版完整授权（含团队密码本无冲突合并）</li>
             <li data-i18n="veildesk.pricing.t2">离线授权文件，内网电脑无需联网激活</li>
@@ -471,6 +534,15 @@ main > .hero { padding-top: var(--hgap) !important; height: calc(100svh - 52px) 
             <li data-i18n="veildesk.pricing.t5">满 1 年后可选半价续费更新</li>
           </ul>
         </article>
+      </div>
+      <div style="margin-top:20px;padding:14px 18px;border:1px solid rgba(255,255,255,0.08);border-radius:8px;background:#0e1013;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:12.5px;color:#969ba6">
+        <span data-i18n="veildesk.pricing.guarantee">所有授权均允许商业使用，支持离线 Ed25519 验证与 14 天无理由退款保障。</span>
+        <div style="display:flex;flex-wrap:wrap;gap:14px">
+          <a href="/privacy/zh/" data-en-href="/privacy/" data-zh-href="/privacy/zh/" style="color:#d4d7de;text-decoration:underline;text-underline-offset:3px" data-i18n="common.privacy">隐私政策</a>
+          <a href="/terms/zh/" data-en-href="/terms/" data-zh-href="/terms/zh/" style="color:#d4d7de;text-decoration:underline;text-underline-offset:3px" data-i18n="common.terms">许可条款</a>
+          <a href="/refund/zh/" data-en-href="/refund/" data-zh-href="/refund/zh/" style="color:#d4d7de;text-decoration:underline;text-underline-offset:3px" data-i18n="common.refund">14 天退款</a>
+          <a href="https://license.fresnelworks.com/offline?product=veildesk" style="color:#d4d7de;text-decoration:underline;text-underline-offset:3px" data-i18n="common.offlineActivation">离线激活</a>
+        </div>
       </div>
     </div>
   </section>
@@ -514,9 +586,9 @@ main > .hero { padding-top: var(--hgap) !important; height: calc(100svh - 52px) 
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 id="close-h" data-i18n="veildesk.closing.h2">把客户文件留在自己电脑上</h2>
-        <p data-i18n="veildesk.closing.lead">macOS 原生版与开源 CLI 现已开放，一次性买断早鸟 ¥149 起，全程断网离线可用。</p>
+        <p data-i18n="veildesk.closing.lead">macOS 原生版开放抢先体验，一次性买断早鸟 ¥149 起，全程断网离线可用，支持 14 天无理由退款。</p>
       </div>
-      <a class="btn btn--primary btn--xl" href="https://github.com/fresnelworks/VeilDesk/releases/latest"><span data-i18n="veildesk.closing.cta">下载隐案 (.dmg)</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary btn--xl" href="mailto:hi@fresnelworks.com?subject=%E9%9A%90%E6%A1%88%20VeilDesk%20macOS%20%E6%8A%A2%E5%85%88%E4%BD%93%E9%AA%8C" data-download-product="veildesk" data-live-label-en="Download VeilDesk (.dmg)" data-live-label-zh="下载隐案 (.dmg)"><span data-i18n="veildesk.closing.cta">申请 macOS 抢先体验</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -535,23 +607,27 @@ main > .hero { padding-top: var(--hgap) !important; height: calc(100svh - 52px) 
         <div class="span-2 footer__col">
           <h3 data-i18n="veildesk.closing.colResources">资源</h3>
           <ul>
-            <li><a href="https://github.com/fresnelworks/VeilDesk" data-i18n="veildesk.closing.githubCli">GitHub 与 CLI</a></li>
-            <li><a href="https://license.fresnelworks.com/manage" data-i18n="common.seatManager">授权管理</a></li>
+            <li><a href="https://github.com/fresnelworks" data-i18n="veildesk.closing.githubCli">菲涅尔工坊 GitHub</a></li>
+            <li><a href="https://license.fresnelworks.com/manage?product=veildesk" data-i18n="common.seatManager">席位管理</a></li>
+            <li><a href="https://license.fresnelworks.com/offline?product=veildesk" data-i18n="common.offlineActivation">离线激活</a></li>
             <li><a href="#faq" data-i18n="veildesk.nav.faq">常见问题</a></li>
           </ul>
         </div>
         <div class="span-2 footer__col">
           <h3 data-i18n="common.studioName">菲涅尔工坊</h3>
           <ul>
-            <li><a href="/" data-i18n="common.allApps">全部应用</a></li>
-            <li><a href="/muxbench/" data-i18n="common.muxbenchBrand">汇测</a></li>
-            <li><a href="/aria2flow/" data-i18n="common.aria2flowBrand">轻流</a></li>
+            <li><a href="/zh/" data-en-href="/" data-zh-href="/zh/" data-i18n="common.allApps">全部应用</a></li>
+            <li><a href="/muxbench/zh/" data-en-href="/muxbench/" data-zh-href="/muxbench/zh/" data-i18n="common.muxbenchBrand">汇测</a></li>
+            <li><a href="/aria2flow/zh/" data-en-href="/aria2flow/" data-zh-href="/aria2flow/zh/" data-i18n="common.aria2flowBrand">轻流</a></li>
+            <li><a href="/privacy/zh/" data-en-href="/privacy/" data-zh-href="/privacy/zh/" data-i18n="common.privacy">隐私政策</a></li>
+            <li><a href="/terms/zh/" data-en-href="/terms/" data-zh-href="/terms/zh/" data-i18n="common.terms">许可条款</a></li>
+            <li><a href="/refund/zh/" data-en-href="/refund/" data-zh-href="/refund/zh/" data-i18n="common.refund">14 天退款</a></li>
           </ul>
         </div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 <a href="/" data-i18n="common.studioName">菲涅尔工坊</a> · <span data-i18n="common.veildeskBrand">隐案</span></span>
-        <div class="socials"><a href="https://github.com/fresnelworks/VeilDesk" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg></a></div>
+        <span>&copy; 2026 <a href="/zh/" data-i18n="common.studioName">菲涅尔工坊</a> · <span data-i18n="common.veildeskBrand">隐案</span></span>
+        <div class="socials"><a href="https://github.com/fresnelworks" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg></a></div>
       </div>
     </div>
   </div>
@@ -564,5 +640,7 @@ main > .hero { padding-top: var(--hgap) !important; height: calc(100svh - 52px) 
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script src="/assets/studio.js" defer></script>
+<script src="/assets/commerce-config.js" defer></script>
+<script src="/assets/checkout.js" defer></script>
 </body>
 </html>

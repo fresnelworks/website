@@ -4,16 +4,79 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VeilDesk — Offline Office, PDF, Screenshot &amp; Clinical Redaction Workbench</title>
-<meta name="description" content="Zero-network redaction and fuzzy AI restoration for Word, Excel, PowerPoint, scanned PDFs (offline Vision OCR), screenshots, and DICOMs. Native macOS app &amp; open CLI.">
+<meta name="description" content="Zero-network redaction and fuzzy AI restoration for Word, Excel, PowerPoint, scanned PDFs (offline Vision OCR), screenshots, and DICOMs. Native macOS app.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="FresnelWorks">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:url" content="https://fresnelworks.com/veildesk/">
 <meta property="og:title" content="VeilDesk — Offline Office, PDF, Screenshot &amp; Clinical Redaction Workbench">
 <meta property="og:description" content="Scrub Office docs, scanned PDFs, screenshots &amp; DICOMs locally with zero network calls, proportional Excel scaling, and native Word Track Changes restoration.">
-<meta property="og:image" content="share.jpg">
+<meta property="og:image" content="https://fresnelworks.com/veildesk/share.jpg">
+<meta property="og:image:alt" content="VeilDesk offline redaction workbench for Word, Excel, PDF, screenshots, and DICOM">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VeilDesk — Offline Office, PDF, Screenshot &amp; Clinical Redaction Workbench">
+<meta name="twitter:description" content="Scrub Office docs, scanned PDFs, screenshots &amp; DICOMs locally with zero network calls and native Word Track Changes restoration.">
+<meta name="twitter:image" content="https://fresnelworks.com/veildesk/share.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0c0e">
 <link rel="canonical" href="https://fresnelworks.com/veildesk/">
+<link rel="alternate" hreflang="en" href="https://fresnelworks.com/veildesk/">
+<link rel="alternate" hreflang="zh-CN" href="https://fresnelworks.com/veildesk/zh">
+<link rel="alternate" hreflang="x-default" href="https://fresnelworks.com/veildesk/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://fresnelworks.com/veildesk/#software",
+      "name": "VeilDesk",
+      "alternateName": "隐案",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "Document Redaction & Compliance Workbench",
+      "operatingSystem": "macOS 14.0 or later",
+      "url": "https://fresnelworks.com/veildesk/",
+      "image": "https://fresnelworks.com/veildesk/share.jpg",
+      "description": "Zero-network reversible redaction workbench for Word, Excel, PowerPoint, scanned PDFs, screenshots, and DICOM files with Argon2id + AES-256-GCM local vaults and Word Track Changes restoration.",
+      "offers": [
+        { "@type": "Offer", "name": "VeilDesk Personal License", "price": "49", "priceCurrency": "USD", "url": "https://fresnelworks.com/veildesk/#pricing" },
+        { "@type": "Offer", "name": "VeilDesk Team License (5 Seats)", "price": "249", "priceCurrency": "USD", "url": "https://fresnelworks.com/veildesk/#pricing" }
+      ],
+      "publisher": { "@type": "Organization", "name": "FresnelWorks", "url": "https://fresnelworks.com/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does VeilDesk ever connect to the internet?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No by default. The Rust redaction core compiles with zero external network libraries and automatic update checks are off by default." }
+        },
+        {
+          "@type": "Question",
+          "name": "How does financial scaling work in Excel?",
+          "acceptedAnswer": { "@type": "Answer", "text": "VeilDesk multiplies raw currency cells by one local factor while skipping calendar years, small ratios, and formulas so every SUM and margin cell still computes." }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens after 1 year of updates?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Your version keeps running offline forever with no lockout. If you want newer releases later, you can renew updates at half price." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "FresnelWorks", "item": "https://fresnelworks.com/" },
+        { "@type": "ListItem", "position": 2, "name": "VeilDesk", "item": "https://fresnelworks.com/veildesk/" }
+      ]
+    }
+  ]
+}
+</script>
 <meta name="site-kind" content="software">
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -255,10 +318,10 @@ main > .hero { padding-top: var(--hgap) !important; height: calc(100svh - 52px) 
     <div class="wrap"><div class="hero-text">
       <div class="hero__c">
         <h1 id="hero-h" data-i18n="veildesk.hero.h1">Offline Office, PDF &amp; Clinical Redaction</h1>
-        <p class="hero__lead" data-i18n="veildesk.hero.lead">Replace client entities, scale Excel figures without breaking formulas, visually burn out scanned PDFs, region screenshots (⌃⌥S) &amp; DICOMs via offline OCR, sweep every entity for 0 residuals, and restore Claude or ChatGPT edits back into Word with native Track Changes.</p>
+        <p class="hero__lead" data-i18n="veildesk.hero.lead">Scrub client names, scale Excel financials without breaking formulas, and burn out scanned PDFs, screenshots &amp; DICOMs via offline OCR—then restore Claude or ChatGPT edits back into Word with native Track Changes.</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href="https://github.com/fresnelworks/VeilDesk/releases/latest" data-i18n="veildesk.hero.ctaPrimary">Download macOS (.dmg)</a>
-          <a class="btn btn--secondary" href="https://github.com/fresnelworks/VeilDesk" data-i18n="veildesk.hero.ctaSecondary">View Open CLI on GitHub</a>
+          <a class="btn btn--primary" href="mailto:hi@fresnelworks.com?subject=VeilDesk%20macOS%20Early%20Access" data-download-product="veildesk" data-live-label-en="Download macOS (.dmg)" data-live-label-zh="下载 macOS 原生版 (.dmg)" data-i18n="veildesk.hero.ctaPrimary">Request macOS Early Access</a>
+          <a class="btn btn--secondary" href="#workbench" data-i18n="veildesk.hero.ctaSecondary">Inspect Workbench</a>
         </div>
       </div>
       <div class="hero__window frame" data-visual role="img" aria-label="VeilDesk desktop window scrubbing a Share Purchase Agreement and restoring AI redlines locally">
@@ -474,14 +537,14 @@ main > .hero { padding-top: var(--hgap) !important; height: calc(100svh - 52px) 
     <div class="wrap">
       <div class="section-head">
         <h2 id="pricing-h" data-i18n="veildesk.pricing.h2">One-time pricing · Native macOS &amp; CLI</h2>
-        <p data-i18n="veildesk.pricing.lead">Native macOS 14+ DMG installer and open-source CLI are available now (Windows WinUI 3 client in development). Single-file use is free with no account required; paid licenses include 1 year of updates and run offline forever.</p>
+        <p data-i18n="veildesk.pricing.lead">Native macOS 14+ early-access build is ready on request while public CDN and self-serve checkout finalize (Windows WinUI 3 client in development). Paid licenses include 1 year of updates, run offline forever, and carry a 14-day refund guarantee.</p>
       </div>
       <div class="grid">
         <article class="card card--plan is-featured span-6">
           <h3 data-i18n="veildesk.pricing.pTitle">Personal</h3>
           <p data-i18n="veildesk.pricing.pSub">For lawyers, M&amp;A analysts, clinicians, and finance teams</p>
           <div class="price"><span class="t-stat" data-i18n="veildesk.pricing.pPrice">$49</span><span class="t-small muted" data-i18n="veildesk.pricing.pNote">Early bird ($69 after launch) · 1 year of updates</span></div>
-          <a class="btn btn--primary" href="https://github.com/fresnelworks/VeilDesk/releases/latest" data-i18n="veildesk.pricing.pCta">Download macOS (.dmg)</a>
+          <a class="btn btn--primary" href="mailto:sales@fresnelworks.com?subject=VeilDesk%20Personal%20License%20(%2449%20Early%20Bird)" data-checkout-sku="veildesk:personal" data-i18n="veildesk.pricing.pCta">Order Personal License ($49)</a>
           <ul class="plan__list">
             <li data-i18n="veildesk.pricing.p1">Whole-folder batch scrub &amp; Finder Quick Action (.docx, .xlsx, .pptx, .pdf, images, DICOM)</li>
             <li data-i18n="veildesk.pricing.p2">Offline Vision OCR, PDF find &amp; redact, red-seal &amp; QR auto-masking</li>
@@ -495,7 +558,7 @@ main > .hero { padding-top: var(--hgap) !important; height: calc(100svh - 52px) 
           <h3 data-i18n="veildesk.pricing.tTitle">Team (5 seats)</h3>
           <p data-i18n="veildesk.pricing.tSub">For law firms, legal ops, deal teams, and IRB research cohorts (invoices &amp; PO supported)</p>
           <div class="price"><span class="t-stat" data-i18n="veildesk.pricing.tPrice">$249</span><span class="t-small muted" data-i18n="veildesk.pricing.tNote">One-time · 5 offline seats</span></div>
-          <a class="btn btn--secondary" href="mailto:sales@fresnelworks.com?subject=VeilDesk%20Team%20License%20%2F%20Windows%20Waitlist" data-i18n="veildesk.pricing.tCta">Email for Team License / Windows Waitlist</a>
+          <a class="btn btn--secondary" href="mailto:sales@fresnelworks.com?subject=VeilDesk%20Team%20License%20%2F%20Windows%20Waitlist" data-checkout-sku="veildesk:team" data-i18n="veildesk.pricing.tCta">Email for Team License / Windows Waitlist</a>
           <ul class="plan__list">
             <li data-i18n="veildesk.pricing.t1">Everything in Personal for 5 offline machines + vault merge</li>
             <li data-i18n="veildesk.pricing.t2">Offline license file with zero activation pings</li>
@@ -504,6 +567,15 @@ main > .hero { padding-top: var(--hgap) !important; height: calc(100svh - 52px) 
             <li data-i18n="veildesk.pricing.t5">Optional 50% update renewal after year 1</li>
           </ul>
         </article>
+      </div>
+      <div style="margin-top:20px;padding:14px 18px;border:1px solid rgba(255,255,255,0.08);border-radius:8px;background:#0e1013;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:12.5px;color:#969ba6">
+        <span data-i18n="veildesk.pricing.guarantee">Every license includes commercial use, a 14-day no-questions-asked refund guarantee, and offline Ed25519 verification.</span>
+        <div style="display:flex;flex-wrap:wrap;gap:14px">
+          <a href="/privacy/" data-en-href="/privacy/" data-zh-href="/privacy/zh/" style="color:#d4d7de;text-decoration:underline;text-underline-offset:3px" data-i18n="common.privacy">Privacy</a>
+          <a href="/terms/" data-en-href="/terms/" data-zh-href="/terms/zh/" style="color:#d4d7de;text-decoration:underline;text-underline-offset:3px" data-i18n="common.terms">Terms</a>
+          <a href="/refund/" data-en-href="/refund/" data-zh-href="/refund/zh/" style="color:#d4d7de;text-decoration:underline;text-underline-offset:3px" data-i18n="common.refund">14-Day Refund</a>
+          <a href="https://license.fresnelworks.com/offline?product=veildesk" style="color:#d4d7de;text-decoration:underline;text-underline-offset:3px" data-i18n="common.offlineActivation">Offline Activation</a>
+        </div>
       </div>
     </div>
   </section>
@@ -565,9 +637,9 @@ main > .hero { padding-top: var(--hgap) !important; height: calc(100svh - 52px) 
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 id="close-h" data-i18n="veildesk.closing.h2">Keep client files on your machine</h2>
-        <p data-i18n="veildesk.closing.lead">Native macOS app &amp; open-source CLI available now, from $49 one-time with offline licensing.</p>
+        <p data-i18n="veildesk.closing.lead">Native macOS app in early access, from $49 one-time with perpetual offline licensing and a 14-day refund guarantee.</p>
       </div>
-      <a class="btn btn--primary btn--xl" href="https://github.com/fresnelworks/VeilDesk/releases"><span data-i18n="veildesk.closing.cta">Download VeilDesk</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <a class="btn btn--primary btn--xl" href="mailto:hi@fresnelworks.com?subject=VeilDesk%20macOS%20Early%20Access" data-download-product="veildesk" data-live-label-en="Download VeilDesk (.dmg)" data-live-label-zh="下载隐案 (.dmg)"><span data-i18n="veildesk.closing.cta">Request macOS Early Access</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -586,23 +658,27 @@ main > .hero { padding-top: var(--hgap) !important; height: calc(100svh - 52px) 
         <div class="span-2 footer__col">
           <h3 data-i18n="veildesk.closing.colResources">Resources</h3>
           <ul>
-            <li><a href="https://github.com/fresnelworks/VeilDesk" data-i18n="veildesk.closing.githubCli">GitHub &amp; CLI</a></li>
-            <li><a href="https://license.fresnelworks.com/manage" data-i18n="common.seatManager">Seat Manager</a></li>
+            <li><a href="https://github.com/fresnelworks" data-i18n="veildesk.closing.githubCli">FresnelWorks GitHub</a></li>
+            <li><a href="https://license.fresnelworks.com/manage?product=veildesk" data-i18n="common.seatManager">Seat Manager</a></li>
+            <li><a href="https://license.fresnelworks.com/offline?product=veildesk" data-i18n="common.offlineActivation">Offline Activation</a></li>
             <li><a href="#faq" data-i18n="veildesk.nav.faq">Questions</a></li>
           </ul>
         </div>
         <div class="span-2 footer__col">
           <h3 data-i18n="common.studioName">FresnelWorks</h3>
           <ul>
-            <li><a href="/" data-i18n="common.allApps">All Apps</a></li>
-            <li><a href="/muxbench/" data-i18n="common.muxbenchBrand">MuxBench</a></li>
-            <li><a href="/aria2flow/" data-i18n="common.aria2flowBrand">Aria2Flow</a></li>
+            <li><a href="/" data-en-href="/" data-zh-href="/zh/" data-i18n="common.allApps">All Apps</a></li>
+            <li><a href="/muxbench/" data-en-href="/muxbench/" data-zh-href="/muxbench/zh/" data-i18n="common.muxbenchBrand">MuxBench</a></li>
+            <li><a href="/aria2flow/" data-en-href="/aria2flow/" data-zh-href="/aria2flow/zh/" data-i18n="common.aria2flowBrand">Aria2Flow</a></li>
+            <li><a href="/privacy/" data-en-href="/privacy/" data-zh-href="/privacy/zh/" data-i18n="common.privacy">Privacy</a></li>
+            <li><a href="/terms/" data-en-href="/terms/" data-zh-href="/terms/zh/" data-i18n="common.terms">Terms</a></li>
+            <li><a href="/refund/" data-en-href="/refund/" data-zh-href="/refund/zh/" data-i18n="common.refund">14-Day Refund</a></li>
           </ul>
         </div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 <a href="/" data-i18n="common.studioName">FresnelWorks</a> · <span data-i18n="common.veildeskBrand">VeilDesk</span></span>
-        <div class="socials"><a href="https://github.com/fresnelworks/VeilDesk" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg></a></div>
+        <div class="socials"><a href="https://github.com/fresnelworks" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg></a></div>
       </div>
     </div>
   </div>
@@ -615,5 +691,7 @@ main > .hero { padding-top: var(--hgap) !important; height: calc(100svh - 52px) 
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
 <script src="/assets/studio.js" defer></script>
+<script src="/assets/commerce-config.js" defer></script>
+<script src="/assets/checkout.js" defer></script>
 </body>
 </html>

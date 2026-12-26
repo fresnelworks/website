@@ -58,15 +58,30 @@
     return false;
   }
 
-  // 2. Translate MuxBench header nav & hero text for non-EN/ZH-CN mainstream languages
+  // 2. Fix legacy anchor targets & translate MuxBench header nav for non-EN/ZH-CN languages
+  function fixLegacyAnchors() {
+    document.querySelectorAll('a[href*="#protocols"], a[href*="#workbench"]').forEach((a) => {
+      const href = a.getAttribute("href") || "";
+      if (href.includes("#protocols")) {
+        a.setAttribute("href", href.replace("#protocols", "#architecture"));
+      } else if (href.includes("#workbench")) {
+        a.setAttribute("href", href.replace("#workbench", "#instruments"));
+      }
+    });
+  }
+
   function applyMuxBenchOverlay(lang) {
+    fixLegacyAnchors();
     const i18n = window.i18next;
     if (!i18n || !i18n.isInitialized) return;
     if (lang === "en" || lang === "zh-CN") return;
 
     const navMap = {
-      "#transports": "muxbench.nav.transports",
+      "#protocols": "muxbench.nav.architecture",
+      "#architecture": "muxbench.nav.architecture",
+      "#transports": "muxbench.nav.architecture",
       "#scenarios": "muxbench.nav.scenarios",
+      "#workbench": "muxbench.nav.instruments",
       "#instruments": "muxbench.nav.instruments",
       "/muxbench/examples": "muxbench.nav.examples",
       "/muxbench/zh/examples": "muxbench.nav.examples",
@@ -153,6 +168,7 @@
     requestAnimationFrame(() => setTimeout(tryInstall, 60));
 
     const observer = new MutationObserver(() => {
+      fixLegacyAnchors();
       if (
         !document.querySelector("header [data-lang-switcher]") ||
         !document.querySelector("header [data-app-switcher]")

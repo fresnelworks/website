@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0c0e">
+  <title>感谢购买 — 菲涅尔工坊</title>
+  <meta name="description" content="订单已确认。请查收授权密钥邮件并按指引完成本机或离线内网激活。">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/precision.css">
+  <link rel="stylesheet" href="/assets/i18n/i18n.css">
+</head>
+<body class="is-home">
+  <header class="topbar">
+    <div class="home-wrap topbar__inner">
+      <div class="brand-group">
+        <a class="brand-link" href="/zh/">
+          <svg width="19" height="19" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/>
+            <polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/>
+            <polygon points="12,43 24,43 24,50 17,56 12,56" fill="currentColor"/>
+            <polygon points="45,27 52,27 45,36 38,36" fill="#e57a2e"/>
+          </svg>
+          <span>菲涅尔工坊</span>
+        </a>
+      </div>
+      <div class="home-nav-right">
+        <nav class="home-nav-links-desktop" aria-label="主导航" style="display:flex;align-items:center;gap:2px">
+          <a class="home-nav-link" href="/muxbench/zh/">汇测</a>
+          <a class="home-nav-link" href="/veildesk/zh">隐案</a>
+          <a class="home-nav-link" href="https://license.fresnelworks.com/manage">授权管理</a>
+        </nav>
+        <a class="lang-pill" id="thanksLangSwitch" href="/thanks/" hreflang="en">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="home-main">
+    <div class="home-wrap">
+      <article class="prose-shell" style="max-width:none">
+        <div>
+          <p style="font-family:var(--font-mono);font-size:11.5px;color:#6ee7b7;letter-spacing:0.06em;margin:0 0 8px">订单已确认</p>
+          <h1 class="home-h1" id="thanksTitle">感谢购买菲涅尔工坊软件。</h1>
+        </div>
+        <p style="font-size:0.9375rem;line-height:1.7" id="thanksLead">
+          系统正在自动签发你的永久授权密钥，并由 <code>licenses@fresnelworks.com</code> 发送至你的下单邮箱（通常 1 分钟内送达，如未看到请检查垃圾邮件箱）。
+        </p>
+
+        <h2>下一步操作</h2>
+        <ol style="margin:0;padding-left:20px;display:grid;gap:10px;color:var(--muted);font-size:14px;line-height:1.7">
+          <li><strong>下载 macOS 安装包</strong>（如已安装可直接跳过）。</li>
+          <li id="thanksActivateStep"><strong>一键激活：</strong>打开软件的授权页面，粘贴邮件中的密钥并点击激活；激活后本机保存 Ed25519 离线证书，从此可永久断网运行。</li>
+          <li><strong>内网/断网电脑？</strong>可在任意联网设备访问 <a id="thanksOfflineLink" href="https://license.fresnelworks.com/offline">离线激活门户</a> 签发绑定本机的离线证书文件。</li>
+        </ol>
+
+        <div class="btn-row" style="margin-top:8px">
+          <a class="btn btn--primary" id="thanksDownloadBtn" href="/muxbench/zh/download/">下载安装包</a>
+          <a class="btn btn--secondary" id="thanksManageBtn" href="https://license.fresnelworks.com/manage">打开席位管理</a>
+          <a class="btn btn--ghost" id="thanksOfflineBtn" href="https://license.fresnelworks.com/offline">内网离线激活</a>
+        </div>
+
+        <p style="font-size:13px;color:var(--muted);margin-top:12px">
+          如 5 分钟后仍未收到密钥或需要开具发票，请携带订单回执致信 <a href="mailto:hi@fresnelworks.com">hi@fresnelworks.com</a>。所有授权均享有 <a href="/refund/zh/">14 天无理由退款保障</a>。
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="home-footer">
+    <div class="home-wrap home-footer__inner">
+      <span>&copy; 2026 菲涅尔工坊</span>
+      <nav class="home-footer__links" aria-label="页脚链接">
+        <a href="/zh/">全部应用</a>
+        <a href="/privacy/zh/">隐私政策</a>
+        <a href="/terms/zh/">许可条款</a>
+        <a href="/refund/zh/">14 天退款</a>
+        <a href="mailto:hi@fresnelworks.com">邮件支持</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/assets/commerce-config.js" defer></script>
+  <script src="/assets/checkout.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const qs = new URLSearchParams(window.location.search);
+      const product = (qs.get("product") || "").toLowerCase();
+      const tier = (qs.get("tier") || "").toLowerCase();
+      const langLink = document.getElementById("thanksLangSwitch");
+      if (langLink && window.location.search) langLink.href = "/thanks/" + window.location.search;
+
+      const meta = {
+        muxbench: {
+          name: "汇测 (MuxBench)",
+          step: "<strong>一键激活：</strong>打开 <strong>汇测 &rarr; 授权与试用</strong>，粘贴 <code>MUX-...</code> 密钥并点击激活即可永久离线使用。",
+          dlHref: "/muxbench/zh/download/",
+          dlLabel: "下载汇测 macOS 版",
+        },
+        veildesk: {
+          name: "隐案 (VeilDesk)",
+          step: "<strong>一键激活：</strong>打开 <strong>隐案 &rarr; 设置 &rarr; 授权</strong>，粘贴 <code>VDK-...</code> 密钥并点击激活即可永久离线使用。",
+          dlHref: "mailto:hi@fresnelworks.com?subject=%E9%9A%90%E6%A1%88%20VeilDesk%20macOS%20DMG%20%E4%B8%8B%E8%BD%BD",
+          dlLabel: "下载隐案 macOS 版",
+        },
+      }[product];
+
+      if (!meta) return;
+      const tierLabel = tier === "team" ? " 团队版" : tier === "personal" ? " 个人版" : "";
+      document.title = `感谢购买 — ${meta.name} · 菲涅尔工坊`;
+      document.getElementById("thanksTitle").textContent = `感谢购买 ${meta.name}${tierLabel}。`;
+      document.getElementById("thanksActivateStep").innerHTML = meta.step;
+      document.getElementById("thanksManageBtn").href = `https://license.fresnelworks.com/manage?product=${product}`;
+      document.getElementById("thanksOfflineBtn").href = `https://license.fresnelworks.com/offline?product=${product}`;
+      document.getElementById("thanksOfflineLink").href = `https://license.fresnelworks.com/offline?product=${product}`;
+
+      const dlBtn = document.getElementById("thanksDownloadBtn");
+      dlBtn.textContent = meta.dlLabel;
+      const cfg = window.FresnelCommerceConfig || {};
+      const directUrl = cfg.downloads && cfg.downloads[product];
+      if (directUrl) {
+        dlBtn.href = directUrl;
+        dlBtn.setAttribute("download", "");
+      } else {
+        dlBtn.href = meta.dlHref;
+      }
+    });
+  </script>
+</body>
+</html>

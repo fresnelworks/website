@@ -16,7 +16,7 @@
     "copied": "Copiado",
     "toggleMenu": "Abrir menú",
     "download": "Descargar",
-    "downloadDmg": "Descargar DMG",
+    "downloadDmg": "Descargar macOS",
     "free": "Gratis",
     "sourceCode": "Código fuente",
     "alsoByStudio": "También de FresnelWorks",
@@ -26,36 +26,45 @@
     "veildeskName": "VeilDesk",
     "veildeskBrand": "VeilDesk",
     "aria2flowName": "Aria2Flow",
-    "aria2flowBrand": "Aria2Flow"
+    "aria2flowBrand": "Aria2Flow",
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "refund": "Reembolso 14 días",
+    "notFound": "Página no encontrada"
   },
   "home": {
     "meta": {
       "title": "FresnelWorks — Diseñado con precisión óptica",
-      "description": "Estudio independiente que crea herramientas nativas locales para macOS y Windows: MuxBench, VeilDesk y Aria2Flow."
+      "description": "Estudio independiente que crea herramientas nativas locales para macOS: MuxBench, VeilDesk y Aria2Flow."
     },
     "h1": "Diseñado con precisión óptica.",
-    "lead": "Un estudio independiente que forja instrumentos nativos duraderos para macOS y Windows. Puramente local, silencioso y veloz.",
+    "lead": "Un estudio independiente que forja instrumentos nativos duraderos para macOS (cliente Windows en desarrollo). Puramente local, silencioso y veloz.",
     "indexLabel": "Software",
     "muxDesc": "Banco de telemetría de hardware y terminal serie VT100 para macOS",
     "veilDesc": "Anonimización reversible sin conexión de documentos, PDF y capturas",
     "ariaDesc": "Cliente nativo de macOS para servidores aria2 locales y remotos",
-    "muxMeta": "macOS",
-    "veilMeta": "macOS · Win",
+    "muxMeta": "macOS · Apple Silicon",
+    "veilMeta": "macOS · Win pronto",
     "ariaMeta": "macOS · Gratis"
   },
   "about": {
     "meta": {
       "title": "Acerca de — FresnelWorks",
-      "description": "FresnelWorks es un estudio independiente que forja instrumentos nativos locales y duraderos para macOS y Windows."
+      "description": "FresnelWorks es un estudio independiente que crea instrumentos nativos locales para macOS sin cuentas ni telemetría."
     },
     "h1": "Software forjado como un instrumento óptico.",
-    "intro": "Llamado así por la lente escalonada de Fresnel que concentra la luz dispersa en un solo haz nítido, FresnelWorks es un estudio independiente que construye instrumentos de escritorio duraderos para macOS y Windows. Creamos pocas herramientas enfocadas y las pulimos a fondo.",
+    "intro": "Llamado así por la lente escalonada de Fresnel que concentra la luz dispersa en un solo haz nítido, FresnelWorks es un estudio independiente que construye instrumentos nativos duraderos para macOS (con cliente Windows en desarrollo para VeilDesk). Creamos pocas herramientas enfocadas y las pulimos a fondo.",
     "principlesTitle": "Nuestro oficio",
     "p1": "<strong>Nativo hasta la base:</strong> Escrito en Swift, SwiftUI, Metal, Rust y WinUI para sentirse silencioso, inmediato e inseparable del sistema operativo.",
     "p2": "<strong>Privado por arquitectura:</strong> Telemetría de hardware, documentos confidenciales y descargas permanecen estrictamente en tu equipo. Sin cuentas, sin telemetría, sin sincronización oculta.",
-    "p3": "<strong>Directo y duradero:</strong> Licencias perpetuas sin conexión para <a href=\"/muxbench/\">MuxBench</a> y <a href=\"/veildesk/\">VeilDesk</a>, junto a herramientas gratuitas y open source como <a href=\"/aria2flow/\">Aria2Flow</a>.",
+    "p3": "<strong>Directo y duradero:</strong> Licencias perpetuas sin conexión para <a href=\"/muxbench/\">MuxBench</a> y <a href=\"/veildesk/\">VeilDesk</a> con <a href=\"/refund/\">garantía de reembolso de 14 días</a>, junto a herramientas open source gratuitas como <a href=\"/aria2flow/\">Aria2Flow</a>.",
     "contactTitle": "Contacto y Licencias",
-    "contactHtml": "Soporte: <a href=\"mailto:hi@fresnelworks.com\">hi@fresnelworks.com</a><br>Licencias para equipos y volumen: <a href=\"mailto:sales@fresnelworks.com\">sales@fresnelworks.com</a><br>Gestión de licencias y activación sin conexión: <a href=\"https://license.fresnelworks.com/manage\">license.fresnelworks.com</a>"
+    "contactHtml": "Soporte: <a href=\"mailto:hi@fresnelworks.com\">hi@fresnelworks.com</a><br>Licencias para equipos y volumen: <a href=\"mailto:sales@fresnelworks.com\">sales@fresnelworks.com</a><br>Gestión de licencias y activación sin conexión: <a href=\"https://license.fresnelworks.com/manage\">license.fresnelworks.com</a>",
+    "trustTitle": "Firma, garantías y políticas",
+    "t1": "<strong>Compilaciones notarizadas por Apple:</strong> las versiones de macOS están firmadas con Developer ID y notarizadas para pasar Gatekeeper incluso sin conexión.",
+    "t2": "<strong>Reembolso de 14 días sin preguntas:</strong> cada licencia Personal o de Equipo incluye reembolso íntegro durante 14 días.",
+    "t3": "<strong>Compras para equipos:</strong> facturas comerciales, órdenes de compra (PO) y licencias air-gapped vía <a href=\"mailto:sales@fresnelworks.com\">sales@fresnelworks.com</a>.",
+    "legalHtml": "Políticas: <a href=\"/privacy/\">Privacidad</a> &middot; <a href=\"/terms/\">Términos de licencia</a> &middot; <a href=\"/refund/\">Reembolso de 14 días</a>"
   },
   "aria2flow": {
     "meta": {
@@ -71,7 +80,7 @@
       "appTitle": "Aria2Flow para macOS",
       "h1Html": "Un cliente nativo y limpio de macOS para <span class=\"accent\">aria2 local y remoto</span>.",
       "leadHtml": "Diseñado desde el primer día para proxies inversos HTTPS/WSS sin puerto, secretos RPC complejos y daemons <code style=\"font-family:var(--font-mono);font-size:13px;color:var(--blue-deep)\">aria2c</code> locales, con modos Minimal y Completo y un discreto monitor en la barra de menú.",
-      "ctaPrimary": "Descargar DMG para macOS →",
+      "ctaPrimary": "Descargar para macOS →",
       "ctaSecondary": "Ver código en GitHub"
     },
     "spec": {
@@ -137,8 +146,8 @@
     },
     "install": {
       "h3": "Instalar mediante Homebrew",
-      "body": "Instala el binario universal notarizado desde el tap oficial de FresnelWorks en Homebrew o descarga el último DMG en GitHub Releases.",
-      "latestDmg": "Última versión DMG →"
+      "body": "Instala el binario universal notarizado desde el tap oficial de FresnelWorks en Homebrew o descarga la última versión en GitHub Releases.",
+      "latestDmg": "Última versión en GitHub →"
     }
   },
   "veildesk": {
@@ -154,9 +163,9 @@
     },
     "hero": {
       "h1": "Anonimización sin conexión para Office, PDF y datos clínicos",
-      "lead": "Sustituye nombres de clientes en local, escala importes de Excel sin romper fórmulas, censura PDF escaneados, capturas de región (⌃⌥S) y DICOM mediante OCR sin conexión y restaura los cambios de Claude o ChatGPT en Word con Control de cambios nativo.",
-      "ctaPrimary": "Descargar macOS (.dmg)",
-      "ctaSecondary": "Ver CLI abierta en GitHub"
+      "lead": "Sustituye nombres de clientes en local, escala importes de Excel sin romper fórmulas y censura PDF escaneados, capturas y DICOM mediante OCR sin conexión; después restaura los cambios de Claude o ChatGPT en Word con Control de cambios nativo.",
+      "ctaPrimary": "Solicitar acceso anticipado macOS",
+      "ctaSecondary": "Explorar el taller"
     },
     "workbench": {
       "h2": "Revisa cada sustitución antes de pegar",
@@ -179,12 +188,12 @@
     },
     "pricing": {
       "h2": "Pago único · macOS nativo y CLI",
-      "lead": "Instalador nativo DMG para macOS 14+ y CLI open source disponibles ahora (cliente Windows WinUI 3 en desarrollo). El uso con un archivo es gratis sin cuenta; las licencias de pago incluyen 1 año de actualizaciones y funcionan sin conexión para siempre.",
+      "lead": "Mientras finalizan el CDN público y el pago autoservicio, la app nativa para macOS 14+ está disponible en acceso anticipado bajo solicitud (cliente Windows WinUI 3 en desarrollo). Licencia perpetua sin conexión, 1 año de actualizaciones y reembolso de 14 días.",
       "pTitle": "Personal",
       "pSub": "Para abogados, analistas M&A, médicos investigadores y equipos financieros",
       "pPrice": "$49",
       "pNote": "Precio de lanzamiento ($69 después) · 1 año de actualizaciones",
-      "pCta": "Descargar macOS (.dmg)",
+      "pCta": "Solicitar licencia Personal ($49)",
       "p1": "Proceso por carpetas completas y Acción rápida de Finder (.docx, .xlsx, .pptx, .pdf, imágenes, DICOM)",
       "p2": "Vision OCR sin conexión, búsqueda y tachado en PDF, enmascarado auto de sellos y QR",
       "p3": "Escalado proporcional en Excel, desplazamiento de fechas HIPAA y Control de cambios en Word",
@@ -199,7 +208,8 @@
       "t2": "Archivo de licencia sin conexión y cero llamadas de activación",
       "t3": "Paquetes .veildesk-profile compartibles con reglas, glosarios y prompts",
       "t4": "Destrucción segura en un clic y atestación HIPAA 18",
-      "t5": "Renovación opcional de actualizaciones al 50 % tras el primer año"
+      "t5": "Renovación opcional de actualizaciones al 50 % tras el primer año",
+      "guarantee": "Uso comercial incluido, verificación sin conexión Ed25519 y garantía de reembolso de 14 días."
     },
     "faq": {
       "h2": "Preguntas frecuentes",
@@ -217,12 +227,12 @@
     },
     "closing": {
       "h2": "Mantén los archivos de clientes en tu equipo",
-      "lead": "App nativa de macOS y CLI open source disponibles ahora, desde $49 pago único con licencia sin conexión.",
-      "cta": "Descargar VeilDesk",
+      "lead": "App nativa de macOS en acceso anticipado, desde $49 pago único sin conexión con reembolso de 14 días.",
+      "cta": "Solicitar acceso anticipado macOS",
       "lede": "Banco de anonimización sin conexión para Office, PDF, capturas y datos clínicos.",
       "colProduct": "Producto",
       "colResources": "Recursos",
-      "githubCli": "GitHub y CLI"
+      "githubCli": "GitHub de FresnelWorks"
     }
   },
   "muxbench": {
@@ -325,7 +335,7 @@
       "pTitle": "Personal",
       "pSub": "Para ingenieros de firmware, robótica y sistemas embebidos (hasta 2 Mac)",
       "pPrice": "$39",
-      "pNote": "Lanzamiento · 1 año de actualizaciones incluido",
+      "pNote": "Early bird · 1 año de actualizaciones · Reembolso 14 días",
       "p1": "Los cinco instrumentos Metal/vDSP, Terminal puro y drivers USB",
       "p2": "Estructuras C, CAN/CAN-FD .dbc, Modbus RTU/TCP y pasarela MCP local",
       "p3": "Licencia perpetua Ed25519 sin conexión, sin caducidad ni bloqueos",

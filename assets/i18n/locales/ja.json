@@ -16,7 +16,7 @@
     "copied": "コピー済み",
     "toggleMenu": "メニューを開く",
     "download": "ダウンロード",
-    "downloadDmg": "DMG をダウンロード",
+    "downloadDmg": "macOS 版を入手",
     "free": "無料",
     "sourceCode": "ソースコード",
     "alsoByStudio": "FresnelWorks の他のアプリ",
@@ -26,36 +26,45 @@
     "veildeskName": "VeilDesk",
     "veildeskBrand": "VeilDesk",
     "aria2flowName": "Aria2Flow",
-    "aria2flowBrand": "Aria2Flow"
+    "aria2flowBrand": "Aria2Flow",
+    "privacy": "プライバシー",
+    "terms": "利用規約",
+    "refund": "14日間返金保証",
+    "notFound": "ページが見つかりません"
   },
   "home": {
     "meta": {
       "title": "FresnelWorks — 光学精度で設計されたデスクトップソフトウェア",
-      "description": "macOS と Windows 向けのローカルファーストなネイティブツールを開発する独立系スタジオ：MuxBench、VeilDesk、Aria2Flow。"
+      "description": "macOS 向けのローカルファーストなネイティブツールを開発する独立系スタジオ：MuxBench、VeilDesk、Aria2Flow。"
     },
     "h1": "光学精度で設計されたソフトウェア。",
-    "lead": "macOS と Windows のために、精密計器のようなネイティブツールを磨く独立系スタジオ。完全ローカル、静謐かつ高速。",
+    "lead": "macOS のために精密計器のようなネイティブツールを磨く独立系スタジオ（Windows 版は開発中）。完全ローカル、静謐かつ高速。",
     "indexLabel": "ソフトウェア",
     "muxDesc": "macOS ネイティブのハードウェアテレメトリ＆VT100 シリアル端末",
     "veilDesc": "完全オフラインの可逆ドキュメント・PDF・スクリーンショット匿名化ワークベンチ",
     "ariaDesc": "ローカル＆リモート aria2 向けネイティブ macOS クライアント",
-    "muxMeta": "macOS",
-    "veilMeta": "macOS · Win",
+    "muxMeta": "macOS · Apple Silicon",
+    "veilMeta": "macOS · Win 開発中",
     "ariaMeta": "macOS · 無料"
   },
   "about": {
     "meta": {
       "title": "概要 — FresnelWorks",
-      "description": "macOS と Windows のために、精密計器のようなローカルファースト・ネイティブソフトウェアを磨く独立系スタジオ。"
+      "description": "FresnelWorks はアカウント不要・完全ローカル動作の macOS 向けネイティブツールを開発する独立系スタジオです。"
     },
     "h1": "光学計器のように設計されたソフトウェア。",
-    "intro": "散乱した光を一本の鋭い平行光線へ集約するフレネルレンズにちなみ、FresnelWorks は macOS と Windows のための永続的なネイティブツールを制作する独立系スタジオです。少数精鋭の道具だけを深く磨き上げます。",
+    "intro": "散乱した光を一本の鋭い平行光線へ集約するフレネルレンズにちなみ、FresnelWorks は macOS 向けの永続的なネイティブツールを制作する独立系スタジオです（VeilDesk の Windows 版も開発中）。少数精鋭の道具だけを深く磨き上げます。",
     "principlesTitle": "ものづくりの指針",
     "p1": "<strong>ネイティブの極致：</strong>Swift、SwiftUI、Metal、Rust、WinUI で構築し、静謐で瞬時に応答する OS 本来の手触りを追求します。",
     "p2": "<strong>構造からのプライバシー：</strong>ハードウェア計測データ、機密文書、転送履歴は常に手元のマシンに留まります。アカウント不要、テレメトリなし、無断同期なし。",
-    "p3": "<strong>明快で永続的：</strong><a href=\"/muxbench/\">MuxBench</a> と <a href=\"/veildesk/\">VeilDesk</a> はオフライン検証可能な買い切りライセンスを提供し、<a href=\"/aria2flow/\">Aria2Flow</a> は無料オープンソースとして継続保守しています。",
+    "p3": "<strong>直接的かつ永続的：</strong><a href=\"/muxbench/\">MuxBench</a> と <a href=\"/veildesk/\">VeilDesk</a> は買い切りオフラインライセンスと <a href=\"/refund/\">14日間返金保証</a> を提供し、<a href=\"/aria2flow/\">Aria2Flow</a> は無料オープンソースとして継続保守しています。",
     "contactTitle": "お問い合わせ・ライセンス",
-    "contactHtml": "サポート：<a href=\"mailto:hi@fresnelworks.com\">hi@fresnelworks.com</a><br>チーム・法人ライセンス：<a href=\"mailto:sales@fresnelworks.com\">sales@fresnelworks.com</a><br>ライセンス管理・オフライン認証：<a href=\"https://license.fresnelworks.com/manage\">license.fresnelworks.com</a>"
+    "contactHtml": "サポート：<a href=\"mailto:hi@fresnelworks.com\">hi@fresnelworks.com</a><br>チーム・法人ライセンス：<a href=\"mailto:sales@fresnelworks.com\">sales@fresnelworks.com</a><br>ライセンス管理・オフライン認証：<a href=\"https://license.fresnelworks.com/manage\">license.fresnelworks.com</a>",
+    "trustTitle": "署名・保証・ポリシー",
+    "t1": "<strong>Apple 公証済みビルド：</strong>macOS リリースは Developer ID 署名と Apple 公証を完了しており、オフライン環境でも Gatekeeper を通過します。",
+    "t2": "<strong>14日間無条件返金保証：</strong>個人版・チーム版ともに購入後 14 日以内の全額返金に対応しています。",
+    "t3": "<strong>法人・チーム導入対応：</strong>請求書・発注書（PO）・エアギャップ向けオフライン証明書は <a href=\"mailto:sales@fresnelworks.com\">sales@fresnelworks.com</a> にて対応します。",
+    "legalHtml": "ポリシー：<a href=\"/privacy/\">プライバシーポリシー</a> &middot; <a href=\"/terms/\">ライセンス規約</a> &middot; <a href=\"/refund/\">14日間返金保証</a>"
   },
   "aria2flow": {
     "meta": {
@@ -71,7 +80,7 @@
       "appTitle": "Aria2Flow for macOS",
       "h1Html": "ローカル＆リモート aria2 のための<br><span class=\"accent\">洗練されたネイティブ macOS</span> クライアント。",
       "leadHtml": "ポート指定なしの HTTPS/WSS リバースプロキシ、複雑な RPC シークレット、ローカル <code style=\"font-family:var(--font-mono);font-size:13px;color:var(--blue-deep)\">aria2c</code> デーモンに最初から対応。ミニマル＆フルの2モードと静かなメニューバー常駐を備えます。",
-      "ctaPrimary": "macOS 版 DMG をダウンロード →",
+      "ctaPrimary": "macOS 版をダウンロード →",
       "ctaSecondary": "GitHub でソースを見る"
     },
     "spec": {
@@ -137,8 +146,8 @@
     },
     "install": {
       "h3": "Homebrew でインストール",
-      "body": "公式 FresnelWorks Homebrew Tap から公証済みユニバーサルバイナリをインストールするか、GitHub Releases から最新 DMG を取得できます。",
-      "latestDmg": "最新 DMG リリース →"
+      "body": "公式 FresnelWorks Homebrew Tap から公証済みユニバーサル版をインストールするか、GitHub Releases から最新リリースを取得できます。",
+      "latestDmg": "最新リリースを入手 →"
     }
   },
   "veildesk": {
@@ -154,9 +163,9 @@
     },
     "hero": {
       "h1": "オフラインで完結する Office・PDF・医療データの匿名化",
-      "lead": "AI に渡す前にローカルで社名・人名を置換し、Excel の数式を壊さず金額を比例スケーリング。スキャン PDF や範囲スクリーンショット（⌃⌥S）、DICOM もオフライン OCR で黒塗り焼込みでき、Claude や ChatGPT の修正後に Word の変更履歴付きで自動復元します。",
-      "ctaPrimary": "macOS 版をダウンロード (.dmg)",
-      "ctaSecondary": "GitHub でオープン CLI を見る"
+      "lead": "AI に渡す前にローカルで社名・人名を置換し、Excel の数式を壊さず金額を比例スケーリング。スキャン PDF・スクリーンショット・DICOM もオフライン OCR で黒塗り焼込みでき、Claude や ChatGPT の修正を Word の変更履歴付きで自動復元します。",
+      "ctaPrimary": "macOS 早期アクセスを申し込む",
+      "ctaSecondary": "ワークベンチを見る"
     },
     "workbench": {
       "h2": "貼り付ける前にすべての置換を確認",
@@ -179,12 +188,12 @@
     },
     "pricing": {
       "h2": "買い切りライセンス · ネイティブ macOS & CLI",
-      "lead": "macOS 14+ ネイティブ DMG とオープンソース CLI を提供中（Windows WinUI 3 版は開発中）。単一ファイルはアカウント不要で無料利用でき、買い切り版は 1 年間のアップデート付きで永久オフライン利用可能です。",
+      "lead": "公開 CDN とセルフサービス決済の最終準備中につき、macOS 14+ ネイティブ早期アクセス版をメールでご案内しています（Windows WinUI 3 版は開発中）。買い切り版は 1 年間のアップデート付きで永久オフライン利用可能、14日間返金保証付きです。",
       "pTitle": "パーソナル",
       "pSub": "弁護士、M&A アナリスト、財務担当、臨床研究者向け",
       "pPrice": "$49",
       "pNote": "アーリーバード（定価 $69）· 1 年間アップデート付き",
-      "pCta": "macOS 版をダウンロード (.dmg)",
+      "pCta": "個人ライセンスを注文 ($49)",
       "p1": "フォルダ一括処理＆Finder クイックアクション（Office / PDF / 画像 / DICOM）",
       "p2": "オフライン Vision OCR、PDF 検索黒塗り、印影・QR コード自動マスク",
       "p3": "Excel 比例スケーリング、HIPAA 日付シフト、Word 変更履歴復元",
@@ -199,7 +208,8 @@
       "t2": "外部通信なしのオフラインライセンスファイル",
       "t3": "共有可能な .veildesk-profile チームポリシー＆用語集",
       "t4": "案件終了時のワンクリック完全消去＆HIPAA 18 項目準拠証明",
-      "t5": "2 年目以降は任意の半額アップデート更新"
+      "t5": "2 年目以降は任意の半額アップデート更新",
+      "guarantee": "全ライセンス商用利用可・オフライン Ed25519 検証対応・14日間無条件返金保証付き。"
     },
     "faq": {
       "h2": "よくある質問",
@@ -217,12 +227,12 @@
     },
     "closing": {
       "h2": "顧客ファイルを常に手元のマシンに",
-      "lead": "macOS ネイティブアプリ＆オープン CLI 提供中。買い切り $49 から、完全オフライン認証対応。",
-      "cta": "VeilDesk をダウンロード",
+      "lead": "macOS ネイティブ版早期アクセス受付中。買い切り $49 から、完全オフライン認証・14日間返金保証付き。",
+      "cta": "macOS 早期アクセスを申し込む",
       "lede": "完全オフラインの Office・PDF・スクリーンショット・医療データ匿名化ワークベンチ。",
       "colProduct": "製品",
       "colResources": "リソース",
-      "githubCli": "GitHub & CLI"
+      "githubCli": "FresnelWorks GitHub"
     }
   },
   "muxbench": {
@@ -325,7 +335,7 @@
       "pTitle": "パーソナル",
       "pSub": "組み込み・ロボティクス・ファームウェア開発者向け（最大 2 台の Mac）",
       "pPrice": "$39",
-      "pNote": "アーリーバード · 1 年間アップデート付き",
+      "pNote": "アーリーバード · 1年間アップデート · 14日間返金保証",
       "p1": "全 5 つの Metal / vDSP 計器、純端末、内蔵 USB ドライバ",
       "p2": "C 構造体、CAN/CAN-FD .dbc、Modbus、ローカル MCP ゲートウェイ",
       "p3": "期限切れ・ロックなしの永久オフライン Ed25519 認証",

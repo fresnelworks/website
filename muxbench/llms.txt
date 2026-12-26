@@ -12,7 +12,7 @@
 - **Data-Driven 3D Attitude & Acknowledged Output Controls (`⌘2`)**: 6-DoF Euler horizon with live axis binding, configurable radial gauges, and `.board.json`-driven token-tracked controls showing device `ACK` + RTT, custom firmware `REFUSED` codes, or timeouts.
 - **Real-Hardware Modbus RTU / TCP Master (`⌘4`)**: Full real-hardware RTU/TCP response parsing, `FC 0x01/0x02/0x03/0x04/0x05/0x06/0x10`, exception decoding, `ABCD/CDAB/BADC/DCBA` Float32 byte order, CSV register map import, and raw ADU hex inspection.
 - **Generic Local MCP AI Hardware Gateway (`127.0.0.1:7777`)**: Spec-compliant JSON-RPC 2.0 MCP (11 tools with full JSON Schema `inputSchema` for ports, flash port yield, terminal read/regex wait, raw text/hex TX, DTR/RTS/BREAK, telemetry, and ACK commands) and REST API for Claude Code, Cursor, and pytest hardware-in-the-loop automation.
-- **No-Hardware Simulator Lab (external)**: The app contains no simulator. A free standalone Python 3.9+ script (`muxbench_sim_lab.py`, standard library only, downloadable from the Examples page at `https://muxbench.app/sim-lab/muxbench_sim_lab.py`) creates real macOS kernel PTYs under `/tmp/muxbench-sim/` and local TCP ports that stand in for devices (FOC drive with `0xA5` ACKs, batched IMU JSON, UAV `/*CSV*/` vibration, CAN/CAN-FD SLCAN with DBC frames, Modbus RTU/TCP servo, Zephyr-style shell + SEGGER RTT, VOFA+, Teleplot, X/YMODEM receiver). Each example has a matching `.board.json` workspace at `https://muxbench.app/sim-lab/<name>.board.json`.
+- **No-Hardware Simulator Lab (external)**: The app contains no simulator. A free standalone Python 3.9+ script (`muxbench_sim_lab.py`, standard library only, downloadable from the Examples page at `https://fresnelworks.com/muxbench/sim-lab/muxbench_sim_lab.py`) creates real macOS kernel PTYs under `/tmp/muxbench-sim/` and local TCP ports that stand in for devices (FOC drive with `0xA5` ACKs, batched IMU JSON, UAV `/*CSV*/` vibration, CAN/CAN-FD SLCAN with DBC frames, Modbus RTU/TCP servo, Zephyr-style shell + SEGGER RTT, VOFA+, Teleplot, X/YMODEM receiver). Each example has a matching `.board.json` workspace at `https://fresnelworks.com/muxbench/sim-lab/<name>.board.json`.
 
 ## Licensing
 
@@ -22,24 +22,24 @@
 
 ## Canonical URLs
 
-- [Home (English)](https://muxbench.app/)
-- [首页 (简体中文)](https://muxbench.app/zh)
-- [Download v0.6.0 (English)](https://muxbench.app/download)
-- [下载 v0.6.0 (简体中文)](https://muxbench.app/zh/download)
-- [Examples Hub (English)](https://muxbench.app/examples)
-- [示例库 (简体中文)](https://muxbench.app/zh/examples)
-- [Example: Interactive VT100 RTOS Shell](https://muxbench.app/examples/rtos-interactive-shell)
-- [Example: Acknowledged Commands (ACK / REFUSED)](https://muxbench.app/examples/acknowledged-commands)
-- [Example: 120 Hz Batched IMU Unpacker](https://muxbench.app/examples/imu-batched-unpack)
-- [Example: CAN Bus Vector .dbc & SLCAN](https://muxbench.app/examples/can-bus-dbc-ecu)
-- [Example: vDSP FFT Drone Resonance Waterfall](https://muxbench.app/examples/uav-vibration-waterfall)
-- [Example: Modbus RTU / TCP Servo Bench](https://muxbench.app/examples/modbus-servo-stand)
-- [Example: Local MCP AI Hardware-in-the-Loop Bridge](https://muxbench.app/examples/mcp-ai-hil-bridge)
-- [Software License Terms (English)](https://muxbench.app/terms)
-- [软件许可与使用条款 (简体中文)](https://muxbench.app/zh/terms)
-- [Privacy Policy (English)](https://muxbench.app/privacy)
-- [隐私政策 (简体中文)](https://muxbench.app/zh/privacy)
-- [Refund Policy (English)](https://muxbench.app/refund)
-- [退款政策 (简体中文)](https://muxbench.app/zh/refund)
-- [Offline Activation Portal](https://license.muxbench.app/offline)
-- [Self-Service Seat Manager](https://license.muxbench.app/manage)
+- [Home (English)](https://fresnelworks.com/muxbench/)
+- [首页 (简体中文)](https://fresnelworks.com/muxbench/zh)
+- [Download v0.6.0 (English)](https://fresnelworks.com/muxbench/download)
+- [下载 v0.6.0 (简体中文)](https://fresnelworks.com/muxbench/zh/download)
+- [Examples Hub (English)](https://fresnelworks.com/muxbench/examples)
+- [示例库 (简体中文)](https://fresnelworks.com/muxbench/zh/examples)
+- [Example: Interactive VT100 RTOS Shell](https://fresnelworks.com/muxbench/examples/rtos-interactive-shell)
+- [Example: Acknowledged Commands (ACK / REFUSED)](https://fresnelworks.com/muxbench/examples/acknowledged-commands)
+- [Example: 120 Hz Batched IMU Unpacker](https://fresnelworks.com/muxbench/examples/imu-batched-unpack)
+- [Example: CAN Bus Vector .dbc & SLCAN](https://fresnelworks.com/muxbench/examples/can-bus-dbc-ecu)
+- [Example: vDSP FFT Drone Resonance Waterfall](https://fresnelworks.com/muxbench/examples/uav-vibration-waterfall)
+- [Example: Modbus RTU / TCP Servo Bench](https://fresnelworks.com/muxbench/examples/modbus-servo-stand)
+- [Example: Local MCP AI Hardware-in-the-Loop Bridge](https://fresnelworks.com/muxbench/examples/mcp-ai-hil-bridge)
+- [Software License Terms (English)](https://fresnelworks.com/muxbench/terms)
+- [软件许可与使用条款 (简体中文)](https://fresnelworks.com/muxbench/zh/terms)
+- [Privacy Policy (English)](https://fresnelworks.com/muxbench/privacy)
+- [隐私政策 (简体中文)](https://fresnelworks.com/muxbench/zh/privacy)
+- [Refund Policy (English)](https://fresnelworks.com/muxbench/refund)
+- [退款政策 (简体中文)](https://fresnelworks.com/muxbench/zh/refund)
+- [Offline Activation Portal](https://license.fresnelworks.com/offline?product=muxbench)
+- [Self-Service Seat Manager](https://license.fresnelworks.com/manage?product=muxbench)

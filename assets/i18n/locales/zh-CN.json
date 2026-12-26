@@ -16,7 +16,7 @@
     "copied": "已复制",
     "toggleMenu": "展开菜单",
     "download": "下载",
-    "downloadDmg": "下载 DMG",
+    "downloadDmg": "下载 macOS 版",
     "free": "免费",
     "sourceCode": "GitHub 源码",
     "alsoByStudio": "同工作室出品",
@@ -26,36 +26,45 @@
     "veildeskName": "隐案",
     "veildeskBrand": "隐案",
     "aria2flowName": "轻流",
-    "aria2flowBrand": "轻流"
+    "aria2flowBrand": "轻流",
+    "privacy": "隐私政策",
+    "terms": "许可条款",
+    "refund": "14 天退款",
+    "notFound": "页面未找到"
   },
   "home": {
     "meta": {
       "title": "菲涅尔工坊 — 以光学精度，打造桌面软件",
-      "description": "菲涅尔工坊是一家独立软件工作室，为 macOS 与 Windows 打磨本地优先的原生桌面工具：汇测、隐案与轻流。"
+      "description": "菲涅尔工坊是一家独立软件工作室，专注打磨本地优先的原生 macOS 桌面仪器级工具：汇测、隐案与轻流。"
     },
     "h1": "以光学精度，打造桌面软件。",
-    "lead": "独立软件工作室，为 macOS 与 Windows 打造历久弥新的原生仪器级工具。纯本地运行，安静迅捷，无云端冗余。",
+    "lead": "独立软件工作室，专注打磨历久弥新的原生 macOS 仪器级工具（隐案 Windows 版开发中）。纯本地运行，安静迅捷，无云端冗余。",
     "indexLabel": "产品",
     "muxDesc": "原生 macOS 硬件遥测工作台与纯 VT100 串口终端",
     "veilDesc": "零联网可逆文档、PDF 与截图脱敏工作台",
     "ariaDesc": "轻量原生 macOS 本地与远程 aria2 下载客户端",
-    "muxMeta": "macOS",
-    "veilMeta": "macOS · Win",
+    "muxMeta": "macOS · Apple Silicon",
+    "veilMeta": "macOS · Win 开发中",
     "ariaMeta": "macOS · 免费"
   },
   "about": {
     "meta": {
       "title": "关于 — 菲涅尔工坊",
-      "description": "菲涅尔工坊是一家独立软件工作室，为 macOS 与 Windows 打磨历久弥新的本地优先原生仪器级桌面软件。"
+      "description": "菲涅尔工坊是一家独立软件工作室，专注打磨本地优先的原生 macOS 仪器级桌面软件，免账号、零遥测、支持离线买断授权。"
     },
     "h1": "以精密仪器之法，造桌面软件。",
-    "intro": "菲涅尔工坊取名自将散射光线汇聚成一束锐利平行光的菲涅尔透镜。作为一家独立软件工作室，我们为 macOS 与 Windows 打磨少量而专注的桌面工具——克制边界，深耕细节，力求历久弥新。",
+    "intro": "菲涅尔工坊取名自将散射光线汇聚成一束锐利平行光的菲涅尔透镜。作为一家独立软件工作室，我们专注打磨少量而深入的原生 macOS 桌面工具（隐案 Windows 版同步开发中）——克制边界，深耕细节，力求历久弥新。",
     "principlesTitle": "工作室准则",
     "p1": "<strong>原生贴近底层：</strong>坚持采用 Swift、SwiftUI、Metal、Rust 与 WinUI 构建，安静、迅捷，与操作系统浑然一体。",
     "p2": "<strong>架构级隐私：</strong>硬件遥测波形、机密案卷与下载任务始终留存于你的本机磁盘——免账号、零遥测、无后台静默上传。",
-    "p3": "<strong>克制而长久：</strong><a href=\"/muxbench/zh/\">汇测</a> 与 <a href=\"/veildesk/zh\">隐案</a> 提供一次买断、离线可验的永久授权；<a href=\"/aria2flow/zh/\">轻流</a> 则以免费开源方式长期维护。",
+    "p3": "<strong>克制而长久：</strong><a href=\"/muxbench/zh/\">汇测</a> 与 <a href=\"/veildesk/zh\">隐案</a> 提供一次买断、离线可验的永久授权，并附带 <a href=\"/refund/zh/\">14 天无理由退款保障</a>；<a href=\"/aria2flow/zh/\">轻流</a> 则以免费开源方式长期维护。",
     "contactTitle": "联系与授权",
-    "contactHtml": "技术支持：<a href=\"mailto:hi@fresnelworks.com\">hi@fresnelworks.com</a><br>团队与企业授权：<a href=\"mailto:sales@fresnelworks.com\">sales@fresnelworks.com</a><br>席位管理与离线激活：<a href=\"https://license.fresnelworks.com/manage\">license.fresnelworks.com</a>"
+    "contactHtml": "技术支持：<a href=\"mailto:hi@fresnelworks.com\">hi@fresnelworks.com</a><br>团队与企业授权：<a href=\"mailto:sales@fresnelworks.com\">sales@fresnelworks.com</a><br>席位管理与离线激活：<a href=\"https://license.fresnelworks.com/manage\">license.fresnelworks.com</a>",
+    "trustTitle": "签名、保障与合规条款",
+    "t1": "<strong>Apple 公证签名：</strong>macOS 正式发行版均使用 Apple Developer ID（Hardened Runtime）签名并通过苹果公证，离线环境同样通过 Gatekeeper 校验。",
+    "t2": "<strong>14 天无理由退款：</strong>先试用再决定，个人版与团队版均享有自购买日起 14 天无理由全额退款保障。",
+    "t3": "<strong>支持团队与对公采购：</strong>提供对公转账、商业/增值税发票、PO 采购单及断网内网离线证书签发，欢迎联系 <a href=\"mailto:sales@fresnelworks.com\">sales@fresnelworks.com</a>。",
+    "legalHtml": "相关政策：<a href=\"/privacy/zh/\">隐私政策</a> &middot; <a href=\"/terms/zh/\">许可条款</a> &middot; <a href=\"/refund/zh/\">14 天退款政策</a>"
   },
   "aria2flow": {
     "meta": {
@@ -71,7 +80,7 @@
       "appTitle": "轻流 · macOS 原生版",
       "h1Html": "简洁轻量的原生 macOS<br><span class=\"accent\">本地与远程 aria2</span> 客户端。",
       "leadHtml": "从底层原生适配无端口 HTTPS/WSS 反向代理、复杂 RPC 密钥与本机 <code style=\"font-family:var(--font-mono);font-size:13px;color:var(--blue-deep)\">aria2c</code> 守护进程；内置精简与完整双模式，常驻菜单栏安静守护每一次下载。",
-      "ctaPrimary": "下载 macOS 安装包 →",
+      "ctaPrimary": "下载 macOS 版 →",
       "ctaSecondary": "查看 GitHub 源码"
     },
     "spec": {
@@ -137,8 +146,8 @@
     },
     "install": {
       "h3": "通过 Homebrew 安装",
-      "body": "从菲涅尔工坊官方 Homebrew Tap 安装已公证的通用架构版本，或前往 GitHub Releases 下载最新 DMG。",
-      "latestDmg": "下载最新 DMG →"
+      "body": "通过菲涅尔工坊官方 Homebrew Tap 安装已公证的通用架构版本，或前往 GitHub Releases 下载最新 macOS 安装包。",
+      "latestDmg": "下载最新版本 →"
     }
   },
   "veildesk": {
@@ -154,9 +163,9 @@
     },
     "hero": {
       "h1": "本地脱敏合同、财报与扫描 PDF",
-      "lead": "发给 AI 之前，先在本地把公司名和人名替换掉、把财报金额等比缩放（保留全部 Excel 公式）、对扫描件 PDF 与框选截图（⌃⌥S）离线 OCR 涂黑烧毁，并支持 ⌃⌥C/⌃⌥V 剪贴板一键脱敏还原、⌃⌥E 实体速查卡与全量实体零残留扫雷。拿到 Claude、ChatGPT 或 DeepSeek 的修改意见后，一键容错还原并生成 Word 原生修订红线。",
-      "ctaPrimary": "下载 macOS 原生版 (.dmg)",
-      "ctaSecondary": "查看开源 CLI（GitHub）"
+      "lead": "发给 AI 之前，在本地完成公司与人名替换、财报金额等比缩放（保留全部 Excel 公式）以及扫描件 PDF、截图与 DICOM 离线 OCR 烧毁；拿到 Claude、ChatGPT 或 DeepSeek 的修改意见后，一键容错还原并生成 Word 原生修订红线。",
+      "ctaPrimary": "申请 macOS 抢先体验",
+      "ctaSecondary": "查看工作台演示"
     },
     "workbench": {
       "h2": "发给 AI 之前，先核对一遍替换清单",
@@ -179,12 +188,12 @@
     },
     "pricing": {
       "h2": "macOS 原生版现已开放 · 一次性买断",
-      "lead": "macOS 14+ 原生 SwiftUI 版与跨平台开源 CLI 现已开放（安装只需打开 .dmg 拖入应用程序；Windows 原生版开发中）。单文件基础体验免费且无需注册；买断含 1 年更新，到期后永久离线可用。",
+      "lead": "公开 CDN 与自助结账上线前，macOS 14+ 原生抢先版可直接邮件获取安装包（Windows WinUI 3 客户端开发中）。买断含 1 年更新、到期后永久离线可用，并享有 14 天无理由退款保障。",
       "pTitle": "个人版",
       "pSub": "适合律师、投行财务顾问与临床科研人员",
       "pPrice": "¥149",
       "pNote": "原价 ¥249 · 含 1 年更新 · 支持开票",
-      "pCta": "下载 macOS 安装包 (.dmg)",
+      "pCta": "购买个人买断版 (¥149)",
       "p1": "整文件夹批量脱敏与访达右键快速操作（Office / PDF / 图片 / DICOM）",
       "p2": "扫描 PDF 离线 OCR、全 PDF 查词标黑、红章/二维码自动涂黑",
       "p3": "财报等比缩放保公式 + 临床日期平移 + Word 原生红线与匹配率核验",
@@ -199,7 +208,8 @@
       "t2": "离线授权文件，内网电脑无需联网激活",
       "t3": "一键导出/双击导入 .veildesk-profile 团队策略与词库包",
       "t4": "结案一键安全销毁与 HIPAA 18 项合规证明留档",
-      "t5": "满 1 年后可选半价续费更新"
+      "t5": "满 1 年后可选半价续费更新",
+      "guarantee": "所有授权均允许商业使用，支持离线 Ed25519 验证与 14 天无理由退款保障。"
     },
     "faq": {
       "h2": "常见问题",
@@ -217,12 +227,12 @@
     },
     "closing": {
       "h2": "把客户文件留在自己电脑上",
-      "lead": "macOS 原生版与开源 CLI 现已开放，一次性买断早鸟 ¥149 起，全程断网离线可用。",
-      "cta": "下载隐案 (.dmg)",
+      "lead": "macOS 原生版开放抢先体验，一次性买断早鸟 ¥149 起，全程断网离线可用，支持 14 天无理由退款。",
+      "cta": "申请 macOS 抢先体验",
       "lede": "本地离线文档、财报、扫描 PDF 与临床数据脱敏工作台。",
       "colProduct": "产品",
       "colResources": "资源",
-      "githubCli": "GitHub 与 CLI"
+      "githubCli": "菲涅尔工坊 GitHub"
     }
   },
   "muxbench": {
@@ -325,7 +335,7 @@
       "pTitle": "个人买断授权",
       "pSub": "适合嵌入式、机器人与固件工程师（个人名下 2 台 Mac）",
       "pPrice": "$39",
-      "pNote": "首发早鸟价 · 含 12 个月免费更新",
+      "pNote": "首发早鸟价 · 含 12 个月更新 · 支持开票与 14 天退款",
       "p1": "全部五大 Metal / vDSP 仪器、纯终端与内置免驱 USB 驱动",
       "p2": "C 结构体、CAN/CAN-FD .dbc、Modbus 与本地 MCP 网关",
       "p3": "永久离线 Ed25519 证书授权，到期后永不锁机",

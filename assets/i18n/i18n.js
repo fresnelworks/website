@@ -4,7 +4,7 @@
 
   const STORAGE_KEY = "fw_lang";
   const LOCALE_BASE = "/assets/i18n/locales/";
-  const LOCALE_VER = "6";
+  const LOCALE_VER = "7";
   const LANGUAGES = [
     { code: "en", label: "English", short: "EN", htmlLang: "en" },
     { code: "zh-CN", label: "简体中文", short: "简中", htmlLang: "zh-CN" },
@@ -35,7 +35,7 @@
       fallbackDesc: "Zero-network reversible document, PDF, and screenshot redaction",
       icon: "/assets/apps/veildesk-icon-dark.png",
       href: "/veildesk/",
-      hrefZh: "/veildesk/",
+      hrefZh: "/veildesk/zh",
     },
     {
       id: "aria2flow",
@@ -45,7 +45,7 @@
       fallbackDesc: "Native macOS client for local and remote aria2 servers",
       icon: "/assets/apps/aria2flow-icon.png",
       href: "/aria2flow/",
-      hrefZh: "/aria2flow/",
+      hrefZh: "/aria2flow/zh/",
     },
   ];
 
@@ -170,13 +170,22 @@
       if (descEl && active.dataset.desc) descEl.textContent = active.dataset.desc;
     });
 
-    // Update all mounted language & product switchers
+    // Update all mounted language & product switchers + localized internal links
     updateSwitchers(meta.code);
     updateAppSwitchers(meta.code);
+    updateLocalizedLinks(meta.code);
 
     window.dispatchEvent(
       new CustomEvent("fw:langchange", { detail: { lang: meta.code } })
     );
+  }
+
+  function updateLocalizedLinks(activeCode) {
+    const isZh = activeCode === "zh-CN" || activeCode === "zh-TW";
+    document.querySelectorAll("a[data-en-href][data-zh-href]").forEach((link) => {
+      const target = isZh ? link.dataset.zhHref : link.dataset.enHref;
+      if (target) link.setAttribute("href", target);
+    });
   }
 
   function updateAppSwitchers(activeCode) {
@@ -187,6 +196,8 @@
         if (!prod) return;
         link.setAttribute("href", isZh ? prod.hrefZh : prod.href);
       });
+      const allLink = host.querySelector(".fw-app-switch__all");
+      if (allLink) allLink.setAttribute("href", isZh ? "/zh/" : "/");
     });
   }
 
@@ -464,6 +475,23 @@
         if (url.searchParams.has("lang")) {
           url.searchParams.set("lang", lang);
           window.history.replaceState({}, "", url.toString());
+        }
+      } catch {
+        // Ignore
+      }
+      // Sync VeilDesk static mockup locale between /veildesk/ and /veildesk/zh
+      try {
+        const p = window.location.pathname;
+        if (!p.endsWith(".html")) {
+          const isZh = lang === "zh-CN" || lang === "zh-TW";
+          if (isZh && (p === "/veildesk" || p === "/veildesk/")) {
+            window.location.assign("/veildesk/zh" + window.location.hash);
+            return lang;
+          }
+          if (!isZh && (p === "/veildesk/zh" || p === "/veildesk/zh/")) {
+            window.location.assign("/veildesk/" + window.location.hash);
+            return lang;
+          }
         }
       } catch {
         // Ignore

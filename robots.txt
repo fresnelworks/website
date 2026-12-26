@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /assets/motion/
+Disallow: /assets/moments/
+Disallow: /assets/ui/
+Disallow: /veildesk/assets/components/
+Disallow: /veildesk/assets/backgrounds/check.html
+Disallow: /veildesk/assets/backgrounds/demo.html
+Disallow: /veildesk/assets/starter.html
+Disallow: /muxbench/404.html
+Disallow: /404.html
+
+Sitemap: https://fresnelworks.com/sitemap.xml

@@ -16,7 +16,7 @@
     "copied": "Kopiert",
     "toggleMenu": "Menü öffnen",
     "download": "Download",
-    "downloadDmg": "DMG laden",
+    "downloadDmg": "macOS laden",
     "free": "Kostenlos",
     "sourceCode": "Quellcode",
     "alsoByStudio": "Ebenfalls von FresnelWorks",
@@ -26,36 +26,45 @@
     "veildeskName": "VeilDesk",
     "veildeskBrand": "VeilDesk",
     "aria2flowName": "Aria2Flow",
-    "aria2flowBrand": "Aria2Flow"
+    "aria2flowBrand": "Aria2Flow",
+    "privacy": "Datenschutz",
+    "terms": "Bedingungen",
+    "refund": "14 Tage Rückgabe",
+    "notFound": "Seite nicht gefunden"
   },
   "home": {
     "meta": {
       "title": "FresnelWorks — Software mit optischer Präzision",
-      "description": "Unabhängiges Software-Studio für schnelle, lokale Desktop-Tools unter macOS und Windows: MuxBench, VeilDesk und Aria2Flow."
+      "description": "Unabhängiges Software-Studio für lokale, native macOS-Desktop-Werkzeuge: MuxBench, VeilDesk und Aria2Flow."
     },
     "h1": "Entwickelt mit optischer Präzision.",
-    "lead": "Ein unabhängiges Studio für langlebige native Werkzeuge auf macOS und Windows. Rein lokal, leise schnell, ohne Cloud-Ballast.",
+    "lead": "Ein unabhängiges Studio für langlebige native Werkzeuge auf macOS (Windows-Client in Entwicklung). Rein lokal, leise schnell, ohne Cloud-Ballast.",
     "indexLabel": "Software",
     "muxDesc": "Hardware-Telemetrie-Werkbank und VT100-Seriellterminal für macOS",
     "veilDesc": "Netzwerkfreie, umkehrbare Schwärzung für Dokumente, PDFs und Screenshots",
     "ariaDesc": "Nativer macOS-Client für lokale und entfernte aria2-Server",
-    "muxMeta": "macOS",
-    "veilMeta": "macOS · Win",
-    "ariaMeta": "macOS · Kostenlos"
+    "muxMeta": "macOS · Apple Silicon",
+    "veilMeta": "macOS · Win bald",
+    "ariaMeta": "macOS · Gratis"
   },
   "about": {
     "meta": {
       "title": "Über uns — FresnelWorks",
-      "description": "FresnelWorks ist ein unabhängiges Studio für langlebige, lokale native Desktop-Instrumente unter macOS und Windows."
+      "description": "FresnelWorks ist ein unabhängiges Studio für lokale, native macOS-Desktop-Instrumente ohne Konto und mit Offline-Lizenz."
     },
     "h1": "Software, geformt wie ein optisches Instrument.",
-    "intro": "Benannt nach der gestuften Fresnel-Linse, die gestreutes Licht zu einem scharfen Strahl bündelt, entwickelt FresnelWorks langlebige Desktop-Instrumente für macOS und Windows. Wir bauen wenige, klar fokussierte Werkzeuge und verfeinern sie bis ins Detail.",
+    "intro": "Benannt nach der gestuften Fresnel-Linse, die gestreutes Licht zu einem scharfen Strahl bündelt, entwickelt FresnelWorks langlebige native Desktop-Instrumente für macOS (mit Windows-Client für VeilDesk in Entwicklung). Wir bauen wenige, klar fokussierte Werkzeuge und verfeinern sie bis ins Detail.",
     "principlesTitle": "Unser Handwerk",
     "p1": "<strong>Nativ bis ins Fundament:</strong> Geschrieben in Swift, SwiftUI, Metal, Rust und WinUI – ruhig, unmittelbar und nahtlos im Betriebssystem verankert.",
     "p2": "<strong>Privat aus Architektur:</strong> Hardware-Telemetrie, vertrauliche Akten und Transfers bleiben strikt auf Ihrem Rechner. Keine Konten, keine Telemetrie, kein heimlicher Cloud-Sync.",
-    "p3": "<strong>Direkt und beständig:</strong> Dauerhafte Offline-Lizenzen für <a href=\"/muxbench/\">MuxBench</a> und <a href=\"/veildesk/\">VeilDesk</a> sowie kostenlose Open-Source-Werkzeuge wie <a href=\"/aria2flow/\">Aria2Flow</a>.",
+    "p3": "<strong>Direkt und dauerhaft:</strong> Dauerhafte Offline-Lizenzen für <a href=\"/muxbench/\">MuxBench</a> und <a href=\"/veildesk/\">VeilDesk</a> mit <a href=\"/refund/\">14-Tage-Rückgaberecht</a> sowie freie Open-Source-Tools wie <a href=\"/aria2flow/\">Aria2Flow</a>.",
     "contactTitle": "Kontakt & Lizenzen",
-    "contactHtml": "Support: <a href=\"mailto:hi@fresnelworks.com\">hi@fresnelworks.com</a><br>Team- &amp; Volumenlizenzen: <a href=\"mailto:sales@fresnelworks.com\">sales@fresnelworks.com</a><br>Lizenzverwaltung &amp; Offline-Aktivierung: <a href=\"https://license.fresnelworks.com/manage\">license.fresnelworks.com</a>"
+    "contactHtml": "Support: <a href=\"mailto:hi@fresnelworks.com\">hi@fresnelworks.com</a><br>Team- &amp; Volumenlizenzen: <a href=\"mailto:sales@fresnelworks.com\">sales@fresnelworks.com</a><br>Lizenzverwaltung &amp; Offline-Aktivierung: <a href=\"https://license.fresnelworks.com/manage\">license.fresnelworks.com</a>",
+    "trustTitle": "Signierung, Garantie & Richtlinien",
+    "t1": "<strong>Apple-notarisierte Builds:</strong> macOS-Releases sind mit Developer ID signiert und von Apple notarisiert – Gatekeeper prüft auch offline.",
+    "t2": "<strong>14 Tage Geld-zurück-Garantie:</strong> Alle Einzel- und Team-Lizenzen beinhalten eine bedingungslose 14-Tage-Erstattung.",
+    "t3": "<strong>Bereit für Team-Beschaffung:</strong> Handelsrechnungen, Bestellungen (PO) und Air-Gap-Lizenzdateien über <a href=\"mailto:sales@fresnelworks.com\">sales@fresnelworks.com</a>.",
+    "legalHtml": "Richtlinien: <a href=\"/privacy/\">Datenschutz</a> &middot; <a href=\"/terms/\">Lizenzbedingungen</a> &middot; <a href=\"/refund/\">14-Tage-Rückgabe</a>"
   },
   "aria2flow": {
     "meta": {
@@ -71,7 +80,7 @@
       "appTitle": "Aria2Flow für macOS",
       "h1Html": "Ein präziser nativer macOS-Client für <span class=\"accent\">lokales &amp; entferntes aria2</span>.",
       "leadHtml": "Von Grund auf entwickelt für portlose HTTPS/WSS-Reverse-Proxys, komplexe RPC-Geheimnisse und lokale <code style=\"font-family:var(--font-mono);font-size:13px;color:var(--blue-deep)\">aria2c</code>-Daemons – mit Minimal- &amp; Vollmodus und ruhigem Menüleisten-Begleiter.",
-      "ctaPrimary": "macOS DMG laden →",
+      "ctaPrimary": "Für macOS laden →",
       "ctaSecondary": "Quellcode auf GitHub"
     },
     "spec": {
@@ -137,8 +146,8 @@
     },
     "install": {
       "h3": "Installation via Homebrew",
-      "body": "Installieren Sie das notarisierte Universal Binary über den offiziellen FresnelWorks Homebrew Tap oder laden Sie die neueste DMG von GitHub Releases.",
-      "latestDmg": "Neueste DMG-Version →"
+      "body": "Installieren Sie das notarisierte Universal Binary über den offiziellen FresnelWorks Homebrew Tap oder laden Sie das neueste Release von GitHub.",
+      "latestDmg": "Neuestes GitHub-Release →"
     }
   },
   "veildesk": {
@@ -154,9 +163,9 @@
     },
     "hero": {
       "h1": "Offline-Schwärzung für Office, PDFs & klinische Daten",
-      "lead": "Ersetzen Sie Mandantennamen lokal, skalieren Sie Excel-Beträge ohne Formeln zu beschädigen, schwärzen Sie gescannte PDFs, Bereichs-Screenshots (⌃⌥S) und DICOMs per Offline-OCR und stellen Sie Claude- oder ChatGPT-Änderungen mit nativen Word-Änderungsmarkierungen wieder her.",
-      "ctaPrimary": "macOS laden (.dmg)",
-      "ctaSecondary": "Open CLI auf GitHub"
+      "lead": "Ersetzen Sie Mandantennamen lokal, skalieren Sie Excel-Beträge ohne Formeln zu beschädigen und schwärzen Sie gescannte PDFs, Screenshots & DICOMs per Offline-OCR – und stellen Sie Claude- oder ChatGPT-Änderungen mit nativen Word-Änderungsmarkierungen wieder her.",
+      "ctaPrimary": "macOS Early Access anfragen",
+      "ctaSecondary": "Workbench ansehen"
     },
     "workbench": {
       "h2": "Jede Ersetzung vor dem Einfügen prüfen",
@@ -179,12 +188,12 @@
     },
     "pricing": {
       "h2": "Einmalpreis · Natives macOS & CLI",
-      "lead": "Native macOS 14+ DMG und Open-Source-CLI sind jetzt verfügbar (Windows WinUI 3 in Entwicklung). Einzeldateien sind kostenlos ohne Konto nutzbar; gekaufte Lizenzen enthalten 1 Jahr Updates und laufen dauerhaft offline.",
+      "lead": "Während öffentliches CDN und Self-Serve-Checkout finalisiert werden, erhalten Sie den nativen macOS 14+ Early-Access-Build auf Anfrage (Windows WinUI 3 in Entwicklung). Dauerhafte Offline-Lizenz inkl. 1 Jahr Updates und 14 Tagen Rückgaberecht.",
       "pTitle": "Personal",
       "pSub": "Für Anwälte, M&A-Analysten, Kliniker und Finanzteams",
       "pPrice": "$49",
       "pNote": "Early Bird (regulär $69) · 1 Jahr Updates",
-      "pCta": "macOS laden (.dmg)",
+      "pCta": "Personal-Lizenz bestellen ($49)",
       "p1": "Ordner-Stapelverarbeitung & Finder-Schnellaktion (.docx, .xlsx, .pptx, .pdf, Bilder, DICOM)",
       "p2": "Offline Vision OCR, PDF-Suche & Schwärzung, automatische Stempel- & QR-Maskierung",
       "p3": "Proportionale Excel-Skalierung, HIPAA-Datumsverschiebung & Word Track Changes",
@@ -199,7 +208,8 @@
       "t2": "Offline-Lizenzdatei ohne Aktivierungs-Pings",
       "t3": "Teilbare .veildesk-profile Team-Regeln, Glossare & Prompt-Pakete",
       "t4": "Sicheres Löschen nach Projektabschluss & HIPAA-18-Nachweis",
-      "t5": "Optionale Update-Verlängerung um 50 % nach Jahr 1"
+      "t5": "Optionale Update-Verlängerung um 50 % nach Jahr 1",
+      "guarantee": "Kommerzielle Nutzung, Offline-Ed25519-Prüfung und 14 Tage Geld-zurück-Garantie inklusive."
     },
     "faq": {
       "h2": "Häufige Fragen",
@@ -217,12 +227,12 @@
     },
     "closing": {
       "h2": "Behalten Sie Mandantendaten auf Ihrem Rechner",
-      "lead": "Native macOS-App & Open-Source-CLI ab sofort verfügbar – ab $49 einmalig mit Offline-Lizenz.",
-      "cta": "VeilDesk laden",
+      "lead": "Native macOS-App im Early Access – ab $49 einmalig mit Offline-Lizenz und 14 Tagen Rückgaberecht.",
+      "cta": "macOS Early Access anfragen",
       "lede": "Netzwerkfreie Werkbank für Office-, PDF-, Screenshot- und klinische Schwärzung.",
       "colProduct": "Produkt",
       "colResources": "Ressourcen",
-      "githubCli": "GitHub & CLI"
+      "githubCli": "FresnelWorks GitHub"
     }
   },
   "muxbench": {
@@ -325,7 +335,7 @@
       "pTitle": "Personal",
       "pSub": "Für Firmware-, Robotik- und Embedded-Ingenieure (bis zu 2 Macs)",
       "pPrice": "$39",
-      "pNote": "Early Bird · 1 Jahr Updates inklusive",
+      "pNote": "Early Bird · 1 Jahr Updates · 14 Tage Rückgabe",
       "p1": "Alle fünf Metal-/vDSP-Instrumente, Pure Terminal und USB-Treiber",
       "p2": "C-Struct, CAN/CAN-FD .dbc, Modbus RTU/TCP und lokales MCP-Gateway",
       "p3": "Dauerhafte Offline-Ed25519-Lizenz – kein Ablauf, keine Sperre",

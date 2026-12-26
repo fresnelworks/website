@@ -7,19 +7,90 @@
   <meta name="theme-color" content="#090a0c">
   <title>MuxBench — Hardware Telemetry Workbench &amp; VT100 Terminal for macOS</title>
   <meta name="description" content="Native macOS 14+ hardware telemetry workbench and VT100 terminal for Apple Silicon. Built-in driverless USB-UART, 120 Hz Metal oscilloscope, C struct &amp; CAN .dbc decoders, vDSP FFT, Modbus, and local MCP gateway.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://fresnelworks.com/muxbench/">
   <link rel="alternate" hreflang="en" href="https://fresnelworks.com/muxbench/">
   <link rel="alternate" hreflang="zh-CN" href="https://fresnelworks.com/muxbench/zh/">
   <link rel="alternate" hreflang="x-default" href="https://fresnelworks.com/muxbench/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FresnelWorks">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:url" content="https://fresnelworks.com/muxbench/">
   <meta property="og:title" content="MuxBench — Hardware Telemetry Workbench &amp; VT100 Terminal for macOS">
   <meta property="og:description" content="Built-in driverless USB-UART, VT100 terminal, 120 Hz Metal oscilloscope, CAN .dbc decoding, and vDSP FFT—aligned on one native connection.">
   <meta property="og:image" content="https://fresnelworks.com/muxbench/share.jpg">
+  <meta property="og:image:width" content="1420">
+  <meta property="og:image:height" content="892">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MuxBench — Hardware Telemetry Workbench &amp; VT100 Terminal for macOS">
+  <meta name="twitter:description" content="Built-in driverless USB-UART, VT100 terminal, 120 Hz Metal oscilloscope, CAN .dbc decoding, and vDSP FFT—aligned on one native connection.">
+  <meta name="twitter:image" content="https://fresnelworks.com/muxbench/share.jpg">
   <link rel="icon" type="image/svg+xml" href="/muxbench/favicon.svg">
   <link rel="manifest" href="/muxbench/site.webmanifest">
   <link rel="stylesheet" href="/muxbench/assets/muxbench-editorial.css">
   <link rel="stylesheet" href="/assets/i18n/i18n.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://fresnelworks.com/muxbench/#software",
+        "name": "MuxBench",
+        "alternateName": "汇测",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Serial Terminal, Hardware Telemetry Oscilloscope, Embedded Protocol Analyzer",
+        "operatingSystem": "macOS 14.0 or later",
+        "processorRequirements": "Apple Silicon (ARM64)",
+        "softwareVersion": "0.6.0",
+        "url": "https://fresnelworks.com/muxbench/",
+        "downloadUrl": "https://fresnelworks.com/muxbench/download/",
+        "image": "https://fresnelworks.com/muxbench/share.jpg",
+        "screenshot": [
+          "https://fresnelworks.com/muxbench/assets/screen-dashboard.jpg",
+          "https://fresnelworks.com/muxbench/assets/screen-pure-terminal.jpg",
+          "https://fresnelworks.com/muxbench/assets/screen-timeline.jpg",
+          "https://fresnelworks.com/muxbench/assets/screen-spectrum.jpg",
+          "https://fresnelworks.com/muxbench/assets/screen-can-dbc.jpg"
+        ],
+        "description": "Native macOS 14+ hardware telemetry workbench and VT100 serial terminal for Apple Silicon with driverless USB-UART, 120 Hz Metal oscilloscope, C struct & CAN .dbc decoders, vDSP FFT, Modbus, and local MCP gateway.",
+        "offers": [
+          { "@type": "Offer", "name": "MuxBench Personal License (14-Day Free Trial)", "price": "39", "priceCurrency": "USD", "url": "https://fresnelworks.com/muxbench/download/" },
+          { "@type": "Offer", "name": "MuxBench Team Lab Pack (5 Seats)", "price": "199", "priceCurrency": "USD", "url": "https://fresnelworks.com/muxbench/download/" }
+        ],
+        "publisher": { "@type": "Organization", "name": "FresnelWorks", "url": "https://fresnelworks.com/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can MuxBench replace my daily macOS serial terminal?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Press Shift+Cmd+T to enter Pure Terminal mode—a full Xterm-256color VT100 console with paste pacing, DTR/RTS/BREAK, XMODEM/YMODEM, and built-in user-space USB drivers." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Macs and USB-UART chips are supported?",
+            "acceptedAnswer": { "@type": "Answer", "text": "MuxBench runs natively on Apple Silicon Macs with macOS 14 Sonoma or later and includes user-space IOKit drivers for FTDI, Prolific PL2303, WCH CH340/CH341, and SiLabs CP210x." }
+          },
+          {
+            "@type": "Question",
+            "name": "How do the 14 active-day trial and offline licenses work?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Only days you launch MuxBench count as active trial days. Perpetual licenses include 12 months of updates and continue working offline forever." }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "FresnelWorks", "item": "https://fresnelworks.com/" },
+          { "@type": "ListItem", "position": 2, "name": "MuxBench", "item": "https://fresnelworks.com/muxbench/" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body data-i18n-page="muxbench">
   <header class="mb-topbar">
@@ -149,6 +220,7 @@
 
     <!-- Band 2: Three Architectural Pillars -->
     <section class="mb-sec" id="architecture">
+      <span id="protocols" aria-hidden="true"></span>
       <div class="mb-wrap">
         <div class="mb-sec__head">
           <h2 class="mb-sec__h2" data-i18n="muxbench.arch.h2">Every physical bus on one monotonic clock.</h2>
@@ -200,6 +272,7 @@
 
     <!-- Band 3: Asymmetric Interactive Instrument Gallery -->
     <section class="mb-sec" id="instruments">
+      <span id="workbench" aria-hidden="true"></span>
       <div class="mb-wrap">
         <div class="mb-sec__head">
           <h2 class="mb-sec__h2" data-i18n="muxbench.gallery.h2">Inspect the same live link from five angles.</h2>
@@ -357,7 +430,7 @@
             </div>
             <div class="mb-plan__price">
               <span class="mb-plan__amount" data-i18n="muxbench.pricing.pPrice">$39</span>
-              <span class="mb-plan__note" data-i18n="muxbench.pricing.pNote">Early bird · 1 year of updates included</span>
+              <span class="mb-plan__note" data-i18n="muxbench.pricing.pNote">Early bird · 1 year of updates · 14-day refund</span>
             </div>
             <ul class="mb-plan__list">
               <li data-i18n="muxbench.pricing.p1">All five Metal &amp; vDSP instruments, VT100 terminal, and built-in USB drivers</li>
@@ -366,7 +439,7 @@
               <li data-i18n="muxbench.pricing.p4">Commercial use allowed on up to 2 personal Macs</li>
             </ul>
             <div class="mb-plan__cta">
-              <a class="mb-btn mb-btn--primary" href="/muxbench/download/" data-i18n="muxbench.pricing.pCta">Download &amp; Start Free Trial</a>
+              <a class="mb-btn mb-btn--primary" href="/muxbench/download/" data-checkout-sku="muxbench:personal" data-i18n="muxbench.pricing.pCta">Download &amp; Start Free Trial</a>
             </div>
           </article>
 
@@ -386,7 +459,7 @@
               <li data-i18n="muxbench.pricing.t4">Invoice &amp; PO support · Educational discounts available</li>
             </ul>
             <div class="mb-plan__cta">
-              <a class="mb-btn mb-btn--ghost" href="mailto:sales@fresnelworks.com?subject=MuxBench%20Team%20Lab%20Pack%20($199%20%2F%205%20Seats)" data-i18n="muxbench.pricing.tCta">Contact for Team Pack</a>
+              <a class="mb-btn mb-btn--ghost" href="mailto:sales@fresnelworks.com?subject=MuxBench%20Team%20Lab%20Pack%20($199%20%2F%205%20Seats)" data-checkout-sku="muxbench:team" data-i18n="muxbench.pricing.tCta">Contact for Team Pack</a>
             </div>
           </article>
         </div>
@@ -394,8 +467,8 @@
         <div class="mb-pricing-foot">
           <span data-i18n="muxbench.pricing.footNote">Already have a license key? Manage seats or issue air-gapped certificates anytime:</span>
           <div class="mb-footer__links">
-            <a href="https://license.fresnelworks.com/manage" data-i18n="common.seatManager">Seat Manager</a>
-            <a href="https://license.fresnelworks.com/offline" data-i18n="common.offlineActivation">Offline Activation</a>
+            <a href="https://license.fresnelworks.com/manage?product=muxbench" data-i18n="common.seatManager">Seat Manager</a>
+            <a href="https://license.fresnelworks.com/offline?product=muxbench" data-i18n="common.offlineActivation">Offline Activation</a>
           </div>
         </div>
       </div>
@@ -452,5 +525,7 @@
   <script src="/assets/i18n/vendor/i18nextBrowserLanguageDetector.min.js" defer></script>
   <script src="/assets/i18n/i18n.js" defer></script>
   <script src="/assets/studio.js" defer></script>
+  <script src="/assets/commerce-config.js" defer></script>
+  <script src="/assets/checkout.js" defer></script>
 </body>
 </html>

@@ -7,25 +7,95 @@
   <meta name="theme-color" content="#090a0c">
   <title>汇测 — 原生 macOS 硬件遥测工作台与纯 VT100 串口终端</title>
   <meta name="description" content="面向 Apple Silicon 的原生 macOS 14+ 硬件遥测工作台与纯 VT100 串口终端。内置免驱 USB-UART、120 Hz Metal 示波器、C 结构体与 CAN .dbc 解码、vDSP FFT、Modbus 与本地 MCP 网关。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://fresnelworks.com/muxbench/zh/">
   <link rel="alternate" hreflang="en" href="https://fresnelworks.com/muxbench/">
   <link rel="alternate" hreflang="zh-CN" href="https://fresnelworks.com/muxbench/zh/">
   <link rel="alternate" hreflang="x-default" href="https://fresnelworks.com/muxbench/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="菲涅尔工坊">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://fresnelworks.com/muxbench/zh/">
   <meta property="og:title" content="汇测 — 原生 macOS 硬件遥测工作台与纯 VT100 串口终端">
   <meta property="og:description" content="原生内置免驱串口、纯 VT100 终端、120 Hz Metal 示波器、CAN .dbc 解码与 vDSP 频谱分析——共用同一实时连接。">
   <meta property="og:image" content="https://fresnelworks.com/muxbench/share.jpg">
+  <meta property="og:image:width" content="1420">
+  <meta property="og:image:height" content="892">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="汇测 — 原生 macOS 硬件遥测工作台与纯 VT100 串口终端">
+  <meta name="twitter:description" content="原生内置免驱串口、纯 VT100 终端、120 Hz Metal 示波器、CAN .dbc 解码与 vDSP 频谱分析。">
+  <meta name="twitter:image" content="https://fresnelworks.com/muxbench/share.jpg">
   <link rel="icon" type="image/svg+xml" href="/muxbench/favicon.svg">
   <link rel="manifest" href="/muxbench/site.webmanifest">
   <link rel="stylesheet" href="/muxbench/assets/muxbench-editorial.css">
   <link rel="stylesheet" href="/assets/i18n/i18n.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://fresnelworks.com/muxbench/#software",
+        "name": "汇测 (MuxBench)",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "串口终端、实时示波器与嵌入式总线调试工具",
+        "operatingSystem": "macOS 14.0 及以上",
+        "processorRequirements": "Apple Silicon (ARM64)",
+        "softwareVersion": "0.6.0",
+        "url": "https://fresnelworks.com/muxbench/zh/",
+        "downloadUrl": "https://fresnelworks.com/muxbench/zh/download/",
+        "image": "https://fresnelworks.com/muxbench/share.jpg",
+        "screenshot": [
+          "https://fresnelworks.com/muxbench/assets/screen-dashboard.jpg",
+          "https://fresnelworks.com/muxbench/assets/screen-pure-terminal.jpg",
+          "https://fresnelworks.com/muxbench/assets/screen-timeline.jpg",
+          "https://fresnelworks.com/muxbench/assets/screen-spectrum.jpg",
+          "https://fresnelworks.com/muxbench/assets/screen-can-dbc.jpg"
+        ],
+        "description": "面向 Apple Silicon 的原生 macOS 14+ 硬件遥测工作台与纯 VT100 串口终端，内置免驱 USB-UART、120 Hz Metal 示波器、C 结构体与 CAN .dbc 解码、vDSP FFT、Modbus 与本地 MCP 网关。",
+        "offers": [
+          { "@type": "Offer", "name": "汇测个人买断授权（含 14 活跃日试用）", "price": "39", "priceCurrency": "USD", "url": "https://fresnelworks.com/muxbench/zh/download/" },
+          { "@type": "Offer", "name": "汇测团队实验室包（5 席位）", "price": "199", "priceCurrency": "USD", "url": "https://fresnelworks.com/muxbench/zh/download/" }
+        ],
+        "publisher": { "@type": "Organization", "name": "菲涅尔工坊", "url": "https://fresnelworks.com/zh/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "汇测可以作为日常主力 macOS 串口终端使用吗？",
+            "acceptedAnswer": { "@type": "Answer", "text": "完全可以。按 ⇧⌘T 即可进入无干扰纯终端模式（Xterm-256color / VT100），内置限速粘贴、DTR/RTS/BREAK、XMODEM/YMODEM 与用户态免驱 USB 驱动。" }
+          },
+          {
+            "@type": "Question",
+            "name": "支持哪些 Mac 机型与 USB 转串口芯片？",
+            "acceptedAnswer": { "@type": "Answer", "text": "原生支持搭载 Apple Silicon 芯片且运行 macOS 14 Sonoma 及以上的 Mac，内置 FTDI、Prolific PL2303、沁恒 CH340/CH341 与 SiLabs CP210x 用户态免驱驱动。" }
+          },
+          {
+            "@type": "Question",
+            "name": "14 个活跃日免费试用与买断离线授权如何运作？",
+            "acceptedAnswer": { "@type": "Answer", "text": "仅实际打开应用的日期才计入 1 天试用。买断含 1 年更新，到期后已买断版本永久离线可用。" }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "菲涅尔工坊", "item": "https://fresnelworks.com/zh/" },
+          { "@type": "ListItem", "position": 2, "name": "汇测", "item": "https://fresnelworks.com/muxbench/zh/" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body data-i18n-page="muxbench">
   <header class="mb-topbar">
     <div class="mb-wrap mb-topbar__inner">
       <div class="mb-brand">
-        <a class="mb-crumb" href="/">
+        <a class="mb-crumb" href="/zh/" data-en-href="/" data-zh-href="/zh/">
           <svg width="16" height="16" viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/>
             <polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/>
@@ -149,6 +219,7 @@
 
     <!-- Band 2: Three Architectural Pillars -->
     <section class="mb-sec" id="architecture">
+      <span id="protocols" aria-hidden="true"></span>
       <div class="mb-wrap">
         <div class="mb-sec__head">
           <h2 class="mb-sec__h2" data-i18n="muxbench.arch.h2">全部物理总线，对齐在同一单调时钟。</h2>
@@ -200,6 +271,7 @@
 
     <!-- Band 3: Asymmetric Interactive Instrument Gallery -->
     <section class="mb-sec" id="instruments">
+      <span id="workbench" aria-hidden="true"></span>
       <div class="mb-wrap">
         <div class="mb-sec__head">
           <h2 class="mb-sec__h2" data-i18n="muxbench.gallery.h2">同一实时连接，五种专业仪器视角。</h2>
@@ -357,7 +429,7 @@
             </div>
             <div class="mb-plan__price">
               <span class="mb-plan__amount" data-i18n="muxbench.pricing.pPrice">$39</span>
-              <span class="mb-plan__note" data-i18n="muxbench.pricing.pNote">首发早鸟价 · 含 12 个月免费更新</span>
+              <span class="mb-plan__note" data-i18n="muxbench.pricing.pNote">首发早鸟价 · 含 12 个月更新 · 支持开票与 14 天退款</span>
             </div>
             <ul class="mb-plan__list">
               <li data-i18n="muxbench.pricing.p1">全部五大 Metal / vDSP 仪器、纯终端与内置免驱 USB 驱动</li>
@@ -366,7 +438,7 @@
               <li data-i18n="muxbench.pricing.p4">允许商业项目使用，支持个人名下最多 2 台 Mac</li>
             </ul>
             <div class="mb-plan__cta">
-              <a class="mb-btn mb-btn--primary" href="/muxbench/zh/download/" data-i18n="muxbench.pricing.pCta">下载并开启 14 天免费试用</a>
+              <a class="mb-btn mb-btn--primary" href="/muxbench/zh/download/" data-checkout-sku="muxbench:personal" data-i18n="muxbench.pricing.pCta">下载并开启 14 天免费试用</a>
             </div>
           </article>
 
@@ -386,7 +458,7 @@
               <li data-i18n="muxbench.pricing.t4">支持对公发票与 PO 采购 · 高校及开源硬件享教育折扣</li>
             </ul>
             <div class="mb-plan__cta">
-              <a class="mb-btn mb-btn--ghost" href="mailto:sales@fresnelworks.com?subject=MuxBench%20%E5%9B%A2%E9%98%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4%E5%8C%85%20($199%20%2F%205%20%E5%B8%AD%E4%BD%8D)" data-i18n="muxbench.pricing.tCta">联系团队采购与开票</a>
+              <a class="mb-btn mb-btn--ghost" href="mailto:sales@fresnelworks.com?subject=MuxBench%20%E5%9B%A2%E9%98%9F%E5%AE%9E%E9%AA%8C%E5%AE%A4%E5%8C%85%20($199%20%2F%205%20%E5%B8%AD%E4%BD%8D)" data-checkout-sku="muxbench:team" data-i18n="muxbench.pricing.tCta">联系团队采购与开票</a>
             </div>
           </article>
         </div>
@@ -394,8 +466,8 @@
         <div class="mb-pricing-foot">
           <span data-i18n="muxbench.pricing.footNote">已拥有授权密钥？可随时自助换机释放或签发内网离线证书：</span>
           <div class="mb-footer__links">
-            <a href="https://license.fresnelworks.com/manage" data-i18n="common.seatManager">席位管理</a>
-            <a href="https://license.fresnelworks.com/offline" data-i18n="common.offlineActivation">离线激活</a>
+            <a href="https://license.fresnelworks.com/manage?product=muxbench" data-i18n="common.seatManager">席位管理</a>
+            <a href="https://license.fresnelworks.com/offline?product=muxbench" data-i18n="common.offlineActivation">离线激活</a>
           </div>
         </div>
       </div>
@@ -452,5 +524,7 @@
   <script src="/assets/i18n/vendor/i18nextBrowserLanguageDetector.min.js" defer></script>
   <script src="/assets/i18n/i18n.js" defer></script>
   <script src="/assets/studio.js" defer></script>
+  <script src="/assets/commerce-config.js" defer></script>
+  <script src="/assets/checkout.js" defer></script>
 </body>
 </html>

@@ -7,22 +7,61 @@
   <meta name="theme-color" content="#f4f7fc">
   <title>轻流 — 原生 macOS 本地与远程 aria2 下载客户端 · 菲涅尔工坊</title>
   <meta name="description" content="轻流：免费开源的 Swift 6 与 SwiftUI 原生 macOS aria2 客户端，支持内置本机进程与远程 HTTPS/WSS 反向代理、精简/完整双模式与菜单栏实时网速。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://fresnelworks.com/aria2flow/zh/">
   <link rel="alternate" hreflang="en" href="https://fresnelworks.com/aria2flow/">
   <link rel="alternate" hreflang="zh-CN" href="https://fresnelworks.com/aria2flow/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://fresnelworks.com/aria2flow/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="菲涅尔工坊">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://fresnelworks.com/aria2flow/zh/">
   <meta property="og:title" content="轻流 — 原生 macOS aria2 客户端 · 菲涅尔工坊">
   <meta property="og:description" content="轻流：简洁轻量的 Swift 6 & SwiftUI 原生 macOS aria2 客户端，完美适配本机进程与远程 HTTPS/WSS 反向代理。">
   <meta property="og:image" content="https://fresnelworks.com/assets/apps/aria2flow-full.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="轻流 — 原生 macOS aria2 客户端 · 菲涅尔工坊">
+  <meta name="twitter:description" content="免费开源的 Swift 6 & SwiftUI 原生 macOS 本地与远程 HTTPS/WSS aria2 客户端。">
+  <meta name="twitter:image" content="https://fresnelworks.com/assets/apps/aria2flow-full.jpg">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/aria2flow-glass.css">
   <link rel="stylesheet" href="/assets/i18n/i18n.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://fresnelworks.com/aria2flow/#software",
+        "name": "轻流 (Aria2Flow)",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS 14.0 及以上",
+        "softwareVersion": "0.1.0",
+        "license": "https://www.gnu.org/licenses/gpl-3.0.en.html",
+        "url": "https://fresnelworks.com/aria2flow/zh/",
+        "downloadUrl": "https://github.com/fresnelworks/Aria2Flow/releases/latest",
+        "image": "https://fresnelworks.com/assets/apps/aria2flow-full.jpg",
+        "description": "免费开源的 Swift 6 & SwiftUI 原生 macOS 通用架构 aria2 客户端，支持内置本机进程与远程无端口 HTTPS/WSS 反向代理。",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+        "publisher": { "@type": "Organization", "name": "菲涅尔工坊", "url": "https://fresnelworks.com/zh/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "菲涅尔工坊", "item": "https://fresnelworks.com/zh/" },
+          { "@type": "ListItem", "position": 2, "name": "轻流", "item": "https://fresnelworks.com/aria2flow/zh/" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body data-i18n-page="aria2flow">
   <header class="topbar">
     <div class="container topbar__inner">
       <div class="brand-group">
-        <a class="brand-crumb" href="/">
+        <a class="brand-crumb" href="/zh/" data-en-href="/" data-zh-href="/zh/">
           <svg width="16" height="16" viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/>
             <polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/>
@@ -40,12 +79,12 @@
         <a class="nav-link" href="#compare" data-i18n="aria2flow.nav.compare">对比</a>
         <a class="nav-link" href="#install" data-i18n="aria2flow.nav.install">安装</a>
         <a class="nav-link" href="https://github.com/fresnelworks/Aria2Flow">GitHub</a>
-        <a class="nav-link" href="/about/" data-i18n="common.about">关于</a>
+        <a class="nav-link" href="/about/zh/" data-en-href="/about/" data-zh-href="/about/zh/" data-i18n="common.about">关于</a>
       </nav>
 
       <div class="nav-actions">
         <div class="fw-lang" data-lang-switcher data-lang-theme="light"></div>
-        <a class="btn btn--primary btn--sm nav-cta-desktop" href="https://github.com/fresnelworks/Aria2Flow/releases/latest" data-i18n="common.downloadDmg">下载 DMG</a>
+        <a class="btn btn--primary btn--sm nav-cta-desktop" href="https://github.com/fresnelworks/Aria2Flow/releases/latest" data-i18n="common.downloadDmg">下载 macOS 版</a>
         <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-i18n-attr="aria-label:common.toggleMenu" aria-label="展开菜单">
           <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         </button>
@@ -79,7 +118,7 @@
               从底层原生适配无端口 HTTPS/WSS 反向代理、复杂 RPC 密钥与本机 <code style="font-family:var(--font-mono);font-size:13px;color:var(--blue-deep)">aria2c</code> 守护进程；内置精简与完整双模式，常驻菜单栏安静守护每一次下载。
             </p>
             <div class="btn-row hero-actions">
-              <a class="btn btn--primary" href="https://github.com/fresnelworks/Aria2Flow/releases/latest" data-i18n="aria2flow.hero.ctaPrimary">下载 macOS 安装包 →</a>
+              <a class="btn btn--primary" href="https://github.com/fresnelworks/Aria2Flow/releases/latest" data-i18n="aria2flow.hero.ctaPrimary">下载 macOS 版 →</a>
               <a class="btn btn--glass" href="https://github.com/fresnelworks/Aria2Flow" data-i18n="aria2flow.hero.ctaSecondary">查看 GitHub 源码</a>
             </div>
           </div>
@@ -269,13 +308,13 @@
         <div class="two-col">
           <div class="glass-card panel-box">
             <h3 data-i18n="aria2flow.install.h3">通过 Homebrew 安装</h3>
-            <p data-i18n="aria2flow.install.body">从菲涅尔工坊官方 Homebrew Tap 安装已公证的通用架构版本，或前往 GitHub Releases 下载最新 DMG。</p>
+            <p data-i18n="aria2flow.install.body">通过菲涅尔工坊官方 Homebrew Tap 安装已公证的通用架构版本，或前往 GitHub Releases 下载最新 macOS 安装包。</p>
             <div class="code-shell">
               <button class="copy-btn" type="button" data-copy-target="a2-brew-zh" data-i18n="common.copy" data-i18n-attr="data-copied-label:common.copied" data-copied-label="已复制">复制</button>
 <pre id="a2-brew-zh" style="margin:0">brew install --cask fresnelworks/tap/aria2flow</pre>
             </div>
             <div class="btn-row" style="margin-top:4px">
-              <a class="btn btn--primary btn--sm" href="https://github.com/fresnelworks/Aria2Flow/releases/latest" data-i18n="aria2flow.install.latestDmg">下载最新 DMG →</a>
+              <a class="btn btn--primary btn--sm" href="https://github.com/fresnelworks/Aria2Flow/releases/latest" data-i18n="aria2flow.install.latestDmg">下载最新版本 →</a>
               <a class="btn btn--glass btn--sm" href="https://github.com/fresnelworks/Aria2Flow" data-i18n="common.sourceCode">GitHub 源码</a>
             </div>
           </div>
@@ -284,14 +323,14 @@
             <h3 data-i18n="common.alsoByStudio">同工作室出品</h3>
             <p data-i18n="common.alsoByStudioLead">探索菲涅尔工坊的其他本地优先桌面工具。</p>
             <div class="portal-links">
-              <a class="portal-row" href="/muxbench/">
+              <a class="portal-row" href="/muxbench/zh/" data-en-href="/muxbench/" data-zh-href="/muxbench/zh/">
                 <div style="display:flex;align-items:center;gap:10px">
                   <img src="/assets/apps/muxbench-icon.png" alt="" width="28" height="28" style="border-radius:7px">
                   <div><strong data-i18n="common.muxbenchBrand">汇测</strong><span data-i18n="home.muxDesc">原生 macOS 硬件遥测工作台与纯 VT100 串口终端</span></div>
                 </div>
                 <span style="color:var(--blue);font-weight:600">&rarr;</span>
               </a>
-              <a class="portal-row" href="/veildesk/">
+              <a class="portal-row" href="/veildesk/zh" data-en-href="/veildesk/" data-zh-href="/veildesk/zh">
                 <div style="display:flex;align-items:center;gap:10px">
                   <img src="/assets/apps/veildesk-icon-dark.png" alt="" width="28" height="28" style="border-radius:7px">
                   <div><strong data-i18n="common.veildeskBrand">隐案</strong><span data-i18n="home.veilDesc">零联网可逆文档、PDF 与截图脱敏工作台</span></div>
@@ -313,6 +352,10 @@
           <a href="https://github.com/fresnelworks/Aria2Flow/releases" data-i18n="common.releases">版本历史</a>
           <span>&middot;</span>
           <a href="https://github.com/fresnelworks/Aria2Flow/issues" data-i18n="common.issues">问题反馈</a>
+          <span>&middot;</span>
+          <a href="/privacy/zh/" data-en-href="/privacy/" data-zh-href="/privacy/zh/" data-i18n="common.privacy">隐私政策</a>
+          <span>&middot;</span>
+          <a href="/terms/zh/" data-en-href="/terms/" data-zh-href="/terms/zh/" data-i18n="common.terms">许可条款</a>
           <span>&middot;</span>
           <a href="mailto:hi@fresnelworks.com" data-i18n="common.support">邮件支持</a>
         </div>

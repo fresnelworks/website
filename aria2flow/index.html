@@ -7,16 +7,56 @@
   <meta name="theme-color" content="#f4f7fc">
   <title>Aria2Flow — Native macOS Client for Local &amp; Remote aria2 · FresnelWorks</title>
   <meta name="description" content="Free, open-source Swift 6 & SwiftUI macOS client for local and remote HTTPS/WSS aria2 servers with Minimal & Full modes, menu bar throughput, and BitTorrent controls.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://fresnelworks.com/aria2flow/">
   <link rel="alternate" hreflang="en" href="https://fresnelworks.com/aria2flow/">
   <link rel="alternate" hreflang="zh-CN" href="https://fresnelworks.com/aria2flow/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://fresnelworks.com/aria2flow/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FresnelWorks">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:url" content="https://fresnelworks.com/aria2flow/">
   <meta property="og:title" content="Aria2Flow — Native macOS aria2 Client · FresnelWorks">
   <meta property="og:description" content="A clean Swift 6 & SwiftUI macOS client for local aria2c and remote HTTPS/WSS servers behind reverse proxies.">
   <meta property="og:image" content="https://fresnelworks.com/assets/apps/aria2flow-full.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Aria2Flow — Native macOS aria2 Client · FresnelWorks">
+  <meta name="twitter:description" content="Free, open-source Swift 6 & SwiftUI macOS client for local and remote HTTPS/WSS aria2 servers.">
+  <meta name="twitter:image" content="https://fresnelworks.com/assets/apps/aria2flow-full.jpg">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/aria2flow-glass.css">
   <link rel="stylesheet" href="/assets/i18n/i18n.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://fresnelworks.com/aria2flow/#software",
+        "name": "Aria2Flow",
+        "alternateName": "轻流",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS 14.0 or later",
+        "softwareVersion": "0.1.0",
+        "license": "https://www.gnu.org/licenses/gpl-3.0.en.html",
+        "url": "https://fresnelworks.com/aria2flow/",
+        "downloadUrl": "https://github.com/fresnelworks/Aria2Flow/releases/latest",
+        "image": "https://fresnelworks.com/assets/apps/aria2flow-full.jpg",
+        "description": "Free, open-source Swift 6 & SwiftUI native macOS Universal client for local aria2c and remote HTTPS/WSS reverse-proxy aria2 servers.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@type": "Organization", "name": "FresnelWorks", "url": "https://fresnelworks.com/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "FresnelWorks", "item": "https://fresnelworks.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Aria2Flow", "item": "https://fresnelworks.com/aria2flow/" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body data-i18n-page="aria2flow">
   <header class="topbar">
@@ -45,7 +85,7 @@
 
       <div class="nav-actions">
         <div class="fw-lang" data-lang-switcher data-lang-theme="light"></div>
-        <a class="btn btn--primary btn--sm nav-cta-desktop" href="https://github.com/fresnelworks/Aria2Flow/releases/latest" data-i18n="common.downloadDmg">Download DMG</a>
+        <a class="btn btn--primary btn--sm nav-cta-desktop" href="https://github.com/fresnelworks/Aria2Flow/releases/latest" data-i18n="common.downloadDmg">Download macOS</a>
         <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-i18n-attr="aria-label:common.toggleMenu" aria-label="Toggle Menu">
           <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         </button>
@@ -79,7 +119,7 @@
               Built from day one for portless HTTPS/WSS reverse proxies, complex RPC passphrases, and local <code style="font-family:var(--font-mono);font-size:13px;color:var(--blue-deep)">aria2c</code> daemons—with Minimal &amp; Full modes and a quiet menu bar companion.
             </p>
             <div class="btn-row hero-actions">
-              <a class="btn btn--primary" href="https://github.com/fresnelworks/Aria2Flow/releases/latest" data-i18n="aria2flow.hero.ctaPrimary">Download macOS DMG →</a>
+              <a class="btn btn--primary" href="https://github.com/fresnelworks/Aria2Flow/releases/latest" data-i18n="aria2flow.hero.ctaPrimary">Download for macOS →</a>
               <a class="btn btn--glass" href="https://github.com/fresnelworks/Aria2Flow" data-i18n="aria2flow.hero.ctaSecondary">View Source on GitHub</a>
             </div>
           </div>
@@ -269,13 +309,13 @@
         <div class="two-col">
           <div class="glass-card panel-box">
             <h3 data-i18n="aria2flow.install.h3">Install via Homebrew</h3>
-            <p data-i18n="aria2flow.install.body">Install the notarized Universal macOS binary from the official FresnelWorks Homebrew Tap, or grab the latest DMG from GitHub Releases.</p>
+            <p data-i18n="aria2flow.install.body">Install the notarized Universal macOS build from the official FresnelWorks Homebrew Tap, or download the latest release archive from GitHub Releases.</p>
             <div class="code-shell">
               <button class="copy-btn" type="button" data-copy-target="a2-brew" data-i18n="common.copy" data-i18n-attr="data-copied-label:common.copied" data-copied-label="Copied">Copy</button>
 <pre id="a2-brew" style="margin:0">brew install --cask fresnelworks/tap/aria2flow</pre>
             </div>
             <div class="btn-row" style="margin-top:4px">
-              <a class="btn btn--primary btn--sm" href="https://github.com/fresnelworks/Aria2Flow/releases/latest" data-i18n="aria2flow.install.latestDmg">Latest DMG Release →</a>
+              <a class="btn btn--primary btn--sm" href="https://github.com/fresnelworks/Aria2Flow/releases/latest" data-i18n="aria2flow.install.latestDmg">Latest GitHub Release →</a>
               <a class="btn btn--glass btn--sm" href="https://github.com/fresnelworks/Aria2Flow" data-i18n="common.sourceCode">Source Code</a>
             </div>
           </div>
@@ -313,6 +353,10 @@
           <a href="https://github.com/fresnelworks/Aria2Flow/releases" data-i18n="common.releases">Releases</a>
           <span>&middot;</span>
           <a href="https://github.com/fresnelworks/Aria2Flow/issues" data-i18n="common.issues">Issues</a>
+          <span>&middot;</span>
+          <a href="/privacy/" data-en-href="/privacy/" data-zh-href="/privacy/zh/" data-i18n="common.privacy">Privacy</a>
+          <span>&middot;</span>
+          <a href="/terms/" data-en-href="/terms/" data-zh-href="/terms/zh/" data-i18n="common.terms">Terms</a>
           <span>&middot;</span>
           <a href="mailto:hi@fresnelworks.com" data-i18n="common.support">Support</a>
         </div>

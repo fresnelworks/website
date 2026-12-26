@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0c0e">
+  <title>Thank You — FresnelWorks</title>
+  <meta name="description" content="Your FresnelWorks order is confirmed. Activate your offline perpetual license key and manage seats anytime.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/precision.css">
+  <link rel="stylesheet" href="/assets/i18n/i18n.css">
+</head>
+<body class="is-home">
+  <header class="topbar">
+    <div class="home-wrap topbar__inner">
+      <div class="brand-group">
+        <a class="brand-link" href="/">
+          <svg width="19" height="19" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/>
+            <polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/>
+            <polygon points="12,43 24,43 24,50 17,56 12,56" fill="currentColor"/>
+            <polygon points="45,27 52,27 45,36 38,36" fill="#e57a2e"/>
+          </svg>
+          <span>FresnelWorks</span>
+        </a>
+      </div>
+      <div class="home-nav-right">
+        <nav class="home-nav-links-desktop" aria-label="Main" style="display:flex;align-items:center;gap:2px">
+          <a class="home-nav-link" href="/muxbench/">MuxBench</a>
+          <a class="home-nav-link" href="/veildesk/">VeilDesk</a>
+          <a class="home-nav-link" href="https://license.fresnelworks.com/manage">Licenses</a>
+        </nav>
+        <a class="lang-pill" id="thanksLangSwitch" href="/thanks/zh/" hreflang="zh-CN">中文</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="home-main">
+    <div class="home-wrap">
+      <article class="prose-shell" style="max-width:none">
+        <div>
+          <p style="font-family:var(--font-mono);font-size:11.5px;color:#6ee7b7;letter-spacing:0.08em;text-transform:uppercase;margin:0 0 8px">Order Confirmed</p>
+          <h1 class="home-h1" id="thanksTitle">Thank you for purchasing from FresnelWorks.</h1>
+        </div>
+        <p style="font-size:0.9375rem;line-height:1.7" id="thanksLead">
+          Your license key is being generated and emailed to your purchase address from <code>licenses@fresnelworks.com</code> (usually arrives within 1 minute; check spam if needed).
+        </p>
+
+        <h2>Next Steps</h2>
+        <ol style="margin:0;padding-left:20px;display:grid;gap:10px;color:var(--muted);font-size:14px;line-height:1.7">
+          <li><strong>Download the macOS app</strong> using the button below (if you haven't already).</li>
+          <li id="thanksActivateStep"><strong>Activate once:</strong> open the app's License screen, paste your License Key, and click Activate. Your Mac saves an Ed25519 offline certificate and runs offline forever.</li>
+          <li><strong>Air-gapped workstation?</strong> Use the <a id="thanksOfflineLink" href="https://license.fresnelworks.com/offline">Offline Activation Portal</a> to generate a signed offline license file from any connected device.</li>
+        </ol>
+
+        <div class="btn-row" style="margin-top:8px">
+          <a class="btn btn--primary" id="thanksDownloadBtn" href="/muxbench/download/">Download App</a>
+          <a class="btn btn--secondary" id="thanksManageBtn" href="https://license.fresnelworks.com/manage">Open Seat Manager</a>
+          <a class="btn btn--ghost" id="thanksOfflineBtn" href="https://license.fresnelworks.com/offline">Offline Activation</a>
+        </div>
+
+        <p style="font-size:13px;color:var(--muted);margin-top:12px">
+          Didn't receive your key after 5 minutes, or need a commercial invoice? Email <a href="mailto:hi@fresnelworks.com">hi@fresnelworks.com</a> with your order receipt. Covered by our <a href="/refund/">14-day refund guarantee</a>.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="home-footer">
+    <div class="home-wrap home-footer__inner">
+      <span>&copy; 2026 FresnelWorks</span>
+      <nav class="home-footer__links" aria-label="Footer">
+        <a href="/">All Apps</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/refund/">14-Day Refund</a>
+        <a href="mailto:hi@fresnelworks.com">Support</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/assets/commerce-config.js" defer></script>
+  <script src="/assets/checkout.js" defer></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const qs = new URLSearchParams(window.location.search);
+      const product = (qs.get("product") || "").toLowerCase();
+      const tier = (qs.get("tier") || "").toLowerCase();
+      const langLink = document.getElementById("thanksLangSwitch");
+      if (langLink && window.location.search) langLink.href = "/thanks/zh/" + window.location.search;
+
+      const meta = {
+        muxbench: {
+          name: "MuxBench",
+          step: "<strong>Activate once:</strong> open <strong>MuxBench &rarr; License &amp; Trial</strong>, paste your <code>MUX-...</code> key, and click Activate.",
+          dlHref: "/muxbench/download/",
+          dlLabel: "Download MuxBench for macOS",
+        },
+        veildesk: {
+          name: "VeilDesk",
+          step: "<strong>Activate once:</strong> open <strong>VeilDesk &rarr; Settings &rarr; License</strong>, paste your <code>VDK-...</code> key, and click Activate.",
+          dlHref: "mailto:hi@fresnelworks.com?subject=VeilDesk%20macOS%20DMG%20Download",
+          dlLabel: "Download VeilDesk for macOS",
+        },
+      }[product];
+
+      if (!meta) return;
+      const tierLabel = tier === "team" ? " Team" : tier === "personal" ? " Personal" : "";
+      document.title = `Thank You — ${meta.name} · FresnelWorks`;
+      document.getElementById("thanksTitle").textContent = `Thank you for purchasing ${meta.name}${tierLabel}.`;
+      document.getElementById("thanksActivateStep").innerHTML = meta.step;
+      document.getElementById("thanksManageBtn").href = `https://license.fresnelworks.com/manage?product=${product}`;
+      document.getElementById("thanksOfflineBtn").href = `https://license.fresnelworks.com/offline?product=${product}`;
+      document.getElementById("thanksOfflineLink").href = `https://license.fresnelworks.com/offline?product=${product}`;
+
+      const dlBtn = document.getElementById("thanksDownloadBtn");
+      dlBtn.textContent = meta.dlLabel;
+      const cfg = window.FresnelCommerceConfig || {};
+      const directUrl = cfg.downloads && cfg.downloads[product];
+      if (directUrl) {
+        dlBtn.href = directUrl;
+        dlBtn.setAttribute("download", "");
+      } else {
+        dlBtn.href = meta.dlHref;
+      }
+    });
+  </script>
+</body>
+</html>

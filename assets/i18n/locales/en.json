@@ -16,7 +16,7 @@
     "copied": "Copied",
     "toggleMenu": "Toggle Menu",
     "download": "Download",
-    "downloadDmg": "Download DMG",
+    "downloadDmg": "Download macOS",
     "free": "Free",
     "sourceCode": "Source Code",
     "alsoByStudio": "Also by FresnelWorks",
@@ -26,36 +26,45 @@
     "veildeskName": "VeilDesk",
     "veildeskBrand": "VeilDesk",
     "aria2flowName": "Aria2Flow",
-    "aria2flowBrand": "Aria2Flow"
+    "aria2flowBrand": "Aria2Flow",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "refund": "14-Day Refund",
+    "notFound": "Page Not Found"
   },
   "home": {
     "meta": {
       "title": "FresnelWorks — Engineered with Optical Precision",
-      "description": "Independent software studio building local-first desktop tools for macOS and Windows: MuxBench, VeilDesk, and Aria2Flow."
+      "description": "Independent software studio building local-first native macOS desktop instruments: MuxBench, VeilDesk, and Aria2Flow."
     },
     "h1": "Engineered with optical precision.",
-    "lead": "An independent studio crafting enduring native instruments for macOS and Windows. Purely local, quietly fast, free of cloud clutter.",
+    "lead": "An independent studio crafting enduring native instruments for macOS (with Windows in development). Purely local, quietly fast, free of cloud clutter.",
     "indexLabel": "Software",
     "muxDesc": "Hardware telemetry workbench and VT100 serial terminal",
     "veilDesc": "Zero-network reversible document, PDF, and screenshot redaction",
     "ariaDesc": "Native macOS client for local and remote aria2 servers",
-    "muxMeta": "macOS",
-    "veilMeta": "macOS · Win",
+    "muxMeta": "macOS · Apple Silicon",
+    "veilMeta": "macOS · Win Soon",
     "ariaMeta": "macOS · Free"
   },
   "about": {
     "meta": {
       "title": "About — FresnelWorks",
-      "description": "FresnelWorks is an independent software studio crafting enduring, local-first native desktop instruments for macOS and Windows."
+      "description": "FresnelWorks is an independent software studio crafting enduring, local-first native desktop instruments for macOS with zero accounts and offline licensing."
     },
     "h1": "Software shaped like an optical instrument.",
-    "intro": "Named after the stepped Fresnel lens that gathers scattered light into a single sharp beam, FresnelWorks is an independent studio building enduring desktop instruments for macOS and Windows. We make a small number of focused tools and refine them deeply.",
+    "intro": "Named after the stepped Fresnel lens that gathers scattered light into a single sharp beam, FresnelWorks is an independent studio building enduring native desktop instruments for macOS (with a Windows client in development for VeilDesk). We make a small number of focused tools and refine them deeply.",
     "principlesTitle": "Our Craft",
     "p1": "<strong>Native to the metal:</strong> Written in Swift, SwiftUI, Metal, Rust, and WinUI—designed to feel quiet, immediate, and inseparable from the operating system.",
     "p2": "<strong>Private by architecture:</strong> Hardware telemetry, confidential filings, and transfers remain strictly on your machine. No accounts, no telemetry, no silent cloud sync.",
-    "p3": "<strong>Direct and enduring:</strong> Perpetual offline licenses for <a href=\"/muxbench/\">MuxBench</a> and <a href=\"/veildesk/\">VeilDesk</a>, alongside free, open-source tools like <a href=\"/aria2flow/\">Aria2Flow</a>.",
+    "p3": "<strong>Direct and enduring:</strong> Perpetual offline licenses for <a href=\"/muxbench/\">MuxBench</a> and <a href=\"/veildesk/\">VeilDesk</a> backed by a <a href=\"/refund/\">14-day refund guarantee</a>, alongside free, open-source tools like <a href=\"/aria2flow/\">Aria2Flow</a>.",
     "contactTitle": "Contact & Licensing",
-    "contactHtml": "Support: <a href=\"mailto:hi@fresnelworks.com\">hi@fresnelworks.com</a><br>Team &amp; volume licensing: <a href=\"mailto:sales@fresnelworks.com\">sales@fresnelworks.com</a><br>Seat management &amp; offline activation: <a href=\"https://license.fresnelworks.com/manage\">license.fresnelworks.com</a>"
+    "contactHtml": "Support: <a href=\"mailto:hi@fresnelworks.com\">hi@fresnelworks.com</a><br>Team &amp; volume licensing: <a href=\"mailto:sales@fresnelworks.com\">sales@fresnelworks.com</a><br>Seat management &amp; offline activation: <a href=\"https://license.fresnelworks.com/manage\">license.fresnelworks.com</a>",
+    "trustTitle": "Trust, Signing & Policies",
+    "t1": "<strong>Apple-notarized builds:</strong> macOS releases are signed with Developer ID (Hardened Runtime) and notarized by Apple with stapled offline tickets.",
+    "t2": "<strong>14-day refund guarantee:</strong> Try first and buy with confidence—every paid Personal and Team license includes a 14-day no-questions-asked refund window.",
+    "t3": "<strong>Team procurement ready:</strong> Commercial invoices, purchase orders (PO), and air-gapped offline license files are supported via <a href=\"mailto:sales@fresnelworks.com\">sales@fresnelworks.com</a>.",
+    "legalHtml": "Policies: <a href=\"/privacy/\">Privacy Policy</a> &middot; <a href=\"/terms/\">License Terms</a> &middot; <a href=\"/refund/\">14-Day Refund Policy</a>"
   },
   "aria2flow": {
     "meta": {
@@ -71,7 +80,7 @@
       "appTitle": "Aria2Flow for macOS",
       "h1Html": "A refined native macOS client for <span class=\"accent\">local &amp; remote aria2</span>.",
       "leadHtml": "Built from day one for portless HTTPS/WSS reverse proxies, complex RPC passphrases, and local <code style=\"font-family:var(--font-mono);font-size:13px;color:var(--blue-deep)\">aria2c</code> daemons—with Minimal &amp; Full modes and a quiet menu bar companion.",
-      "ctaPrimary": "Download macOS DMG →",
+      "ctaPrimary": "Download for macOS →",
       "ctaSecondary": "View Source on GitHub"
     },
     "spec": {
@@ -137,8 +146,8 @@
     },
     "install": {
       "h3": "Install via Homebrew",
-      "body": "Install the notarized Universal macOS binary from the official FresnelWorks Homebrew Tap, or grab the latest DMG from GitHub Releases.",
-      "latestDmg": "Latest DMG Release →"
+      "body": "Install the notarized Universal macOS build from the official FresnelWorks Homebrew Tap, or download the latest release archive from GitHub Releases.",
+      "latestDmg": "Latest GitHub Release →"
     }
   },
   "veildesk": {
@@ -154,9 +163,9 @@
     },
     "hero": {
       "h1": "Offline Office, PDF & Clinical Redaction",
-      "lead": "Replace client entities, scale Excel figures without breaking formulas, visually burn out scanned PDFs, region screenshots (⌃⌥S) & DICOMs via offline OCR, sweep every entity for 0 residuals, and restore Claude or ChatGPT edits back into Word with native Track Changes.",
-      "ctaPrimary": "Download macOS (.dmg)",
-      "ctaSecondary": "View Open CLI on GitHub"
+      "lead": "Scrub client names, scale Excel financials without breaking formulas, and burn out scanned PDFs, screenshots & DICOMs via offline OCR—then restore Claude or ChatGPT edits back into Word with native Track Changes.",
+      "ctaPrimary": "Request macOS Early Access",
+      "ctaSecondary": "Inspect Workbench"
     },
     "workbench": {
       "h2": "Check every replacement before you paste",
@@ -179,12 +188,12 @@
     },
     "pricing": {
       "h2": "One-time pricing · Native macOS & CLI",
-      "lead": "Native macOS 14+ DMG installer and open-source CLI are available now (Windows WinUI 3 client in development). Single-file use is free with no account required; paid licenses include 1 year of updates and run offline forever.",
+      "lead": "Native macOS 14+ early-access build is ready on request while public CDN and self-serve checkout finalize (Windows WinUI 3 client in development). Paid licenses include 1 year of updates, run offline forever, and carry a 14-day refund guarantee.",
       "pTitle": "Personal",
       "pSub": "For lawyers, M&A analysts, clinicians, and finance teams",
       "pPrice": "$49",
       "pNote": "Early bird ($69 after launch) · 1 year of updates",
-      "pCta": "Download macOS (.dmg)",
+      "pCta": "Order Personal License ($49)",
       "p1": "Whole-folder batch scrub & Finder Quick Action (.docx, .xlsx, .pptx, .pdf, images, DICOM)",
       "p2": "Offline Vision OCR, PDF find & redact, red-seal & QR auto-masking",
       "p3": "Proportional Excel scaling, HIPAA date-shifting & Word Track Changes",
@@ -199,7 +208,8 @@
       "t2": "Offline license file with zero activation pings",
       "t3": "Shareable .veildesk-profile team strategy, glossary & prompt bundles",
       "t4": "Compliant one-click matter shredding & HIPAA 18 attestation",
-      "t5": "Optional 50% update renewal after year 1"
+      "t5": "Optional 50% update renewal after year 1",
+      "guarantee": "Every license includes commercial use, a 14-day no-questions-asked refund guarantee, and offline Ed25519 verification."
     },
     "faq": {
       "h2": "Questions",
@@ -217,12 +227,12 @@
     },
     "closing": {
       "h2": "Keep client files on your machine",
-      "lead": "Native macOS app & open-source CLI available now, from $49 one-time with offline licensing.",
-      "cta": "Download VeilDesk",
+      "lead": "Native macOS app in early access, from $49 one-time with perpetual offline licensing and a 14-day refund guarantee.",
+      "cta": "Request macOS Early Access",
       "lede": "Zero-network Office, PDF, screenshot & clinical redaction workbench.",
       "colProduct": "Product",
       "colResources": "Resources",
-      "githubCli": "GitHub & CLI"
+      "githubCli": "FresnelWorks GitHub"
     }
   },
   "muxbench": {
@@ -325,7 +335,7 @@
       "pTitle": "Personal",
       "pSub": "For firmware, robotics, and embedded engineers (up to 2 Macs)",
       "pPrice": "$39",
-      "pNote": "Early bird · 1 year of updates included",
+      "pNote": "Early bird · 1 year of updates · 14-day refund",
       "p1": "All five Metal & vDSP instruments, VT100 terminal, and built-in USB drivers",
       "p2": "C struct, CAN/CAN-FD .dbc, Modbus RTU/TCP, and local MCP gateway",
       "p3": "Perpetual offline Ed25519 license—never expires or locks out",

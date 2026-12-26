@@ -6,25 +6,110 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b0c0e">
   <title>FresnelWorks — Engineered with Optical Precision</title>
-  <meta name="description" content="Independent software studio building local-first desktop tools for macOS and Windows: MuxBench, VeilDesk, and Aria2Flow.">
+  <meta name="description" content="Independent software studio building local-first native macOS desktop instruments: MuxBench, VeilDesk, and Aria2Flow.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://fresnelworks.com/">
   <link rel="alternate" hreflang="en" href="https://fresnelworks.com/">
   <link rel="alternate" hreflang="zh-CN" href="https://fresnelworks.com/zh/">
   <link rel="alternate" hreflang="x-default" href="https://fresnelworks.com/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FresnelWorks">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:url" content="https://fresnelworks.com/">
   <meta property="og:title" content="FresnelWorks — Engineered with Optical Precision">
-  <meta property="og:description" content="MuxBench, VeilDesk, and Aria2Flow: fast, local-first native software for macOS and Windows.">
+  <meta property="og:description" content="MuxBench, VeilDesk, and Aria2Flow: fast, local-first native software for macOS with zero accounts and offline licensing.">
   <meta property="og:image" content="https://fresnelworks.com/share.jpg">
+  <meta property="og:image:alt" content="FresnelWorks — Native macOS desktop instruments: MuxBench, VeilDesk, and Aria2Flow">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FresnelWorks — Engineered with Optical Precision">
+  <meta name="twitter:description" content="MuxBench, VeilDesk, and Aria2Flow: fast, local-first native software for macOS with zero accounts and offline licensing.">
+  <meta name="twitter:image" content="https://fresnelworks.com/share.jpg">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/precision.css">
   <link rel="stylesheet" href="/assets/i18n/i18n.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://fresnelworks.com/#organization",
+        "name": "FresnelWorks",
+        "alternateName": "菲涅尔工坊",
+        "url": "https://fresnelworks.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://fresnelworks.com/assets/favicon.svg"
+        },
+        "sameAs": [
+          "https://github.com/fresnelworks"
+        ],
+        "contactPoint": [
+          { "@type": "ContactPoint", "email": "hi@fresnelworks.com", "contactType": "technical support" },
+          { "@type": "ContactPoint", "email": "sales@fresnelworks.com", "contactType": "sales" }
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://fresnelworks.com/#website",
+        "name": "FresnelWorks",
+        "url": "https://fresnelworks.com/",
+        "inLanguage": ["en", "zh-CN"],
+        "publisher": { "@id": "https://fresnelworks.com/#organization" }
+      },
+      {
+        "@type": "ItemList",
+        "name": "FresnelWorks Software",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "MuxBench",
+              "url": "https://fresnelworks.com/muxbench/",
+              "applicationCategory": "DeveloperApplication",
+              "operatingSystem": "macOS 14.0 or later (Apple Silicon)",
+              "description": "Hardware telemetry workbench and VT100 serial terminal"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "VeilDesk",
+              "url": "https://fresnelworks.com/veildesk/",
+              "applicationCategory": "BusinessApplication",
+              "operatingSystem": "macOS 14.0 or later",
+              "description": "Zero-network reversible document, PDF, and screenshot redaction"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Aria2Flow",
+              "url": "https://fresnelworks.com/aria2flow/",
+              "applicationCategory": "UtilitiesApplication",
+              "operatingSystem": "macOS 14.0 or later",
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+              "description": "Native macOS client for local and remote aria2 servers"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="is-home" data-i18n-page="home">
   <header class="topbar">
     <div class="home-wrap topbar__inner">
       <div class="brand-group">
-        <a class="brand-link" href="/">
+        <a class="brand-link" href="/" data-en-href="/" data-zh-href="/zh/">
           <svg width="19" height="19" viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/>
             <polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/>
@@ -38,7 +123,7 @@
       <div class="home-nav-right">
         <nav class="home-nav-links-desktop" aria-label="Main" style="display:flex;align-items:center;gap:2px">
           <a class="home-nav-link" href="https://license.fresnelworks.com/manage" data-i18n="common.licenses">Licenses</a>
-          <a class="home-nav-link" href="/about/" data-i18n="common.about">About</a>
+          <a class="home-nav-link" href="/about/" data-en-href="/about/" data-zh-href="/about/zh/" data-i18n="common.about">About</a>
         </nav>
         <div class="fw-lang" data-lang-switcher></div>
         <button class="menu-btn" type="button" data-menu-toggle aria-expanded="false" data-i18n-attr="aria-label:common.toggleMenu" aria-label="Toggle Menu">
@@ -48,11 +133,11 @@
     </div>
     <div class="mobile-drawer" data-mobile-drawer hidden>
       <nav class="home-wrap" aria-label="Mobile Navigation" style="padding-inline:0">
-        <a class="nav-link" href="/muxbench/" data-i18n="common.muxbenchBrand">MuxBench</a>
-        <a class="nav-link" href="/veildesk/" data-i18n="common.veildeskBrand">VeilDesk</a>
-        <a class="nav-link" href="/aria2flow/" data-i18n="common.aria2flowBrand">Aria2Flow</a>
+        <a class="nav-link" href="/muxbench/" data-en-href="/muxbench/" data-zh-href="/muxbench/zh/" data-i18n="common.muxbenchBrand">MuxBench</a>
+        <a class="nav-link" href="/veildesk/" data-en-href="/veildesk/" data-zh-href="/veildesk/zh" data-i18n="common.veildeskBrand">VeilDesk</a>
+        <a class="nav-link" href="/aria2flow/" data-en-href="/aria2flow/" data-zh-href="/aria2flow/zh/" data-i18n="common.aria2flowBrand">Aria2Flow</a>
         <a class="nav-link" href="https://license.fresnelworks.com/manage" data-i18n="common.licenses">Licenses</a>
-        <a class="nav-link" href="/about/" data-i18n="common.about">About</a>
+        <a class="nav-link" href="/about/" data-en-href="/about/" data-zh-href="/about/zh/" data-i18n="common.about">About</a>
       </nav>
     </div>
   </header>
@@ -62,7 +147,7 @@
       <section class="home-intro" aria-labelledby="home-title">
         <h1 class="home-h1" id="home-title" data-i18n="home.h1">Engineered with optical precision.</h1>
         <p class="home-lead" data-i18n="home.lead">
-          An independent studio crafting enduring native instruments for macOS and Windows. Purely local, quietly fast, free of cloud clutter.
+          An independent studio crafting enduring native instruments for macOS (with Windows in development). Purely local, quietly fast, free of cloud clutter.
         </p>
       </section>
 
@@ -74,7 +159,7 @@
 
         <ul class="index-list">
           <li>
-            <a class="index-row index-row--amber" href="/muxbench/">
+            <a class="index-row index-row--amber" href="/muxbench/" data-en-href="/muxbench/" data-zh-href="/muxbench/zh/">
               <img class="index-row__icon" src="/assets/apps/muxbench-icon.png" alt="" width="40" height="40">
               <div class="index-row__body">
                 <div class="index-row__title">
@@ -83,14 +168,14 @@
                 <p class="index-row__desc" data-i18n="home.muxDesc">Hardware telemetry workbench and VT100 serial terminal</p>
               </div>
               <span class="index-row__right">
-                <span class="index-row__meta" data-i18n="home.muxMeta">macOS</span>
+                <span class="index-row__meta" data-i18n="home.muxMeta">macOS · Apple Silicon</span>
                 <span class="index-row__arrow" aria-hidden="true">&rarr;</span>
               </span>
             </a>
           </li>
 
           <li>
-            <a class="index-row index-row--cyan" href="/veildesk/">
+            <a class="index-row index-row--cyan" href="/veildesk/" data-en-href="/veildesk/" data-zh-href="/veildesk/zh">
               <img class="index-row__icon" src="/assets/apps/veildesk-icon-dark.png" alt="" width="40" height="40">
               <div class="index-row__body">
                 <div class="index-row__title">
@@ -99,14 +184,14 @@
                 <p class="index-row__desc" data-i18n="home.veilDesc">Zero-network reversible document, PDF, and screenshot redaction</p>
               </div>
               <span class="index-row__right">
-                <span class="index-row__meta" data-i18n="home.veilMeta">macOS · Win</span>
+                <span class="index-row__meta" data-i18n="home.veilMeta">macOS · Win Soon</span>
                 <span class="index-row__arrow" aria-hidden="true">&rarr;</span>
               </span>
             </a>
           </li>
 
           <li>
-            <a class="index-row index-row--mint" href="/aria2flow/">
+            <a class="index-row index-row--mint" href="/aria2flow/" data-en-href="/aria2flow/" data-zh-href="/aria2flow/zh/">
               <img class="index-row__icon" src="/assets/apps/aria2flow-icon.png" alt="" width="40" height="40">
               <div class="index-row__body">
                 <div class="index-row__title">
@@ -131,7 +216,9 @@
       <nav class="home-footer__links" aria-label="Footer">
         <a href="https://license.fresnelworks.com/manage" data-i18n="common.seatManager">Seat Manager</a>
         <a href="https://license.fresnelworks.com/offline" data-i18n="common.offlineActivation">Offline Activation</a>
-        <a href="https://github.com/fresnelworks/homebrew-tap">Homebrew</a>
+        <a href="/privacy/" data-en-href="/privacy/" data-zh-href="/privacy/zh/" data-i18n="common.privacy">Privacy</a>
+        <a href="/terms/" data-en-href="/terms/" data-zh-href="/terms/zh/" data-i18n="common.terms">Terms</a>
+        <a href="/refund/" data-en-href="/refund/" data-zh-href="/refund/zh/" data-i18n="common.refund">14-Day Refund</a>
         <a href="https://github.com/fresnelworks">GitHub</a>
         <a href="mailto:hi@fresnelworks.com" data-i18n="common.contact">Contact</a>
       </nav>

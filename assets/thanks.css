@@ -1,0 +1,622 @@
+/* FresnelWorks Order Confirmation — Optical Precision License Passport */
+
+:root {
+  --thanks-accent: #e57a2e;
+  --thanks-accent-hover: #ef8a42;
+  --thanks-accent-ink: #0b0c0e;
+  --thanks-accent-rgb: 229, 122, 46;
+}
+
+body.is-thanks[data-product="veildesk"] {
+  --thanks-accent: #4bb4de;
+  --thanks-accent-hover: #64c2e8;
+  --thanks-accent-ink: #06131a;
+  --thanks-accent-rgb: 75, 180, 222;
+}
+
+body.is-thanks {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(880px 440px at 72% -8%, rgba(var(--thanks-accent-rgb), 0.12), transparent 66%),
+    radial-gradient(640px 360px at 14% 8%, rgba(52, 179, 126, 0.065), transparent 62%),
+    linear-gradient(rgba(255, 255, 255, 0.017) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.017) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+}
+
+.thanks-wrap {
+  inline-size: 100%;
+  max-inline-size: 1060px;
+  margin-inline: auto;
+  padding-inline: 28px;
+}
+@media (max-width: 639px) {
+  .thanks-wrap { padding-inline: 18px; }
+}
+
+.is-thanks .topbar {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+  background: rgba(11, 12, 14, 0.8);
+}
+
+.thanks-main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(2.25rem, 6vh, 4.5rem) clamp(2.5rem, 6vh, 4rem);
+  min-inline-size: 0;
+}
+
+/* Asymmetric Precision Two-Column Stage */
+.thanks-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: start;
+  gap: clamp(28px, 4vw, 52px);
+}
+.thanks-grid > * {
+  min-inline-size: 0;
+}
+@media (max-width: 900px) {
+  .thanks-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* Left Column: Confirmation, Actions, Onboarding Stepper */
+.thanks-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-inline-size: 0;
+}
+
+.thanks-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 5px 11px 5px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 179, 126, 0.3);
+  background: rgba(52, 179, 126, 0.1);
+  color: #7ee7ba;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.thanks-status svg {
+  inline-size: 14px;
+  block-size: 14px;
+  flex: none;
+}
+
+.thanks-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.thanks-app-icon {
+  inline-size: 56px;
+  block-size: 56px;
+  border-radius: 14px;
+  flex: none;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.72));
+}
+.thanks-app-icon--mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--ink);
+  filter: none;
+}
+
+.thanks-title-group {
+  min-inline-size: 0;
+}
+
+.thanks-h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 1.2rem + 1.45vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.032em;
+  color: #f8f9fb;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+.thanks-lead {
+  margin: 10px 0 0;
+  max-inline-size: 50ch;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.thanks-lead code {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--ink);
+}
+
+/* Action Bar */
+.thanks-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn--accent {
+  background: var(--thanks-accent);
+  color: var(--thanks-accent-ink);
+  min-block-size: 42px;
+  height: auto;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.24) inset,
+    0 6px 18px -8px rgba(var(--thanks-accent-rgb), 0.45);
+  transition:
+    background-color 150ms ease,
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease;
+}
+.btn--accent:hover {
+  background: var(--thanks-accent-hover);
+  transform: translateY(-1px);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.3) inset,
+    0 10px 24px -8px rgba(var(--thanks-accent-rgb), 0.58);
+}
+.btn--accent:active {
+  transform: translateY(1px);
+}
+
+.is-thanks .btn--secondary {
+  min-block-size: 42px;
+  height: auto;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.is-thanks .btn--secondary:hover {
+  background: rgba(255, 255, 255, 0.085);
+  border-color: rgba(255, 255, 255, 0.22);
+  transform: translateY(-1px);
+}
+
+/* Activation Stepper */
+.thanks-steps-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.thanks-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.thanks-step {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  background: rgba(18, 19, 22, 0.78);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.thanks-step:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(22, 24, 29, 0.9);
+}
+
+.thanks-step__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: 7px;
+  border: 1px solid rgba(var(--thanks-accent-rgb), 0.28);
+  background: rgba(var(--thanks-accent-rgb), 0.1);
+  color: var(--thanks-accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.thanks-step__body h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.thanks-step__body p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.thanks-step__body strong {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.thanks-step__body code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 1.5px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--ink);
+}
+.thanks-step__body a {
+  color: var(--thanks-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(var(--thanks-accent-rgb), 0.45);
+  transition: text-decoration-color 140ms ease;
+}
+.thanks-step__body a:hover {
+  text-decoration-color: var(--thanks-accent);
+}
+
+/* Support Footnote */
+.thanks-support {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.thanks-support a {
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, 0.25);
+  transition: color 140ms ease, text-decoration-color 140ms ease;
+}
+.thanks-support a:hover {
+  color: #ffffff;
+  text-decoration-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Right Column: Milled Precision License Receipt Card */
+.passport {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, #15171c 0%, #101216 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 28px 64px -28px rgba(0, 0, 0, 0.92),
+    0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+
+/* Subtle top optical hairline glow matching product accent */
+.passport::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  block-size: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 8%,
+    rgba(var(--thanks-accent-rgb), 0.72) 50%,
+    transparent 92%
+  );
+  pointer-events: none;
+}
+
+.passport__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+  background: rgba(11, 12, 14, 0.55);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.passport__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(52, 179, 126, 0.14);
+  border: 1px solid rgba(52, 179, 126, 0.28);
+  color: #7ee7ba;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.passport__hero {
+  position: relative;
+  padding: 20px 18px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.075);
+  background:
+    radial-gradient(280px 160px at 96% 8%, rgba(var(--thanks-accent-rgb), 0.14), transparent 72%);
+  overflow: hidden;
+}
+
+/* Precision Fresnel lens concentric reticle watermark */
+.passport__reticle {
+  position: absolute;
+  top: -28px;
+  right: -28px;
+  inline-size: 148px;
+  block-size: 148px;
+  color: rgba(var(--thanks-accent-rgb), 0.22);
+  pointer-events: none;
+}
+
+.passport__product {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.passport__icon {
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 10px;
+  object-fit: contain;
+  flex: none;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6));
+}
+
+.passport__name {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.passport__tier {
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.passport__key-preview {
+  position: relative;
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(9, 10, 13, 0.85);
+}
+
+.passport__key-code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.passport__key-state {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--thanks-accent);
+  white-space: nowrap;
+}
+
+/* Receipt Spec Rows */
+.passport__specs {
+  margin: 0;
+  padding: 6px 18px;
+  display: grid;
+}
+
+.passport__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.055);
+  font-size: 12.5px;
+}
+.passport__row:first-child {
+  border-top: 0;
+}
+
+.passport__row dt {
+  margin: 0;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.passport__row dd {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.passport__copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  cursor: pointer;
+  flex: none;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+.passport__copy:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+.passport__copy[data-copied="true"] {
+  border-color: rgba(52, 179, 126, 0.4);
+  color: #7ee7ba;
+  background: rgba(52, 179, 126, 0.12);
+}
+
+/* Passport Footer Portal Link */
+.passport__foot {
+  padding: 12px 14px 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.075);
+  background: rgba(11, 12, 14, 0.45);
+}
+
+.passport__portal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.passport__portal:hover {
+  border-color: rgba(var(--thanks-accent-rgb), 0.45);
+  background: rgba(var(--thanks-accent-rgb), 0.07);
+}
+.passport__portal strong {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.passport__portal span {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.passport__portal-arrow {
+  color: var(--faint);
+  font-size: 14px;
+  transition: transform 160ms ease, color 160ms ease;
+}
+.passport__portal:hover .passport__portal-arrow {
+  transform: translateX(3px);
+  color: var(--thanks-accent);
+}
+
+/* Mobile polish */
+@media (max-width: 639px) {
+  body.is-thanks {
+    overflow-x: clip;
+  }
+  .thanks-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .thanks-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .thanks-actions .btn {
+    width: 100%;
+    min-block-size: 44px;
+    white-space: normal;
+  }
+  .passport__key-preview {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .passport__row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+}
+
+/* Compositor-only entrance, strictly opt-in under prefers-reduced-motion: no-preference */
+@keyframes thanksEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .thanks-flow {
+    animation: thanksEnter 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .passport {
+    animation: thanksEnter 480ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+  }
+}

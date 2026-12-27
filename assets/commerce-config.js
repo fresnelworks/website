@@ -3,26 +3,31 @@
  *
  * Edit ONLY this file to switch all Buy & Download buttons across fresnelworks.com
  * (English, Chinese, and all 8 languages) from pre-release mailto fallback to live
- * self-serve checkout (Lemon Squeezy or Paddle Billing) and direct CDN DMG links.
+ * self-serve checkout (Creem primary, Paddle optional) and direct CDN DMG links.
  *
- * See license-server/PAYMENT_SETUP.md for the matching webhook & secret checklist.
+ * See license-server/PAYMENT_SETUP.md for the matching Creem webhook & secret checklist.
  */
 window.FresnelCommerceConfig = {
-  // Active checkout provider: "mailto" | "lemonsqueezy" | "paddle"
+  // Active checkout provider: "mailto" | "creem" | "paddle"
   provider: "mailto",
 
-  // Option A — Lemon Squeezy (recommended fastest MoR setup; supports Cards, Apple Pay, PayPal, Alipay)
-  lemonsqueezy: {
-    overlay: true,
+  // Primary MoR — Creem (creem.io): 3.9% + $0.40 flat, Alipay/WeChat Pay/Cards/Apple Pay, China CNY payouts
+  // Paste your Creem Payment Links (https://www.creem.io/payment/prod_...).
+  // Optional `:zh` entries let Chinese pages open CNY-priced Creem products (falls back to base SKU if empty).
+  creem: {
     checkouts: {
-      "muxbench:personal": "", // e.g. "https://fresnelworks.lemonsqueezy.com/checkout/buy/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-      "muxbench:team": "",
-      "veildesk:personal": "",
-      "veildesk:team": "",
+      "muxbench:personal": "",    // USD ($39) Creem Payment Link
+      "muxbench:personal:zh": "", // Optional CNY Creem Payment Link for Chinese visitors
+      "muxbench:team": "",        // USD ($199) Creem Payment Link
+      "muxbench:team:zh": "",     // Optional CNY Team Pack Creem Payment Link
+      "veildesk:personal": "",    // USD ($49) Creem Payment Link
+      "veildesk:personal:zh": "", // CNY (¥149) Creem Payment Link for Chinese visitors
+      "veildesk:team": "",        // USD ($249) Creem Payment Link
+      "veildesk:team:zh": "",     // CNY (¥1,199) Creem Payment Link for Chinese visitors
     },
   },
 
-  // Option B — Paddle Billing v2 (Overlay checkout with automatic global VAT/sales tax & invoices)
+  // Optional Secondary MoR — Paddle Billing v2 (Overlay checkout)
   paddle: {
     environment: "production", // "sandbox" | "production"
     clientToken: "",           // e.g. "live_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"

@@ -1,5 +1,5 @@
 /* FresnelWorks Zero-Dependency Checkout & Direct Download Enhancer
- * Supports Lemon Squeezy overlay/hosted checkout, Paddle Billing v2 overlay, and direct DMG URLs.
+ * Supports Creem (creem.io) localized USD/CNY Payment Links, Paddle Billing v2 overlay, and direct DMG URLs.
  * Loads zero third-party scripts while provider === "mailto" or SKU config is empty.
  */
 (function () {
@@ -7,7 +7,6 @@
 
   const cfg = window.FresnelCommerceConfig || { provider: "mailto" };
   let paddlePromise = null;
-  let lemonPromise = null;
 
   function isChinesePage() {
     const lang =
@@ -65,24 +64,18 @@
     return paddlePromise;
   }
 
-  async function ensureLemon() {
-    if (!lemonPromise) {
-      lemonPromise = loadScriptOnce("https://app.lemonsqueezy.com/js/lemon.js").then(() => {
-        if (window.createLemonSqueezy) window.createLemonSqueezy();
-      });
-    }
-    return lemonPromise;
-  }
-
   function resolveCheckoutTarget(sku) {
     if (!sku) return null;
+    if (cfg.provider === "creem" && cfg.creem && cfg.creem.checkouts) {
+      const map = cfg.creem.checkouts;
+      const zhUrl = isChinesePage() ? (map[`${sku}:zh`] || "").trim() : "";
+      const baseUrl = (map[sku] || "").trim();
+      const url = zhUrl || baseUrl;
+      if (url) return { provider: "creem", url, sku };
+    }
     if (cfg.provider === "paddle" && cfg.paddle && cfg.paddle.clientToken) {
       const priceId = (cfg.paddle.prices && cfg.paddle.prices[sku] || "").trim();
       if (priceId) return { provider: "paddle", priceId, sku };
-    }
-    if (cfg.provider === "lemonsqueezy" && cfg.lemonsqueezy) {
-      const url = (cfg.lemonsqueezy.checkouts && cfg.lemonsqueezy.checkouts[sku] || "").trim();
-      if (url) return { provider: "lemonsqueezy", url, overlay: cfg.lemonsqueezy.overlay !== false, sku };
     }
     return null;
   }
@@ -90,6 +83,10 @@
   async function launchCheckout(target, fallbackHref) {
     const [product, tier] = String(target.sku).split(":");
     try {
+      if (target.provider === "creem") {
+        window.location.assign(target.url);
+        return;
+      }
       if (target.provider === "paddle") {
         await ensurePaddle();
         window.Paddle.Checkout.open({
@@ -104,23 +101,9 @@
         });
         return;
       }
-      if (target.provider === "lemonsqueezy") {
-        const checkoutUrl = new URL(target.url);
-        if (target.overlay) {
-          checkoutUrl.searchParams.set("embed", "1");
-          checkoutUrl.searchParams.set("dark", "1");
-          await ensureLemon();
-          if (window.LemonSqueezy && window.LemonSqueezy.Url && window.LemonSqueezy.Url.Open) {
-            window.LemonSqueezy.Url.Open(checkoutUrl.toString());
-            return;
-          }
-        }
-        window.location.assign(target.url);
-        return;
-      }
     } catch (err) {
       console.warn("[fw-checkout] Falling back after checkout init error:", err);
-      if (target.provider === "lemonsqueezy" && target.url) {
+      if (target.url) {
         window.location.assign(target.url);
       } else if (fallbackHref) {
         window.location.assign(fallbackHref);
@@ -129,23 +112,34 @@
   }
 
   function bindCheckoutElement(el, sku) {
-    if (!el || el.dataset.fwCheckoutBound === "true") return;
+    if (!el) return;
     const target = resolveCheckoutTarget(sku);
     if (!target) return;
 
-    el.dataset.fwCheckoutBound = "true";
-    const fallbackHref = el.getAttribute("href") || "";
+    if (!el.dataset.fwFallbackHref) {
+      el.dataset.fwFallbackHref = el.getAttribute("href") || "";
+    }
+    el.dataset.fwCheckoutSkuResolved = sku;
 
-    if (target.provider === "lemonsqueezy") {
+    if (target.provider === "creem") {
       el.setAttribute("href", target.url);
       el.setAttribute("rel", "noopener");
     } else if (target.provider === "paddle") {
       el.setAttribute("href", "#checkout");
     }
 
+    if (el.dataset.fwCheckoutBound === "true") return;
+    el.dataset.fwCheckoutBound = "true";
+
     el.addEventListener("click", (e) => {
+      const liveTarget = resolveCheckoutTarget(sku);
+      if (!liveTarget) return;
+      if (liveTarget.provider === "creem") {
+        el.setAttribute("href", liveTarget.url);
+        return; // Allow native navigation (supports Cmd+Click / new tab cleanly)
+      }
       e.preventDefault();
-      launchCheckout(target, fallbackHref);
+      launchCheckout(liveTarget, el.dataset.fwFallbackHref);
     });
   }
 
@@ -179,15 +173,16 @@
         dmgBtn.dataset.liveLabelZh = "直接下载 MuxBench 0.6.0 (.dmg)";
         bindDownloadElement(dmgBtn, "muxbench");
       }
-      const personalBtn = document.querySelector('#personal a[href^="mailto:sales@fresnelworks.com"]');
+      const personalBtn = document.querySelector('#personal a[href^="mailto:sales@fresnelworks.com"], #personal a[data-fw-checkout-bound="true"]');
       if (personalBtn) bindCheckoutElement(personalBtn, "muxbench:personal");
-      const teamBtn = document.querySelector('#team a[href^="mailto:sales@fresnelworks.com"]');
+      const teamBtn = document.querySelector('#team a[href^="mailto:sales@fresnelworks.com"], #team a[data-fw-checkout-bound="true"]');
       if (teamBtn) bindCheckoutElement(teamBtn, "muxbench:team");
     }
   }
 
   function init() {
     wirePage();
+    window.addEventListener("fw:langchange", wirePage);
     if (/^\/muxbench(\/zh)?\/download\/?$/.test(window.location.pathname)) {
       const obs = new MutationObserver(() => wirePage());
       obs.observe(document.body, { childList: true, subtree: true });

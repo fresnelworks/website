@@ -1,0 +1,947 @@
+/* Fresnel Optics Web Component Library v2.0.0
+ * Crafted from four distinct DESIGN.md specifications:
+ *   - studio:    Pure Achromatic Architectural Monochrome (0px surfaces, 999px pills, 0 shadow)
+ *   - muxbench:  Deepest Obsidian Hardware Instrument (4-step dark surface ladder, 1px seams, top chamfer)
+ *   - veildesk:  Deep Midnight Navy, Black & White & Optical Frosted Glass (backdrop blur, white specular rim)
+ *   - aria2flow: Sunlit Mac-Native Porcelain (borderless 22px squircles, layered ambient shadow, glossy pills)
+ */
+
+@layer reset {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--fw-canvas);
+    color: var(--fw-ink);
+    font-family: var(--fw-font-sans);
+    font-size: var(--fw-t-body);
+    line-height: 1.58;
+    min-block-size: 100dvh;
+    transition:
+      background-color var(--fw-dur-shutter) var(--fw-ease-shutter),
+      color var(--fw-dur-shutter) var(--fw-ease-shutter);
+  }
+
+  img, svg, canvas {
+    display: block;
+    max-inline-size: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  ::selection {
+    background: var(--fw-accent-soft);
+    color: var(--fw-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--fw-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  /* ========================================================================
+     1. Layout & Monumental Typography
+     ======================================================================== */
+  :where(.fw-container) {
+    inline-size: 100%;
+    max-inline-size: 80rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 3.5vw, 3rem);
+  }
+
+  :where(.fw-display) {
+    margin: 0;
+    font-family: var(--fw-font-display);
+    font-size: clamp(2.75rem, 1.8rem + 3.4vw, 5.25rem);
+    font-weight: var(--fw-display-weight);
+    line-height: 1.01;
+    letter-spacing: var(--fw-display-tracking);
+    font-optical-sizing: auto;
+    color: var(--fw-ink);
+    text-wrap: balance;
+  }
+
+  :where(.fw-h2) {
+    margin: 0;
+    font-family: var(--fw-font-display);
+    font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.75rem);
+    font-weight: var(--fw-display-weight);
+    line-height: 1.08;
+    letter-spacing: var(--fw-display-tracking);
+    font-optical-sizing: auto;
+    color: var(--fw-ink);
+    text-wrap: balance;
+  }
+
+  :where(.fw-h3) {
+    margin: 0;
+    font-family: var(--fw-font-sans);
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    color: var(--fw-ink);
+  }
+
+  :where([data-product="veildesk"] .fw-h3, [data-product="studio"] .fw-h3) {
+    font-family: var(--fw-font-sans);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  :where(.fw-mono) {
+    font-family: var(--fw-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :where(.fw-index) {
+    font-family: var(--fw-font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: var(--fw-ink-tertiary);
+  }
+
+  :where(.fw-rule) {
+    border: 0;
+    margin: 0;
+    block-size: 1px;
+    background: var(--fw-hairline);
+  }
+
+  /* ========================================================================
+     2. Four Distinct Surface Philosophies (Zero Generic Box Clutter)
+     ======================================================================== */
+  :where(.fw-surface) {
+    position: relative;
+    background-color: var(--fw-surface);
+    color: var(--fw-ink);
+    border-radius: var(--fw-r-surface);
+    transition:
+      background-color var(--fw-dur-detent) var(--fw-ease-detent),
+      border-color var(--fw-dur-detent) var(--fw-ease-detent),
+      box-shadow var(--fw-dur-detent) var(--fw-ease-detent);
+  }
+
+  /* Studio: Flat warm stone tile, zero border, zero shadow */
+  [data-product="studio"] :where(.fw-surface),
+  .fw-surface[data-product="studio"] {
+    border: 0;
+    box-shadow: none;
+  }
+
+  /* MuxBench: Machined anodized module with razor hairline & top chamfer */
+  [data-product="muxbench"] :where(.fw-surface),
+  .fw-surface[data-product="muxbench"] {
+    border: 1px solid var(--fw-hairline);
+    box-shadow: inset 0 1px 0 var(--fw-bevel-top);
+  }
+
+  /* VeilDesk: Deep Midnight Navy & Pure White Frosted Optical Glass */
+  [data-product="veildesk"] :where(.fw-surface),
+  .fw-surface[data-product="veildesk"] {
+    background-color: color-mix(in oklab, var(--fw-surface) 58%, transparent);
+    background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.015) 44%, transparent 72%);
+    backdrop-filter: blur(28px) saturate(170%);
+    -webkit-backdrop-filter: blur(28px) saturate(170%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      0 26px 60px -24px rgba(1, 5, 16, 0.72);
+  }
+
+  [data-product="veildesk"][data-theme="light"] :where(.fw-surface),
+  [data-theme="light"] [data-product="veildesk"] :where(.fw-surface) {
+    background-color: rgba(255, 255, 255, 0.68);
+    background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.2) 55%, transparent 100%);
+    backdrop-filter: blur(26px) saturate(165%);
+    -webkit-backdrop-filter: blur(26px) saturate(165%);
+    border: 1px solid rgba(11, 34, 77, 0.14);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.98),
+      0 18px 42px -20px rgba(8, 18, 38, 0.18);
+  }
+
+  /* Aria2Flow: Borderless glazed porcelain squircle with soft layered shadow */
+  [data-product="aria2flow"] :where(.fw-surface),
+  .fw-surface[data-product="aria2flow"] {
+    border: 0;
+    box-shadow:
+      0 1px 2px rgba(18, 22, 32, 0.04),
+      0 14px 34px -16px rgba(18, 22, 32, 0.11),
+      inset 0 1px 0 var(--fw-bevel-top);
+  }
+
+  [data-product="aria2flow"][data-theme="dark"] :where(.fw-surface),
+  [data-theme="dark"] [data-product="aria2flow"] :where(.fw-surface) {
+    border: 1px solid var(--fw-hairline);
+    box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.55);
+  }
+
+  @supports (corner-shape: squircle) {
+    [data-product="aria2flow"] :where(.fw-surface, .fw-dialog),
+    .fw-surface[data-product="aria2flow"] {
+      corner-shape: squircle;
+    }
+  }
+
+  :where(.fw-well) {
+    background-color: var(--fw-well);
+    border: 1px solid var(--fw-hairline);
+    border-radius: min(14px, max(4px, var(--fw-r-control)));
+    color: var(--fw-ink);
+  }
+
+  [data-product="muxbench"] :where(.fw-well) {
+    border-radius: 8px;
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.55);
+  }
+
+  [data-product="aria2flow"] :where(.fw-well) {
+    border: 0;
+    border-radius: 14px;
+  }
+
+  /* ========================================================================
+     3. Sticky Navigation Bar
+     ======================================================================== */
+  :where(.fw-bar) {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 40;
+    border-block-end: 1px solid var(--fw-hairline);
+    background: color-mix(in oklab, var(--fw-canvas) 88%, transparent);
+    backdrop-filter: saturate(160%) blur(18px);
+    -webkit-backdrop-filter: saturate(160%) blur(18px);
+  }
+
+  :where(.fw-bar__inner) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-block-size: 3.5rem;
+    padding-block: 0.375rem;
+  }
+
+  /* ========================================================================
+     4. Tactile Buttons (4 Distinct Physical Personalities)
+     ======================================================================== */
+  :where(.fw-btn) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-block-size: 2.5rem;
+    padding: 0.6rem 1.25rem;
+    border: 1px solid transparent;
+    border-radius: var(--fw-r-control);
+    font-family: var(--fw-font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    transition:
+      background-color var(--fw-dur-instant) var(--fw-ease-instant),
+      border-color var(--fw-dur-instant) var(--fw-ease-instant),
+      color var(--fw-dur-instant) var(--fw-ease-instant),
+      transform var(--fw-dur-instant) var(--fw-ease-instant),
+      box-shadow var(--fw-dur-detent) var(--fw-ease-detent);
+  }
+
+  :where(.fw-btn:active:not(:disabled)) {
+    transform: translateY(1px);
+  }
+
+  :where(.fw-btn:disabled) {
+    opacity: 0.38;
+    cursor: not-allowed;
+  }
+
+  :where(.fw-btn--sm) {
+    min-block-size: 2rem;
+    padding: 0.38rem 0.85rem;
+    font-size: 0.78125rem;
+  }
+
+  .fw-btn--primary {
+    background-color: var(--fw-primary-action);
+    color: var(--fw-primary-action-ink);
+    font-weight: 500;
+  }
+
+  .fw-btn--primary:hover:not(:disabled) {
+    background-color: var(--fw-primary-action-hover);
+  }
+
+  /* Aria2Flow glossy tactile pill sheen */
+  [data-product="aria2flow"] .fw-btn--primary {
+    font-weight: 600;
+    background: linear-gradient(
+      180deg var(--in-oklab),
+      color-mix(in oklab, var(--fw-primary-action) 90%, white),
+      var(--fw-primary-action)
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.30),
+      0 1px 2px rgba(20, 86, 232, 0.20),
+      0 10px 22px -10px color-mix(in oklab, var(--fw-primary-action) 65%, transparent);
+  }
+
+  /* MuxBench hardware trigger accent button */
+  .fw-btn--accent {
+    background-color: var(--fw-accent);
+    color: var(--fw-accent-ink);
+    font-weight: 600;
+  }
+
+  .fw-btn--accent:hover:not(:disabled) {
+    background-color: var(--fw-accent-hover);
+  }
+
+  .fw-btn--secondary {
+    background-color: transparent;
+    color: var(--fw-ink);
+    border-color: var(--fw-hairline-strong);
+  }
+
+  .fw-btn--secondary:hover:not(:disabled) {
+    background-color: var(--fw-selection);
+    border-color: var(--fw-ink);
+  }
+
+  [data-product="aria2flow"] .fw-btn--secondary {
+    background-color: var(--fw-surface);
+    border-color: transparent;
+    box-shadow:
+      0 1px 2px rgba(18, 22, 32, 0.06),
+      0 6px 16px -8px rgba(18, 22, 32, 0.12);
+  }
+
+  [data-product="aria2flow"] .fw-btn--secondary:hover:not(:disabled) {
+    background-color: var(--fw-surface);
+    border-color: var(--fw-hairline-strong);
+    box-shadow:
+      0 2px 4px rgba(18, 22, 32, 0.07),
+      0 10px 22px -10px rgba(18, 22, 32, 0.18);
+  }
+
+  [data-product="veildesk"] .fw-btn--secondary {
+    background-color: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border-color: var(--fw-hairline-strong);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+
+  [data-product="veildesk"] .fw-btn--secondary:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.13);
+    border-color: rgba(255, 255, 255, 0.34);
+  }
+
+  [data-product="veildesk"][data-theme="light"] .fw-btn--secondary,
+  [data-theme="light"] [data-product="veildesk"] .fw-btn--secondary {
+    background-color: rgba(255, 255, 255, 0.68);
+    border-color: rgba(8, 18, 38, 0.18);
+  }
+
+  .fw-btn--ghost {
+    background-color: transparent;
+    color: var(--fw-ink-secondary);
+  }
+
+  .fw-btn--ghost:hover:not(:disabled) {
+    background-color: var(--fw-selection);
+    color: var(--fw-ink);
+  }
+
+  .fw-btn--danger {
+    background-color: var(--fw-status-danger);
+    color: #ffffff;
+    font-weight: 500;
+  }
+
+  .fw-btn--danger:hover:not(:disabled) {
+    filter: brightness(1.07);
+  }
+
+  /* ========================================================================
+     5. Four-Personality Segmented Controls
+     ======================================================================== */
+  :where(.fw-seg) {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    background-color: var(--fw-well);
+    border: 1px solid var(--fw-hairline);
+    border-radius: calc(min(20px, var(--fw-r-control)) + 3px);
+  }
+
+  :where(.fw-seg__btn) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-block-size: 1.875rem;
+    padding: 0.3rem 0.85rem;
+    border: 1px solid transparent;
+    border-radius: var(--fw-r-control);
+    background: transparent;
+    color: var(--fw-ink-secondary);
+    font-size: 0.78125rem;
+    font-weight: 500;
+    line-height: 1.1;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color var(--fw-dur-detent) var(--fw-ease-detent),
+      color var(--fw-dur-detent) var(--fw-ease-detent),
+      border-color var(--fw-dur-detent) var(--fw-ease-detent),
+      box-shadow var(--fw-dur-detent) var(--fw-ease-detent);
+  }
+
+  :where(.fw-seg__btn:hover) {
+    color: var(--fw-ink);
+  }
+
+  .fw-seg__btn[aria-selected="true"],
+  .fw-seg__btn[aria-pressed="true"] {
+    background-color: var(--fw-primary-action);
+    color: var(--fw-primary-action-ink);
+    font-weight: 500;
+  }
+
+  /* MuxBench: Machined bay keycap */
+  [data-product="muxbench"] .fw-seg {
+    border-radius: 8px;
+  }
+
+  [data-product="muxbench"] .fw-seg__btn[aria-selected="true"],
+  [data-product="muxbench"] .fw-seg__btn[aria-pressed="true"] {
+    background-color: var(--fw-raised);
+    color: var(--fw-ink);
+    border-color: var(--fw-hairline-strong);
+    box-shadow: inset 0 1px 0 var(--fw-bevel-top);
+  }
+
+  /* VeilDesk: Frosted optical glass segmented control */
+  [data-product="veildesk"] .fw-seg {
+    background-color: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--fw-hairline);
+    border-radius: 10px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  [data-product="veildesk"][data-theme="light"] .fw-seg,
+  [data-theme="light"] [data-product="veildesk"] .fw-seg {
+    background-color: rgba(11, 34, 77, 0.06);
+  }
+
+  [data-product="veildesk"] .fw-seg__btn {
+    border-radius: 7px;
+  }
+
+  [data-product="veildesk"] .fw-seg__btn[aria-selected="true"],
+  [data-product="veildesk"] .fw-seg__btn[aria-pressed="true"] {
+    background-color: var(--fw-primary-action);
+    color: var(--fw-primary-action-ink);
+    font-weight: 600;
+    box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Aria2Flow: Glazed porcelain floating pill */
+  [data-product="aria2flow"] .fw-seg {
+    border: 0;
+    border-radius: 999px;
+    padding: 4px;
+  }
+
+  [data-product="aria2flow"] .fw-seg__btn[aria-selected="true"],
+  [data-product="aria2flow"] .fw-seg__btn[aria-pressed="true"] {
+    background-color: var(--fw-surface);
+    color: var(--fw-accent);
+    font-weight: 600;
+    box-shadow: 0 1px 4px rgba(18, 22, 32, 0.10);
+  }
+
+  /* ========================================================================
+     6. Inputs, Switches & Vernier Sliders
+     ======================================================================== */
+  :where(.fw-field) {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  :where(.fw-label) {
+    font-size: 0.78125rem;
+    font-weight: 500;
+    color: var(--fw-ink-secondary);
+  }
+
+  :where(.fw-input) {
+    inline-size: 100%;
+    min-block-size: 2.5rem;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--fw-hairline-strong);
+    border-radius: min(12px, var(--fw-r-control));
+    background-color: var(--fw-raised);
+    color: var(--fw-ink);
+    font-size: 0.875rem;
+    transition:
+      border-color var(--fw-dur-instant) var(--fw-ease-instant),
+      box-shadow var(--fw-dur-instant) var(--fw-ease-instant);
+  }
+
+  /* Studio: YSL-inspired hairline underline input */
+  [data-product="studio"] :where(.fw-input) {
+    border: 0;
+    border-block-end: 1px solid var(--fw-hairline-strong);
+    border-radius: 0;
+    background-color: transparent;
+    padding-inline: 0;
+  }
+
+  [data-product="studio"] :where(.fw-input:focus) {
+    border-block-end-color: var(--fw-ink);
+    box-shadow: none;
+  }
+
+  /* VeilDesk: Frosted optical glass input */
+  [data-product="veildesk"] :where(.fw-input) {
+    background-color: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(16px) saturate(145%);
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+    border-color: var(--fw-hairline-strong);
+  }
+
+  [data-product="veildesk"][data-theme="light"] :where(.fw-input),
+  [data-theme="light"] [data-product="veildesk"] :where(.fw-input) {
+    background-color: rgba(255, 255, 255, 0.78);
+    border-color: rgba(8, 18, 38, 0.16);
+  }
+
+  /* Aria2Flow: Borderless soft porcelain field */
+  [data-product="aria2flow"] :where(.fw-input) {
+    border-color: transparent;
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(18, 22, 32, 0.06);
+  }
+
+  :where(.fw-input:focus) {
+    outline: none;
+    border-color: var(--fw-accent);
+    box-shadow: 0 0 0 3px var(--fw-accent-soft);
+  }
+
+  :where(.fw-switch) {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    inline-size: 2.35rem;
+    block-size: 1.3rem;
+    border-radius: 999px;
+    border: 1px solid var(--fw-hairline-strong);
+    background-color: var(--fw-well);
+    cursor: pointer;
+    flex: none;
+    transition: background-color var(--fw-dur-detent) var(--fw-ease-detent), border-color var(--fw-dur-detent) var(--fw-ease-detent);
+  }
+
+  [data-product="muxbench"] :where(.fw-switch),
+  [data-product="veildesk"] :where(.fw-switch) {
+    border-radius: 4px;
+  }
+
+  :where(.fw-switch)::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 2px;
+    inset-inline-start: 2px;
+    inline-size: calc(1.3rem - 6px);
+    block-size: calc(1.3rem - 6px);
+    border-radius: inherit;
+    background-color: var(--fw-ink-secondary);
+    transition: transform var(--fw-dur-detent) var(--fw-ease-detent), background-color var(--fw-dur-detent) var(--fw-ease-detent);
+  }
+
+  :where(.fw-switch:checked) {
+    background-color: var(--fw-accent);
+    border-color: var(--fw-accent);
+  }
+
+  :where(.fw-switch:checked)::before {
+    transform: translateX(1.05rem);
+    background-color: var(--fw-accent-ink);
+  }
+
+  :where(.fw-slider) {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  :where(.fw-slider__head) {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.78125rem;
+  }
+
+  :where(.fw-slider__val) {
+    font-family: var(--fw-font-mono);
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    color: var(--fw-ink);
+  }
+
+  :where(.fw-range) {
+    appearance: none;
+    -webkit-appearance: none;
+    inline-size: 100%;
+    block-size: 1.5rem;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  :where(.fw-range)::-webkit-slider-runnable-track {
+    block-size: 4px;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      var(--fw-accent) 0%,
+      var(--fw-accent) var(--fw-range-pct, 50%),
+      var(--fw-hairline-strong) var(--fw-range-pct, 50%),
+      var(--fw-hairline-strong) 100%
+    );
+  }
+
+  [data-product="muxbench"] :where(.fw-range)::-webkit-slider-runnable-track {
+    block-size: 9px;
+    border-radius: 1px;
+    background:
+      repeating-linear-gradient(to right, transparent 0 7px, var(--fw-hairline-strong) 7px 8px),
+      linear-gradient(to right, var(--fw-accent-soft) 0%, var(--fw-accent-soft) var(--fw-range-pct, 50%), transparent var(--fw-range-pct, 50%));
+  }
+
+  :where(.fw-range)::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    inline-size: 15px;
+    block-size: 15px;
+    margin-block-start: -5.5px;
+    border-radius: 999px;
+    background-color: var(--fw-raised);
+    border: 1.5px solid var(--fw-accent);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  [data-product="muxbench"] :where(.fw-range)::-webkit-slider-thumb {
+    inline-size: 10px;
+    block-size: 18px;
+    margin-block-start: -4.5px;
+    border-radius: 2px;
+  }
+
+  /* ========================================================================
+     7. Signals, Keycaps, Readouts, Tracks & VeilDesk Redaction
+     ======================================================================== */
+  :where(.fw-beacon) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--fw-font-mono);
+    font-size: 0.71875rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--fw-ink-secondary);
+  }
+
+  :where(.fw-beacon__dot) {
+    position: relative;
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 999px;
+    background-color: var(--fw-status-ok);
+    flex: none;
+  }
+
+  .fw-beacon[data-tone="accent"] .fw-beacon__dot { background-color: var(--fw-accent); }
+  .fw-beacon[data-tone="warn"] .fw-beacon__dot { background-color: var(--fw-status-warn); }
+  .fw-beacon[data-tone="danger"] .fw-beacon__dot { background-color: var(--fw-status-danger); }
+
+  @keyframes fwPulse {
+    0% { transform: scale(1); opacity: 0.6; }
+    100% { transform: scale(2.4); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .fw-beacon[data-live="true"] .fw-beacon__dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background-color: inherit;
+      animation: fwPulse 1.9s var(--fw-ease-flow) infinite;
+    }
+  }
+
+  :where(.fw-badge) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.18rem 0.55rem;
+    border-radius: var(--fw-r-micro);
+    background-color: var(--fw-selection);
+    color: var(--fw-ink-secondary);
+    font-family: var(--fw-font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  [data-product="aria2flow"] :where(.fw-badge),
+  [data-product="studio"] :where(.fw-badge) {
+    border-radius: 999px;
+    padding-inline: 0.65rem;
+  }
+
+  .fw-badge[data-tone="accent"] { color: var(--fw-accent); background-color: var(--fw-accent-soft); }
+  .fw-badge[data-tone="ok"] { color: var(--fw-status-ok); background-color: color-mix(in oklab, var(--fw-status-ok) 12%, transparent); }
+  .fw-badge[data-tone="warn"] { color: var(--fw-status-warn); background-color: color-mix(in oklab, var(--fw-status-warn) 12%, transparent); }
+  .fw-badge[data-tone="danger"] { color: var(--fw-status-danger); background-color: color-mix(in oklab, var(--fw-status-danger) 12%, transparent); }
+
+  :where(.fw-kbd) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 1.55rem;
+    padding: 0.15rem 0.45rem;
+    border-radius: 5px;
+    border: 1px solid var(--fw-hairline-strong);
+    background-color: var(--fw-well);
+    color: var(--fw-ink-secondary);
+    font-family: var(--fw-font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  :where(.fw-readout) {
+    display: grid;
+    gap: 0.25rem;
+    align-content: start;
+  }
+
+  :where(.fw-readout__label) {
+    font-family: var(--fw-font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fw-ink-tertiary);
+  }
+
+  :where(.fw-readout__val) {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    font-family: var(--fw-font-mono);
+    font-size: 1.75rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    color: var(--fw-ink);
+  }
+
+  :where(.fw-readout__unit) {
+    font-size: 0.78125rem;
+    font-weight: 400;
+    color: var(--fw-ink-secondary);
+  }
+
+  :where(.fw-track) {
+    position: relative;
+    inline-size: 100%;
+    block-size: 4px;
+    border-radius: 999px;
+    background-color: var(--fw-well);
+    overflow: hidden;
+  }
+
+  [data-product="aria2flow"] :where(.fw-track) { block-size: 6px; }
+  [data-product="veildesk"] :where(.fw-track) { block-size: 2.5px; border-radius: 0; }
+
+  :where(.fw-track__fill) {
+    block-size: 100%;
+    inline-size: var(--fw-progress, 0%);
+    border-radius: inherit;
+    background-color: var(--fw-accent);
+    transition: inline-size var(--fw-dur-flow) var(--fw-ease-flow);
+  }
+
+  .fw-track[data-tone="ok"] .fw-track__fill { background-color: var(--fw-status-ok); }
+  .fw-track[data-tone="warn"] .fw-track__fill { background-color: var(--fw-status-warn); }
+
+  :where(.fw-redact) {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.02rem 0.42rem;
+    border-radius: 3px;
+    border: 1px solid transparent;
+    font-family: var(--fw-font-mono);
+    font-size: 0.875em;
+    font-weight: 500;
+    line-height: 1.32;
+    cursor: pointer;
+    vertical-align: baseline;
+    transition:
+      background-color var(--fw-dur-detent) var(--fw-ease-detent),
+      color var(--fw-dur-detent) var(--fw-ease-detent),
+      border-color var(--fw-dur-detent) var(--fw-ease-detent);
+  }
+
+  .fw-redact[data-state="redacted"] {
+    background-color: var(--fw-ink);
+    color: transparent;
+    user-select: none;
+  }
+
+  .fw-redact[data-state="tokenized"] {
+    background-color: var(--fw-accent-soft);
+    border-color: color-mix(in oklab, var(--fw-accent) 32%, transparent);
+    color: var(--fw-accent);
+  }
+
+  .fw-redact[data-state="revealed"] {
+    background-color: color-mix(in oklab, var(--fw-status-ok) 12%, transparent);
+    border-color: color-mix(in oklab, var(--fw-status-ok) 32%, transparent);
+    color: var(--fw-status-ok);
+  }
+
+  :where(.fw-seal) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--fw-hairline-strong);
+    outline: 1px solid var(--fw-hairline);
+    outline-offset: 2px;
+    border-radius: 2px;
+    font-family: var(--fw-font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ========================================================================
+     8. Native <dialog> Modal with @starting-style Optical Shutter
+     ======================================================================== */
+  :where(.fw-dialog) {
+    margin: auto;
+    padding: 0;
+    inline-size: min(44rem, calc(100vi - 2rem));
+    max-block-size: min(84dvh, 46rem);
+    border: 1px solid var(--fw-hairline-strong);
+    border-radius: var(--fw-r-modal);
+    background-color: var(--fw-surface);
+    color: var(--fw-ink);
+    box-shadow: 0 36px 96px -24px rgba(0, 0, 0, 0.42);
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+    transition:
+      opacity var(--fw-dur-shutter) var(--fw-ease-shutter),
+      transform var(--fw-dur-shutter) var(--fw-ease-shutter),
+      display var(--fw-dur-shutter) allow-discrete,
+      overlay var(--fw-dur-shutter) allow-discrete;
+  }
+
+  [data-product="veildesk"] :where(.fw-dialog) {
+    background-color: color-mix(in oklab, var(--fw-surface) 80%, transparent);
+    backdrop-filter: blur(28px) saturate(165%);
+    -webkit-backdrop-filter: blur(28px) saturate(165%);
+    box-shadow:
+      inset 0 1px 0 var(--fw-bevel-top),
+      0 40px 100px -24px rgba(0, 0, 0, 0.80);
+  }
+
+  :where(.fw-dialog[open]) {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    [data-product="veildesk"] :where(.fw-dialog) {
+    background-color: color-mix(in oklab, var(--fw-surface) 80%, transparent);
+    backdrop-filter: blur(28px) saturate(165%);
+    -webkit-backdrop-filter: blur(28px) saturate(165%);
+    box-shadow:
+      inset 0 1px 0 var(--fw-bevel-top),
+      0 40px 100px -24px rgba(0, 0, 0, 0.80);
+  }
+
+  :where(.fw-dialog[open]) {
+      opacity: 0;
+      transform: translateY(8px) scale(0.985);
+    }
+  }
+
+  :where(.fw-dialog)::backdrop {
+    background: rgba(10, 11, 14, 0.54);
+    backdrop-filter: blur(6px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .fw-surface, .fw-well, .fw-btn, .fw-input, .fw-dialog {
+      border: 1px solid CanvasText;
+    }
+    .fw-btn--primary {
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+}

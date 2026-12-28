@@ -1,0 +1,1430 @@
+/* Fresnel Optics v2 Exhibition — Inspired by getdesign.md, Apple, Sketch, Oura, Linear & YSL
+ * Zero box-in-box clutter. Monumental type scale. Real Website + Native macOS App live previews.
+ */
+
+@layer components {
+  /* ========================================================================
+     1. Top Studio Chrome Bar
+     ======================================================================== */
+  .ex-nav {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 50;
+    border-block-end: 1px solid var(--fw-hairline);
+    background: color-mix(in oklab, var(--fw-canvas) 90%, transparent);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+
+  [data-product="veildesk"] .ex-nav {
+    background: color-mix(in oklab, var(--fw-canvas) 72%, transparent);
+    backdrop-filter: saturate(165%) blur(26px);
+    -webkit-backdrop-filter: saturate(165%) blur(26px);
+  }
+
+  [data-product="veildesk"] .ex-switcher {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+
+  [data-product="veildesk"][data-theme="light"] .ex-switcher {
+    background: rgba(11, 34, 77, 0.06);
+    border-color: rgba(8, 18, 38, 0.12);
+  }
+
+  [data-product="veildesk"] .ex-switcher__btn[aria-selected="true"] {
+    background: #ffffff;
+    color: #060b16;
+    box-shadow: 0 2px 10px -2px rgba(0, 0, 0, 0.45);
+  }
+
+  [data-product="veildesk"][data-theme="light"] .ex-switcher__btn[aria-selected="true"] {
+    background: #0b224d;
+    color: #ffffff;
+  }
+
+  .ex-nav__in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-block-size: 3.75rem;
+    padding-block: 0.4rem;
+  }
+
+  .ex-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--fw-ink);
+    white-space: nowrap;
+  }
+
+  .ex-brand__pill {
+    font-family: var(--fw-font-mono);
+    font-size: 0.65rem;
+    font-weight: 500;
+    padding: 0.14rem 0.45rem;
+    border-radius: 4px;
+    background: var(--fw-selection);
+    color: var(--fw-ink-secondary);
+    letter-spacing: 0.04em;
+  }
+
+  /* Center Product Switcher (getdesign.md pill-strip with real icons) */
+  .ex-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 999px;
+    background: var(--fw-well);
+    border: 1px solid var(--fw-hairline);
+  }
+
+  .ex-switcher__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-block-size: 2rem;
+    padding: 0.25rem 0.8rem 0.25rem 0.45rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--fw-ink-secondary);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color var(--fw-dur-detent) var(--fw-ease-detent),
+      color var(--fw-dur-detent) var(--fw-ease-detent),
+      box-shadow var(--fw-dur-detent) var(--fw-ease-detent);
+  }
+
+  .ex-switcher__btn:hover {
+    color: var(--fw-ink);
+  }
+
+  .ex-switcher__btn[aria-selected="true"] {
+    background: var(--fw-raised);
+    color: var(--fw-ink);
+    font-weight: 600;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10);
+  }
+
+  [data-theme="dark"] .ex-switcher__btn[aria-selected="true"] {
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 2px 8px rgba(0, 0, 0, 0.45);
+  }
+
+  .ex-switcher__icon {
+    inline-size: 18px;
+    block-size: 18px;
+    border-radius: 4px;
+    object-fit: contain;
+    flex: none;
+  }
+
+  .ex-switcher__mark {
+    inline-size: 18px;
+    block-size: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    background: var(--fw-ink);
+    color: var(--fw-canvas);
+    flex: none;
+  }
+
+  .ex-nav__tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .ex-tool-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.38rem;
+    min-block-size: 2rem;
+    padding: 0 0.72rem;
+    border-radius: 999px;
+    border: 1px solid var(--fw-hairline-strong);
+    background: transparent;
+    color: var(--fw-ink);
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color var(--fw-dur-instant) ease, border-color var(--fw-dur-instant) ease;
+  }
+
+  .ex-tool-btn:hover {
+    background: var(--fw-selection);
+    border-color: var(--fw-ink);
+  }
+
+  @media (max-width: 960px) {
+    .ex-nav__in {
+      flex-wrap: wrap;
+      padding-block: 0.55rem;
+    }
+    .ex-switcher {
+      order: 3;
+      inline-size: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .ex-switcher__btn {
+      justify-content: center;
+      padding-inline: 0.35rem;
+      font-size: 0.72rem;
+    }
+    .ex-switcher__icon,
+    .ex-switcher__mark {
+      display: none;
+    }
+  }
+
+  /* ========================================================================
+     2. Monumental Hero Statement (Zero Clutter, Huge Typographic Scale)
+     ======================================================================== */
+  .ex-hero {
+    padding-block: clamp(3.5rem, 8vh, 6.25rem) clamp(2.5rem, 5vh, 3.75rem);
+  }
+
+  .ex-hero__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem 3rem;
+  }
+
+  .ex-hero__copy {
+    max-inline-size: 48rem;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .ex-hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .ex-hero__dot {
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 999px;
+    background: var(--fw-accent);
+  }
+
+  .ex-hero__title {
+    margin: 0;
+    font-family: var(--fw-font-display);
+    font-size: clamp(2.75rem, 1.9rem + 3.2vw, 5rem);
+    font-weight: var(--fw-display-weight);
+    line-height: 1.01;
+    letter-spacing: var(--fw-display-tracking);
+    color: var(--fw-ink);
+    text-wrap: balance;
+  }
+
+  .ex-hero__title em {
+    font-style: normal;
+    color: var(--fw-accent);
+    white-space: nowrap;
+  }
+
+  .ex-hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    font-family: var(--fw-font-mono);
+    font-size: 0.78125rem;
+    color: var(--fw-ink-secondary);
+  }
+
+  .ex-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  /* ========================================================================
+     3. Dual-Format Live Showcase Stage (Website + Native macOS App)
+     Modeled directly after getdesign.md's "One DESIGN.md. Every format."
+     ======================================================================== */
+  .ex-stage-sec {
+    padding-block-end: clamp(4.5rem, 9vh, 7.5rem);
+  }
+
+  .ex-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.58fr) minmax(0, 1fr);
+    gap: clamp(1.25rem, 2.2vw, 2rem);
+    align-items: stretch;
+  }
+
+  @media (max-width: 1080px) {
+    .ex-stage {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .ex-frame-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-inline-size: 0;
+  }
+
+  .ex-frame-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 0.25rem;
+    font-family: var(--fw-font-mono);
+    font-size: 0.71875rem;
+    color: var(--fw-ink-tertiary);
+  }
+
+  /* Real macOS Browser & App Window Chrome */
+  .ex-window {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid var(--fw-hairline-strong);
+    background: var(--fw-canvas);
+    box-shadow:
+      0 2px 6px rgba(0, 0, 0, 0.05),
+      0 28px 68px -24px rgba(0, 0, 0, 0.22);
+  }
+
+  [data-theme="dark"] .ex-window {
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+      0 34px 80px -24px rgba(0, 0, 0, 0.82);
+  }
+
+  .ex-window__bar {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr) 64px;
+    align-items: center;
+    padding: 0 14px;
+    min-block-size: 38px;
+    border-block-end: 1px solid var(--fw-hairline);
+    background: color-mix(in oklab, var(--fw-surface) 75%, var(--fw-canvas));
+  }
+
+  .ex-lights {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .ex-lights i {
+    inline-size: 10px;
+    block-size: 10px;
+    border-radius: 999px;
+    display: block;
+    background: var(--fw-hairline-strong);
+  }
+
+  .ex-window:hover .ex-lights i:nth-child(1) { background: #ff5f57; }
+  .ex-window:hover .ex-lights i:nth-child(2) { background: #febc2e; }
+  .ex-window:hover .ex-lights i:nth-child(3) { background: #28c840; }
+
+  .ex-window__addr {
+    justify-self: center;
+    padding: 3px 12px;
+    border-radius: 6px;
+    background: var(--fw-well);
+    font-family: var(--fw-font-mono);
+    font-size: 0.6875rem;
+    color: var(--fw-ink-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-inline-size: 100%;
+  }
+
+  .ex-window__title {
+    justify-self: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--fw-ink-secondary);
+    white-space: nowrap;
+  }
+
+  .ex-window__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-block-size: 510px;
+  }
+
+  .ex-panel[hidden] {
+    display: none !important;
+  }
+
+  /* ---------------- WEBSITE PREVIEW 00: FRESNELWORKS STUDIO ---------------- */
+  .web-studio {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--fw-canvas);
+    color: var(--fw-ink);
+  }
+
+  .web-studio__nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 24px;
+    border-block-end: 1px solid var(--fw-hairline);
+    font-size: 0.78125rem;
+  }
+
+  .web-studio__nav-links {
+    display: flex;
+    gap: 16px;
+    color: var(--fw-ink-secondary);
+  }
+
+  @media (max-width: 520px) {
+    .web-studio__nav-links {
+      display: none;
+    }
+  }
+
+  .web-studio__hero {
+    padding: 40px 28px 32px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .web-studio__h {
+    margin: 0;
+    font-family: var(--fw-font-display);
+    font-size: clamp(2rem, 1.4rem + 1.8vw, 3rem);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+    max-inline-size: 13ch;
+  }
+
+  .web-studio__h em {
+    font-style: normal;
+    color: var(--fw-accent);
+  }
+
+  .web-studio__tiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding: 0 28px 28px;
+  }
+
+  @media (max-width: 600px) {
+    .web-studio__tiles { grid-template-columns: 1fr; }
+  }
+
+  .web-studio__tile {
+    background: var(--fw-surface);
+    padding: 20px 18px 18px;
+    display: grid;
+    gap: 14px;
+    cursor: pointer;
+    border: 0;
+    text-align: start;
+    transition: background-color var(--fw-dur-detent) ease;
+  }
+
+  .web-studio__tile:hover {
+    background: var(--fw-well);
+  }
+
+  .web-studio__tile img {
+    inline-size: 40px;
+    block-size: 40px;
+    border-radius: 9px;
+    object-fit: contain;
+  }
+
+  .web-studio__tile strong {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--fw-ink);
+  }
+
+  .web-studio__tile span {
+    display: block;
+    margin-block-start: 2px;
+    font-family: var(--fw-font-mono);
+    font-size: 0.6875rem;
+    color: var(--fw-ink-secondary);
+  }
+
+  .web-studio__band {
+    margin-block-start: auto;
+    background: #0a0a0a;
+    color: #f7f6f2;
+    padding: 18px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-family: var(--fw-font-mono);
+    font-size: 0.71875rem;
+  }
+
+  /* ---------------- APP PREVIEW 00: FRESNELKIT STUDIO WINDOW ---------------- */
+  .app-studio {
+    flex: 1;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: var(--fw-canvas);
+  }
+
+  .app-studio__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .app-studio__list {
+    display: grid;
+    border-block-start: 1px solid var(--fw-hairline-strong);
+  }
+
+  .app-studio__row {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding-block: 15px;
+    border-block-end: 1px solid var(--fw-hairline);
+    cursor: pointer;
+    background: transparent;
+    border-inline: 0;
+    border-block-start: 0;
+    text-align: start;
+    transition: opacity var(--fw-dur-instant) ease;
+  }
+
+  .app-studio__row:hover { opacity: 0.72; }
+  .app-studio__row img { inline-size: 36px; block-size: 36px; border-radius: 8px; }
+  .app-studio__row strong { display: block; font-size: 0.875rem; color: var(--fw-ink); }
+  .app-studio__row small { display: block; font-size: 0.75rem; color: var(--fw-ink-secondary); }
+
+  /* ---------------- WEBSITE PREVIEW 01: MUXBENCH OBSIDIAN ---------------- */
+  .web-mux {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--fw-canvas);
+    color: var(--fw-ink);
+  }
+
+  .web-mux__head {
+    padding: 28px 28px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .web-mux__h {
+    margin: 0;
+    font-family: var(--fw-font-display);
+    font-size: clamp(1.75rem, 1.3rem + 1.3vw, 2.45rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    max-inline-size: 16ch;
+  }
+
+  .web-mux__stage {
+    padding: 0 28px;
+    display: grid;
+    gap: 12px;
+  }
+
+  .web-mux__screen {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--fw-hairline);
+    background: var(--fw-well);
+    aspect-ratio: 1420 / 820;
+  }
+
+  .web-mux__screen img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .web-mux__metrics {
+    margin-block-start: auto;
+    padding: 16px 28px;
+    border-block-start: 1px solid var(--fw-hairline);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    font-family: var(--fw-font-mono);
+  }
+
+  .web-mux__metrics b {
+    display: block;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--fw-ink);
+  }
+
+  .web-mux__metrics span {
+    font-size: 0.6875rem;
+    color: var(--fw-ink-tertiary);
+  }
+
+  /* ---------------- APP PREVIEW 01: MUXBENCH LIVE INSTRUMENT ---------------- */
+  .app-mux {
+    flex: 1;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--fw-canvas);
+  }
+
+  .app-mux__scope {
+    padding: 12px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .app-mux__scope-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--fw-font-mono);
+    font-size: 0.6875rem;
+    color: var(--fw-ink-secondary);
+  }
+
+  .app-mux__canvas {
+    inline-size: 100%;
+    block-size: 152px;
+  }
+
+  .app-mux__ctrl {
+    padding: 14px;
+    display: grid;
+    gap: 12px;
+  }
+
+  .app-mux__regs {
+    margin-block-start: auto;
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 18px;
+    font-family: var(--fw-font-mono);
+    font-size: 0.71875rem;
+  }
+
+  .app-mux__reg {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 4px;
+    border-block-end: 1px solid var(--fw-hairline);
+    color: var(--fw-ink-secondary);
+  }
+
+  .app-mux__reg b { color: var(--fw-ink); font-weight: 500; }
+
+  /* VeilDesk Deep Midnight Sapphire Optical Backdrop (gives frosted glass true physical refraction) */
+  [data-product="veildesk"][data-theme="dark"] body,
+  html[data-product="veildesk"][data-theme="dark"] body {
+    background-color: #070e1c;
+    background-image:
+      radial-gradient(960px 580px at 18% 4%, rgba(28, 78, 168, 0.34), transparent 64%),
+      radial-gradient(760px 520px at 84% 12%, rgba(255, 255, 255, 0.055), transparent 58%),
+      radial-gradient(960px 640px at 52% 48%, rgba(16, 46, 108, 0.26), transparent 68%);
+    background-repeat: no-repeat;
+  }
+
+  html[data-product="veildesk"][data-theme="light"] body {
+    background-color: #f4f7fb;
+    background-image:
+      radial-gradient(880px 520px at 16% 6%, rgba(18, 60, 145, 0.11), transparent 62%),
+      radial-gradient(720px 480px at 86% 16%, rgba(11, 34, 77, 0.08), transparent 60%);
+    background-repeat: no-repeat;
+  }
+
+  /* ---------------- WEBSITE PREVIEW 02: VEILDESK DEEP BLUE · BLACK & WHITE · FROSTED GLASS ---------------- */
+  .web-veil {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background:
+      radial-gradient(420px 320px at 18% 58%, rgba(255, 255, 255, 0.16), transparent 65%),
+      radial-gradient(460px 360px at 78% 42%, rgba(34, 96, 204, 0.42), transparent 66%),
+      linear-gradient(155deg var(--in-oklab), #071124 0%, #050a15 55%, #03060c 100%);
+    color: #f5f8ff;
+  }
+
+  [data-theme="light"] .web-veil {
+    background:
+      radial-gradient(380px 280px at 16% 56%, rgba(11, 34, 77, 0.16), transparent 64%),
+      radial-gradient(440px 340px at 82% 42%, rgba(24, 70, 154, 0.18), transparent 66%),
+      linear-gradient(155deg var(--in-oklab), #edf2fa 0%, #f7f9fc 60%, #e7eef8 100%);
+    color: #081226;
+  }
+
+  /* Seamless optical light field behind frosted glass (no clipped orb edges) */
+  .web-veil::before,
+  .web-veil::after {
+    display: none;
+  }
+
+  [data-theme="light"] .web-veil::before {
+    background: radial-gradient(circle at 38% 40%, rgba(11, 34, 77, 0.62), rgba(24, 70, 154, 0.24) 56%, transparent 72%);
+    opacity: 0.34;
+  }
+
+  [data-theme="light"] .web-veil::after {
+    background: radial-gradient(circle, rgba(24, 70, 154, 0.34), rgba(11, 34, 77, 0.12) 56%, transparent 74%);
+    opacity: 0.6;
+  }
+
+  .web-veil__hero {
+    position: relative;
+    z-index: 1;
+    padding: 28px 26px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .web-veil__h {
+    margin: 0;
+    font-family: var(--fw-font-display);
+    font-size: clamp(1.5rem, 1.15rem + 1.05vw, 2.05rem);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.038em;
+  }
+
+  .web-veil__h em {
+    font-style: normal;
+    color: var(--fw-accent);
+  }
+
+  /* Real Frosted Glass Redaction Workbench Stage */
+  .web-veil__stage {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    margin: 0 24px 22px;
+    border-radius: 16px;
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 42%, transparent 70%),
+      rgba(12, 23, 46, 0.50);
+    backdrop-filter: blur(30px) saturate(175%);
+    -webkit-backdrop-filter: blur(30px) saturate(175%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 28px 64px -22px rgba(0, 0, 0, 0.76);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  [data-theme="light"] .web-veil__stage {
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.45) 55%, rgba(244, 247, 251, 0.58) 100%);
+    border: 1px solid rgba(11, 34, 77, 0.14);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.98),
+      0 22px 48px -22px rgba(8, 18, 38, 0.22);
+  }
+
+  .web-veil__stage-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 18px;
+    border-block-end: 1px solid var(--fw-hairline);
+    background: rgba(255, 255, 255, 0.035);
+  }
+
+  @media (max-width: 520px) {
+    .web-veil__stage {
+      margin-inline: 14px;
+    }
+    .web-veil__stage-bar {
+      padding: 10px 12px;
+    }
+    .web-veil__stage-bar .fw-seg {
+      max-inline-size: 100%;
+    }
+    .web-veil__stage-bar .fw-seg__btn {
+      padding-inline: 0.52rem;
+      font-size: 0.71875rem;
+    }
+  }
+
+  .web-veil__stage-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  }
+
+  @media (max-width: 680px) {
+    .web-veil__stage-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .web-veil__doc {
+    padding: 20px 22px;
+    display: grid;
+    align-content: start;
+    gap: 12px;
+  }
+
+  .web-veil__clause {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.85;
+    color: var(--fw-ink);
+  }
+
+  .web-veil__sheet-xl {
+    padding: 20px 18px;
+    border-inline-start: 1px solid var(--fw-hairline);
+    background: rgba(3, 6, 12, 0.42);
+    display: grid;
+    align-content: start;
+    gap: 10px;
+  }
+
+  [data-theme="light"] .web-veil__sheet-xl {
+    background: rgba(11, 34, 77, 0.045);
+  }
+
+  .web-veil__xl-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding-block: 6px;
+    border-block-end: 1px solid var(--fw-hairline);
+    font-family: var(--fw-font-mono);
+    font-size: 0.71875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .web-veil__xl-row:last-child { border-block-end: 0; }
+  .web-veil__xl-row span { color: var(--fw-ink-secondary); }
+  .web-veil__xl-row b { color: var(--fw-ink); font-weight: 600; }
+
+  .web-veil__vault-band {
+    position: relative;
+    z-index: 1;
+    margin-block-start: auto;
+    background: rgba(3, 6, 12, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-block-start: 1px solid rgba(255, 255, 255, 0.11);
+    color: #f5f8ff;
+    padding: 14px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--fw-font-mono);
+    font-size: 0.71875rem;
+  }
+
+  .web-veil__vault-dot {
+    display: inline-block;
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 999px;
+    background: #6ca4ff;
+    margin-inline-end: 6px;
+    vertical-align: middle;
+  }
+
+  /* ---------------- APP PREVIEW 02: VEILDESK FROSTED DEEP-NAVY MACOS WINDOW ---------------- */
+  .app-veil {
+    position: relative;
+    flex: 1;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    overflow: hidden;
+    background:
+      radial-gradient(280px 240px at 85% 24%, rgba(36, 98, 206, 0.36), transparent 65%),
+      radial-gradient(240px 220px at 14% 78%, rgba(255, 255, 255, 0.09), transparent 64%),
+      linear-gradient(175deg var(--in-oklab), #09152b 0%, #050a15 100%);
+  }
+
+  [data-theme="light"] .app-veil {
+    background:
+      radial-gradient(280px 240px at 85% 24%, rgba(24, 70, 154, 0.16), transparent 65%),
+      linear-gradient(175deg var(--in-oklab), #edf2fa 0%, #f6f8fc 100%);
+  }
+
+  .app-veil__bar {
+    position: relative;
+    z-index: 1;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-block-end: 1px solid var(--fw-hairline);
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+  }
+
+  .app-veil__body {
+    position: relative;
+    z-index: 1;
+    padding: 16px 18px;
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+
+  .app-veil__file {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.065);
+    backdrop-filter: blur(22px) saturate(155%);
+    -webkit-backdrop-filter: blur(22px) saturate(155%);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  [data-theme="light"] .app-veil__file {
+    background: rgba(255, 255, 255, 0.78);
+    border-color: rgba(8, 18, 38, 0.10);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 6px 18px -10px rgba(8, 18, 38, 0.12);
+  }
+
+  .app-veil__file strong {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--fw-ink);
+  }
+
+  .app-veil__file small {
+    display: block;
+    margin-block-start: 2px;
+    font-family: var(--fw-font-mono);
+    font-size: 0.6875rem;
+    color: var(--fw-ink-secondary);
+  }
+
+  .app-veil__vault-box {
+    margin-block-start: 4px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    background: rgba(3, 6, 12, 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #f5f8ff;
+    display: grid;
+    gap: 8px;
+    font-family: var(--fw-font-mono);
+    font-size: 0.71875rem;
+  }
+
+  .app-veil__vpair {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .app-veil__vpair code {
+    color: #6ca4ff;
+    font-weight: 600;
+  }
+
+  .app-veil__foot {
+    position: relative;
+    z-index: 1;
+    padding: 14px 18px;
+    border-block-start: 1px solid var(--fw-hairline);
+    background: rgba(3, 6, 12, 0.35);
+    backdrop-filter: blur(18px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  [data-theme="light"] .app-veil__foot {
+    background: rgba(255, 255, 255, 0.65);
+  }
+
+  /* ---------------- WEBSITE PREVIEW 03: ARIA2FLOW PORCELAIN ---------------- */
+  .web-aria {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: var(--fw-canvas);
+    color: var(--fw-ink);
+  }
+
+  .web-aria__head {
+    padding: 32px 28px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .web-aria__h {
+    margin: 0;
+    font-family: var(--fw-font-display);
+    font-size: clamp(1.85rem, 1.35rem + 1.4vw, 2.55rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.036em;
+  }
+
+  .web-aria__stage {
+    flex: 1;
+    margin: 0 24px 24px;
+    padding: 18px;
+    border-radius: 22px;
+    background: var(--fw-surface);
+    box-shadow:
+      0 1px 2px rgba(18, 22, 32, 0.04),
+      0 18px 40px -20px rgba(18, 22, 32, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  [data-theme="dark"] .web-aria__stage {
+    border: 1px solid var(--fw-hairline);
+  }
+
+  .web-aria__shot {
+    flex: 1;
+    border-radius: 14px;
+    background: color-mix(in oklab, var(--fw-accent) 6%, var(--fw-canvas));
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .web-aria__shot img {
+    max-block-size: 310px;
+    inline-size: auto;
+    object-fit: contain;
+  }
+
+  /* ---------------- APP PREVIEW 03: ARIA2FLOW MINIMAL PORCELAIN ---------------- */
+  .app-aria {
+    flex: 1;
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: var(--fw-canvas);
+  }
+
+  .app-aria__item {
+    padding: 14px 16px;
+    display: grid;
+    gap: 9px;
+  }
+
+  .app-aria__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .app-aria__name {
+    font-size: 0.84375rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--fw-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .app-aria__btn {
+    inline-size: 26px;
+    block-size: 26px;
+    border-radius: 999px;
+    border: 0;
+    background: var(--fw-well);
+    color: var(--fw-ink-secondary);
+    cursor: pointer;
+    flex: none;
+    font-size: 0.65rem;
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  .app-aria__btn:hover {
+    background: var(--fw-accent-soft);
+    color: var(--fw-accent);
+  }
+
+  /* ========================================================================
+     4. Unboxed Design Language Anatomy (Palette · Type · Components · Pricing)
+     ======================================================================== */
+  .ex-act {
+    padding-block: clamp(4.25rem, 8vh, 6.75rem);
+    border-block-start: 1px solid var(--fw-hairline);
+  }
+
+  .ex-act__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    margin-block-end: clamp(2rem, 4vh, 3.25rem);
+  }
+
+  /* Full-bleed architectural color strips (NO boxy cards!) */
+  .ex-palette-strip {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    border-radius: var(--fw-r-modal);
+    overflow: hidden;
+    border: 1px solid var(--fw-hairline);
+  }
+
+  @media (max-width: 1020px) {
+    .ex-palette-strip {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .ex-palette-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .ex-swatch-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-block-size: 168px;
+    padding: 16px;
+    background: var(--sw);
+    color: var(--sw-ink, var(--fw-ink));
+    transition: min-block-size 220ms ease;
+  }
+
+  .ex-swatch-col strong {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .ex-swatch-col span {
+    margin-block-start: 3px;
+    font-family: var(--fw-font-mono);
+    font-size: 0.71875rem;
+    opacity: 0.78;
+    text-transform: uppercase;
+  }
+
+  /* Unboxed Typographic Ladder */
+  .ex-type-ladder {
+    border-block-start: 1px solid var(--fw-hairline-strong);
+  }
+
+  .ex-type-row {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 1rem 2rem;
+    padding-block: 1.65rem;
+    border-block-end: 1px solid var(--fw-hairline);
+  }
+
+  @media (max-width: 780px) {
+    .ex-type-row {
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+    }
+  }
+
+  /* Unboxed Component Rows */
+  .ex-comp-rows {
+    border-block-start: 1px solid var(--fw-hairline-strong);
+  }
+
+  .ex-comp-row {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem 2.5rem;
+    padding-block: 2rem;
+    border-block-end: 1px solid var(--fw-hairline);
+  }
+
+  @media (max-width: 780px) {
+    .ex-comp-row {
+      grid-template-columns: 1fr;
+      padding-block: 1.5rem;
+    }
+  }
+
+  .ex-comp-row__label {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .ex-comp-row__content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.25rem;
+  }
+
+  /* Polarity-Flipped Pricing Pair (getdesign.md signature pattern!) */
+  .ex-pricing {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    inline-size: 100%;
+  }
+
+  [data-product="veildesk"] .ex-pricing::before {
+    content: "";
+    position: absolute;
+    inset: -32px -24px;
+    background: radial-gradient(ellipse 46% 68% at 24% 50%, rgba(36, 100, 220, 0.34) 0%, rgba(255, 255, 255, 0.05) 38%, transparent 72%);
+    pointer-events: none;
+  }
+
+  [data-product="veildesk"][data-theme="light"] .ex-pricing::before {
+    background: radial-gradient(circle, rgba(24, 70, 154, 0.24), transparent 72%);
+  }
+
+  @media (max-width: 760px) {
+    .ex-pricing { grid-template-columns: 1fr; }
+  }
+
+  .ex-tier {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .ex-tier--inverse {
+    background: var(--fw-ink);
+    color: var(--fw-canvas);
+    border-radius: var(--fw-r-surface);
+  }
+
+  [data-product="veildesk"] .ex-tier--inverse {
+    background: #ffffff;
+    color: #060b16;
+    border-radius: var(--fw-r-surface);
+  }
+
+  [data-product="veildesk"] .ex-tier--inverse .fw-index,
+  [data-product="veildesk"] .ex-tier--inverse .ex-tier__sub {
+    color: #475878;
+  }
+
+  [data-product="veildesk"] .ex-tier--inverse .ex-tier__btn-inv {
+    background: #060b16;
+    color: #ffffff;
+  }
+
+  [data-product="veildesk"][data-theme="light"] .ex-tier--inverse {
+    background: #070e1c;
+    color: #f5f8ff;
+  }
+
+  [data-product="veildesk"][data-theme="light"] .ex-tier--inverse .fw-index,
+  [data-product="veildesk"][data-theme="light"] .ex-tier--inverse .ex-tier__sub {
+    color: #9fb0cc;
+  }
+
+  [data-product="veildesk"][data-theme="light"] .ex-tier--inverse .ex-tier__btn-inv {
+    background: #ffffff;
+    color: #070e1c;
+  }
+
+  .ex-tier--inverse .fw-index,
+  .ex-tier--inverse .ex-tier__sub {
+    color: color-mix(in oklab, var(--fw-canvas) 66%, transparent);
+  }
+
+  .ex-tier__price {
+    font-family: var(--fw-font-display);
+    font-size: 2.75rem;
+    font-weight: var(--fw-display-weight);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .ex-tier__sub {
+    margin: 0;
+    font-size: 0.84375rem;
+    color: var(--fw-ink-secondary);
+  }
+
+  .ex-tier__btn-inv {
+    background: var(--fw-canvas);
+    color: var(--fw-ink);
+  }
+
+  .ex-tier__btn-inv:hover {
+    opacity: 0.9;
+  }
+
+  /* ========================================================================
+     5. Dark Monograph DESIGN.md Band (Always True Obsidian Polarity Flip!)
+     ======================================================================== */
+  .ex-spec-band {
+    background: #0a0a0b;
+    color: #f4f3ef;
+    padding-block: clamp(4.25rem, 8vh, 6.75rem);
+    border-block-start: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  [data-product="veildesk"] .ex-spec-band,
+  [data-product="veildesk"] .ex-footer {
+    background: #03060c;
+  }
+
+  [data-product="veildesk"] .ex-spec-band__code {
+    background: rgba(15, 27, 51, 0.46);
+    backdrop-filter: blur(24px) saturate(155%);
+    -webkit-backdrop-filter: blur(24px) saturate(155%);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  .ex-spec-band__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-block-end: 1.75rem;
+  }
+
+  .ex-spec-band__code {
+    margin: 0;
+    padding: 1.75rem 2rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background: #111215;
+    color: #dadde4;
+    font-family: var(--fw-font-mono);
+    font-size: 0.78125rem;
+    line-height: 1.72;
+    max-block-size: 420px;
+    overflow: auto;
+    white-space: pre-wrap;
+  }
+
+  /* Dialog */
+  .ex-dialog__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.35rem;
+    border-block-end: 1px solid var(--fw-hairline);
+  }
+
+  .ex-dialog__pre {
+    margin: 0;
+    padding: 1.25rem 1.35rem;
+    font-family: var(--fw-font-mono);
+    font-size: 0.75rem;
+    line-height: 1.65;
+    max-block-size: 56dvh;
+    overflow: auto;
+    white-space: pre-wrap;
+    color: var(--fw-ink-secondary);
+  }
+
+  .ex-dialog__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1.35rem;
+    border-block-start: 1px solid var(--fw-hairline);
+    background: var(--fw-well);
+  }
+
+  .ex-footer {
+    background: #0a0a0b;
+    color: #8b8d94;
+    border-block-start: 1px solid rgba(255, 255, 255, 0.08);
+    padding-block: 1.75rem;
+    font-size: 0.75rem;
+  }
+
+  .ex-footer__in {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+  }
+}

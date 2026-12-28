@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="zh-CN" data-product="studio" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fresnel Optics — Multi-Product DESIGN.md &amp; Component Library · FresnelWorks</title>
+  <meta name="description" content="Distinct design languages, canonical DESIGN.md specifications, and cross-platform SwiftUI + Web component library for FresnelWorks, MuxBench, VeilDesk, and Aria2Flow.">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/ds/tokens.css">
+  <link rel="stylesheet" href="/assets/ds/components.css">
+  <link rel="stylesheet" href="/design-system/exhibition.css">
+</head>
+<body>
+  <!-- Whisper-quiet studio top bar -->
+  <header class="ex-nav">
+    <div class="fw-container ex-nav__in">
+      <a class="ex-brand" href="/">
+        <svg width="18" height="18" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/>
+          <polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/>
+          <polygon points="12,43 24,43 24,50 17,56 12,56" fill="currentColor"/>
+          <polygon points="45,27 52,27 45,36 38,36" fill="var(--fw-accent)"/>
+        </svg>
+        <span>FresnelWorks</span>
+        <span class="ex-brand__pill">DESIGN.md</span>
+      </a>
+
+      <div class="ex-switcher" role="tablist" aria-label="Product Design System">
+        <button class="ex-switcher__btn" type="button" role="tab" aria-selected="true" data-product-switch="studio">
+          <span class="ex-switcher__mark" aria-hidden="true">
+            <svg width="11" height="11" viewBox="0 0 64 64" fill="none">
+              <polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/>
+              <polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/>
+              <polygon points="12,43 24,43 24,50 17,56 12,56" fill="currentColor"/>
+              <polygon points="45,27 52,27 45,36 38,36" fill="currentColor" opacity="0.55"/>
+            </svg>
+          </span>
+          <span>Studio</span>
+        </button>
+
+        <button class="ex-switcher__btn" type="button" role="tab" aria-selected="false" data-product-switch="muxbench">
+          <img class="ex-switcher__icon" src="/assets/apps/muxbench-icon.png" alt="" width="18" height="18">
+          <span>MuxBench</span>
+        </button>
+
+        <button class="ex-switcher__btn" type="button" role="tab" aria-selected="false" data-product-switch="veildesk">
+          <img class="ex-switcher__icon" src="/assets/apps/veildesk-icon-dark.png" alt="" width="18" height="18">
+          <span>VeilDesk</span>
+        </button>
+
+        <button class="ex-switcher__btn" type="button" role="tab" aria-selected="false" data-product-switch="aria2flow">
+          <img class="ex-switcher__icon" src="/assets/apps/aria2flow-icon.png" alt="" width="18" height="18">
+          <span>Aria2Flow</span>
+        </button>
+      </div>
+
+      <div class="ex-nav__tools">
+        <button class="ex-tool-btn fw-mono" type="button" data-fw-dialog-open="ex-spec-dialog" data-t="viewSpec">DESIGN.md</button>
+        <button class="ex-tool-btn" id="ex-theme-toggle" type="button">深色</button>
+        <button class="ex-tool-btn fw-mono" id="ex-lang-toggle" type="button">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Monumental Hero -->
+    <section class="ex-hero">
+      <div class="fw-container ex-hero__top">
+        <div class="ex-hero__copy">
+          <div class="ex-hero__eyebrow">
+            <span class="ex-hero__dot" aria-hidden="true"></span>
+            <span class="fw-index" id="ex-eyebrow">菲涅尔工坊 · DESIGN.MD</span>
+          </div>
+          <h1 class="ex-hero__title" id="ex-hero-title">以<em>光学秩序</em>，造原生器物。</h1>
+          <div class="ex-hero__meta" id="ex-hero-meta">纯白画布 #FFFFFF · 柔灰建筑面 #F4F4F6 · 纯黑行动钮 #09090B · 0px 建筑平面</div>
+        </div>
+
+        <div class="ex-hero__actions">
+          <button class="fw-btn fw-btn--primary" type="button" data-copy-spec data-fw-copy="" data-copied="Copied" data-t="copySpec">复制 DESIGN.md</button>
+          <a class="fw-btn fw-btn--secondary" href="#spec-band">FresnelKit · CSS</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT I: Full-Scale Dual Live Format Stage (Website + Native macOS App) -->
+    <section class="ex-stage-sec" aria-label="Live Website and macOS App Preview">
+      <div class="fw-container">
+        <div class="ex-stage">
+          <!-- LEFT: REAL WEBSITE FRAME -->
+          <div class="ex-frame-col">
+            <div class="ex-window">
+              <div class="ex-window__bar">
+                <span class="ex-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="ex-window__addr" id="ex-web-addr">fresnelworks.com</span>
+                <span></span>
+              </div>
+
+              <div class="ex-window__body">
+                <!-- 00: FRESNELWORKS STUDIO WEBSITE -->
+                <div class="ex-panel web-studio" data-preview-for="studio">
+                  <div class="web-studio__nav">
+                    <strong style="letter-spacing:-0.02em">FresnelWorks</strong>
+                    <div class="web-studio__nav-links">
+                      <span>MuxBench</span>
+                      <span>VeilDesk</span>
+                      <span>Aria2Flow</span>
+                      <span>About</span>
+                    </div>
+                  </div>
+
+                  <div class="web-studio__hero">
+                    <h2 class="web-studio__h">Less mass. <em>Pure</em> focus.</h2>
+                    <button class="fw-btn fw-btn--primary fw-btn--sm" type="button" data-product-switch="muxbench">Explore Suite &rarr;</button>
+                  </div>
+
+                  <div class="web-studio__tiles">
+                    <button class="web-studio__tile" type="button" data-product-switch="muxbench">
+                      <span class="fw-index">01</span>
+                      <img src="/assets/apps/muxbench-icon.png" alt="MuxBench" width="40" height="40">
+                      <div><strong>MuxBench · 汇测</strong><span>120 Hz Metal Scope</span></div>
+                    </button>
+                    <button class="web-studio__tile" type="button" data-product-switch="veildesk">
+                      <span class="fw-index">02</span>
+                      <img src="/assets/apps/veildesk-icon-dark.png" alt="VeilDesk" width="40" height="40">
+                      <div><strong>VeilDesk · 隐案</strong><span>Zero-Network Redaction</span></div>
+                    </button>
+                    <button class="web-studio__tile" type="button" data-product-switch="aria2flow">
+                      <span class="fw-index">03</span>
+                      <img src="/assets/apps/aria2flow-icon.png" alt="Aria2Flow" width="40" height="40">
+                      <div><strong>Aria2Flow · 轻流</strong><span>Native macOS aria2</span></div>
+                    </button>
+                  </div>
+
+                  <div class="web-studio__band">
+                    <span>LOCAL-FIRST · ZERO ACCOUNTS · OFFLINE ED25519</span>
+                    <span>fresnelworks.com</span>
+                  </div>
+                </div>
+
+                <!-- 01: MUXBENCH OBSIDIAN WEBSITE -->
+                <div class="ex-panel web-mux" data-preview-for="muxbench" hidden>
+                  <div class="web-mux__head">
+                    <h2 class="web-mux__h">Every bus on one monotonic clock.</h2>
+                    <div style="display:flex;gap:8px;align-items:center">
+                      <button class="fw-btn fw-btn--primary fw-btn--sm" type="button">Download Trial</button>
+                      <div class="fw-seg" data-fw-seg="true" data-shot-group data-shot-target="mux-web-shot" role="tablist">
+                        <button class="fw-seg__btn" type="button" role="tab" aria-selected="true" data-value="dash" data-src="/muxbench/assets/screen-dashboard.jpg">Attitude</button>
+                        <button class="fw-seg__btn" type="button" role="tab" aria-selected="false" data-value="scope" data-src="/muxbench/assets/screen-timeline.jpg">Scope</button>
+                        <button class="fw-seg__btn" type="button" role="tab" aria-selected="false" data-value="term" data-src="/muxbench/assets/screen-pure-terminal.jpg">VT100</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="web-mux__stage">
+                    <div class="web-mux__screen">
+                      <img id="mux-web-shot" src="/muxbench/assets/screen-dashboard.jpg" alt="MuxBench native macOS telemetry workbench" width="1420" height="892">
+                    </div>
+                  </div>
+
+                  <div class="web-mux__metrics">
+                    <div><b>3.0 Mbps</b><span>Driverless USB-UART</span></div>
+                    <div><b>120 Hz</b><span>Metal 4× MSAA</span></div>
+                    <div><b>0.31 ms</b><span>Token ACK RTT</span></div>
+                    <div><b>6 Buses</b><span>UART · CAN · BLE</span></div>
+                  </div>
+                </div>
+
+                <!-- 02: VEILDESK DEEP NAVY · BLACK & WHITE · FROSTED GLASS WEBSITE -->
+                <div class="ex-panel web-veil" data-preview-for="veildesk" hidden>
+                  <div class="web-veil__hero">
+                    <h2 class="web-veil__h">Redacted locally. <em>Zero</em> leakage.</h2>
+                    <button class="fw-btn fw-btn--primary fw-btn--sm" type="button">Download macOS</button>
+                  </div>
+
+                  <div class="web-veil__stage" data-veil-sync>
+                    <div class="web-veil__stage-bar">
+                      <div class="fw-seg" data-fw-seg="true" data-veil-mode-group role="tablist">
+                        <button class="fw-seg__btn" type="button" role="tab" aria-selected="true" data-value="redacted">Redacted</button>
+                        <button class="fw-seg__btn" type="button" role="tab" aria-selected="false" data-value="tokenized">Cipher Tokens</button>
+                        <button class="fw-seg__btn" type="button" role="tab" aria-selected="false" data-value="revealed">Restored</button>
+                      </div>
+                      <span class="fw-kbd">⌃⌥V</span>
+                    </div>
+
+                    <div class="web-veil__stage-grid">
+                      <div class="web-veil__doc">
+                        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px">
+                          <strong style="font-size:0.875rem;font-weight:600;letter-spacing:-0.015em">§ 2.3 Purchase Price</strong>
+                          <span class="fw-index">SPA_v4.docx</span>
+                        </div>
+                        <p class="web-veil__clause">
+                          At closing,
+                          <button class="fw-redact" type="button" data-state="redacted" data-token="[COMPANY_2]" data-original="Garrison Freight LLC">Garrison Freight LLC</button>
+                          shall remit
+                          <button class="fw-redact" type="button" data-state="redacted" data-token="$5,353,080" data-original="$12,400,000">$12,400,000</button>
+                          to
+                          <button class="fw-redact" type="button" data-state="redacted" data-token="[COMPANY_1]" data-original="Bramwell Tooling, Inc.">Bramwell Tooling, Inc.</button>,
+                          signed by
+                          <button class="fw-redact" type="button" data-state="redacted" data-token="[PERSON_1]" data-original="Hannah Brooks">Hannah Brooks</button>.
+                        </p>
+                      </div>
+
+                      <div class="web-veil__sheet-xl">
+                        <span class="fw-index">FY26_PnL.xlsx · ×0.4317</span>
+                        <div class="web-veil__xl-row">
+                          <span>Consideration</span>
+                          <b id="veil-xl-rev" style="color:var(--fw-accent)">$5,353,080</b>
+                        </div>
+                        <div class="web-veil__xl-row">
+                          <span>Escrow (15%)</span>
+                          <b id="veil-xl-escrow" style="color:var(--fw-accent)">$802,962</b>
+                        </div>
+                        <div class="web-veil__xl-row">
+                          <span>Gross Margin</span>
+                          <b>64.2% (exact)</b>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="web-veil__vault-band">
+                    <span><i class="web-veil__vault-dot" aria-hidden="true"></i>AIR-GAPPED · 0 BYTES SENT</span>
+                    <span>ARGON2ID · AES-256-GCM · SHA-256</span>
+                  </div>
+                </div>
+
+                <!-- 03: ARIA2FLOW PORCELAIN WEBSITE -->
+                <div class="ex-panel web-aria" data-preview-for="aria2flow" hidden>
+                  <div class="web-aria__head">
+                    <h2 class="web-aria__h">Quiet speed for local &amp; remote aria2.</h2>
+                    <div style="display:flex;gap:8px;align-items:center">
+                      <button class="fw-btn fw-btn--primary fw-btn--sm" type="button">Download Free</button>
+                      <div class="fw-seg" data-fw-seg="true" data-shot-group data-shot-target="aria-web-shot" role="tablist">
+                        <button class="fw-seg__btn" type="button" role="tab" aria-selected="true" data-value="full" data-src="/assets/apps/aria2flow-full-glass.webp">Full</button>
+                        <button class="fw-seg__btn" type="button" role="tab" aria-selected="false" data-value="min" data-src="/assets/apps/aria2flow-minimal-glass.webp">Minimal</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="web-aria__stage">
+                    <div class="web-aria__shot">
+                      <img id="aria-web-shot" src="/assets/apps/aria2flow-full-glass.webp" alt="Aria2Flow native macOS SwiftUI client" width="1600" height="1036">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="ex-frame-caption">
+              <span data-t="webCap">官方网站实景预览</span>
+              <span>Responsive Web · tokens.css</span>
+            </div>
+          </div>
+
+          <!-- RIGHT: REAL NATIVE MACOS APP WINDOW -->
+          <div class="ex-frame-col">
+            <div class="ex-window">
+              <div class="ex-window__bar">
+                <span class="ex-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="ex-window__title" id="ex-app-title">FresnelWorks — Instruments</span>
+                <span></span>
+              </div>
+
+              <div class="ex-window__body">
+                <!-- 00: FRESNELKIT STUDIO MACOS WINDOW -->
+                <div class="ex-panel app-studio" data-preview-for="studio">
+                  <div class="app-studio__head">
+                    <div style="display:flex;align-items:center;gap:12px">
+                      <svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                        <polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/>
+                        <polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/>
+                        <polygon points="12,43 24,43 24,50 17,56 12,56" fill="currentColor"/>
+                        <polygon points="45,27 52,27 45,36 38,36" fill="var(--fw-accent)"/>
+                      </svg>
+                      <div>
+                        <div style="font-weight:600;font-size:0.9375rem">FresnelWorks</div>
+                        <div class="fw-index">SwiftUI · macOS 14+</div>
+                      </div>
+                    </div>
+                    <span class="fw-badge">v2.0</span>
+                  </div>
+
+                  <div class="app-studio__list">
+                    <button class="app-studio__row" type="button" data-product-switch="muxbench">
+                      <img src="/assets/apps/muxbench-icon.png" alt="" width="36" height="36">
+                      <div><strong>MuxBench · 汇测</strong><small>Hardware Telemetry Workbench</small></div>
+                      <span class="fw-mono" style="font-size:0.75rem;color:var(--fw-accent)">Open &rarr;</span>
+                    </button>
+                    <button class="app-studio__row" type="button" data-product-switch="veildesk">
+                      <img src="/assets/apps/veildesk-icon-dark.png" alt="" width="36" height="36">
+                      <div><strong>VeilDesk · 隐案</strong><small>Zero-Network Document Redaction</small></div>
+                      <span class="fw-mono" style="font-size:0.75rem;color:var(--fw-ink-secondary)">View &rarr;</span>
+                    </button>
+                    <button class="app-studio__row" type="button" data-product-switch="aria2flow">
+                      <img src="/assets/apps/aria2flow-icon.png" alt="" width="36" height="36">
+                      <div><strong>Aria2Flow · 轻流</strong><small>Native HTTPS/WSS aria2 Client</small></div>
+                      <span class="fw-mono" style="font-size:0.75rem;color:var(--fw-ink-secondary)">Open &rarr;</span>
+                    </button>
+                  </div>
+
+                  <div style="margin-block-start:auto;display:flex;align-items:center;justify-content:space-between;padding-block-start:12px;border-block-start:1px solid var(--fw-hairline)">
+                    <span class="fw-index">FresnelKit.swift</span>
+                    <button class="fw-btn fw-btn--primary fw-btn--sm" type="button" data-fw-dialog-open="ex-spec-dialog">DESIGN.md</button>
+                  </div>
+                </div>
+
+                <!-- 01: MUXBENCH NATIVE MACOS INSTRUMENT WINDOW -->
+                <div class="ex-panel app-mux" data-preview-for="muxbench" hidden>
+                  <div class="fw-well app-mux__scope">
+                    <div class="app-mux__scope-head">
+                      <span><span style="color:#39bce3">CH1 Iq</span> · <span style="color:#f07c24">CH2 RPM</span></span>
+                      <span class="fw-beacon" data-tone="ok" data-live="true"><span class="fw-beacon__dot"></span>120 Hz</span>
+                    </div>
+                    <canvas class="app-mux__canvas" id="mux-scope-canvas" aria-label="Live FOC oscilloscope"></canvas>
+                  </div>
+
+                  <div class="fw-surface app-mux__ctrl">
+                    <div class="fw-slider">
+                      <div class="fw-slider__head">
+                        <label class="fw-label" for="mux-rpm-slider">Target Velocity</label>
+                        <span class="fw-slider__val" id="mux-rpm-val">1850 RPM</span>
+                      </div>
+                      <input class="fw-range" id="mux-rpm-slider" type="range" min="600" max="3600" step="50" value="1850">
+                    </div>
+
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                      <button class="fw-btn fw-btn--accent fw-btn--sm" id="mux-ack-btn" type="button">Torque Step</button>
+                      <span class="fw-badge" data-tone="ok" id="mux-ack-out">ACK #14 · 0.31 ms</span>
+                    </div>
+                  </div>
+
+                  <div class="fw-surface app-mux__regs">
+                    <div class="app-mux__reg"><span>magic</span><b>0x55AA</b></div>
+                    <div class="app-mux__reg"><span>iq_mA</span><b id="mux-iq-val">776 mA</b></div>
+                    <div class="app-mux__reg"><span>vbus</span><b>24.0 V</b></div>
+                    <div class="app-mux__reg"><span>crc16</span><b style="color:var(--fw-status-ok)">0x31CD</b></div>
+                  </div>
+                </div>
+
+                <!-- 02: VEILDESK DEEP NAVY FROSTED GLASS NATIVE MACOS WORKBENCH WINDOW -->
+                <div class="ex-panel app-veil" data-preview-for="veildesk" data-veil-sync hidden>
+                  <div class="app-veil__bar">
+                    <span class="fw-beacon" data-tone="accent" data-live="true"><span class="fw-beacon__dot"></span>AIR-GAPPED VAULT</span>
+                    <span class="fw-badge">×0.4317</span>
+                  </div>
+
+                  <div class="app-veil__body">
+                    <div class="app-veil__file">
+                      <div>
+                        <strong>SPA_Draft_v4.docx</strong>
+                        <small>14 entities · Track Changes</small>
+                      </div>
+                      <span class="fw-badge" data-tone="ok">Scrubbed</span>
+                    </div>
+
+                    <div class="app-veil__file">
+                      <div>
+                        <strong>FY26_PnL_Model.xlsx</strong>
+                        <small>18 cells · 12 formulas live</small>
+                      </div>
+                      <span class="fw-badge" data-tone="accent">Scaled</span>
+                    </div>
+
+                    <div class="app-veil__file">
+                      <div>
+                        <strong>Annex_09_Scan.pdf</strong>
+                        <small>Offline Vision OCR · Burn-in</small>
+                      </div>
+                      <span class="fw-badge">SHA-256</span>
+                    </div>
+
+                    <div class="app-veil__vault-box">
+                      <div class="app-veil__vpair">
+                        <code>[COMPANY_1]</code>
+                        <span>Bramwell Tooling, Inc.</span>
+                      </div>
+                      <div class="app-veil__vpair">
+                        <code>[PERSON_1]</code>
+                        <span>Hannah Brooks</span>
+                      </div>
+                      <div class="app-veil__vpair">
+                        <code>×0.4317</code>
+                        <span>$12.40M &rarr; $5.35M</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="app-veil__foot">
+                    <button class="fw-btn fw-btn--ghost fw-btn--sm" type="button">Shred Matter</button>
+                    <button class="fw-btn fw-btn--primary fw-btn--sm" type="button">Export .docx</button>
+                  </div>
+                </div>
+
+                <!-- 03: ARIA2FLOW NATIVE MACOS MINIMAL WINDOW -->
+                <div class="ex-panel app-aria" data-preview-for="aria2flow" hidden>
+                  <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+                    <div class="fw-readout">
+                      <span class="fw-readout__label">Downlink</span>
+                      <span class="fw-readout__val" style="color:var(--fw-accent)">
+                        <span id="aria-app-total">43.6</span>
+                        <span class="fw-readout__unit">MB/s</span>
+                      </span>
+                    </div>
+                    <span class="fw-beacon" data-tone="ok" data-live="true"><span class="fw-beacon__dot"></span>WSS · NAS</span>
+                  </div>
+
+                  <div class="fw-surface app-aria__item" data-aria-item="ubuntu">
+                    <div class="app-aria__row">
+                      <span class="app-aria__name">ubuntu-24.04.2-arm64.iso</span>
+                      <button class="app-aria__btn" type="button" data-aria-btn="ubuntu" aria-label="Pause or resume">❚❚</button>
+                    </div>
+                    <div class="fw-track" data-tone="accent"><div class="fw-track__fill" style="--fw-progress:68%"></div></div>
+                    <div class="app-aria__row fw-mono" style="font-size:0.71875rem;color:var(--fw-ink-secondary)">
+                      <span>3.60 / 5.29 GB</span>
+                      <span data-aria-rate style="color:var(--fw-accent);font-weight:600">28.4 MB/s</span>
+                    </div>
+                  </div>
+
+                  <div class="fw-surface app-aria__item" data-aria-item="blender">
+                    <div class="app-aria__row">
+                      <span class="app-aria__name">blender-4.4.0-arm64.dmg</span>
+                      <button class="app-aria__btn" type="button" data-aria-btn="blender" aria-label="Pause or resume">❚❚</button>
+                    </div>
+                    <div class="fw-track" data-tone="accent"><div class="fw-track__fill" style="--fw-progress:41%"></div></div>
+                    <div class="app-aria__row fw-mono" style="font-size:0.71875rem;color:var(--fw-ink-secondary)">
+                      <span>150 / 367 MB</span>
+                      <span data-aria-rate style="color:var(--fw-accent);font-weight:600">15.2 MB/s</span>
+                    </div>
+                  </div>
+
+                  <div class="fw-surface app-aria__item" data-aria-item="swift">
+                    <div class="app-aria__row">
+                      <span class="app-aria__name">swift-6.1-osx.pkg</span>
+                      <span class="fw-badge" data-tone="ok">100%</span>
+                    </div>
+                    <div class="fw-track" data-tone="ok"><div class="fw-track__fill" style="--fw-progress:100%"></div></div>
+                    <div class="app-aria__row fw-mono" style="font-size:0.71875rem;color:var(--fw-ink-secondary)">
+                      <span>712 MB</span>
+                      <span data-aria-rate style="color:var(--fw-status-ok)">Completed</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="ex-frame-caption">
+              <span data-t="appCap">原生 macOS App 实景（FresnelKit）</span>
+              <span>SwiftUI · macOS 14+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II: Palette Strip (Unboxed Architectural Color Plates) -->
+    <section class="ex-act" aria-labelledby="act-palette">
+      <div class="fw-container">
+        <div class="ex-act__head">
+          <h2 class="fw-h2" id="act-palette" data-t="actPalette">色阶与表面世界</h2>
+          <span class="fw-index">40 WCAG AA+ INVARIANTS</span>
+        </div>
+
+        <div class="ex-palette-strip">
+          <div class="ex-swatch-col" style="--sw:var(--fw-canvas)" data-plate-token="--fw-canvas">
+            <strong>Canvas</strong><span data-plate-hex>#FFFFFF</span>
+          </div>
+          <div class="ex-swatch-col" style="--sw:var(--fw-surface)" data-plate-token="--fw-surface">
+            <strong>Surface</strong><span data-plate-hex>#F5F4F0</span>
+          </div>
+          <div class="ex-swatch-col" style="--sw:var(--fw-well)" data-plate-token="--fw-well">
+            <strong>Well</strong><span data-plate-hex>#ECEAE3</span>
+          </div>
+          <div class="ex-swatch-col" style="--sw:var(--fw-ink)" data-plate-token="--fw-ink">
+            <strong>Ink</strong><span data-plate-hex>#0E0E0E</span>
+          </div>
+          <div class="ex-swatch-col" style="--sw:var(--fw-primary-action)" data-plate-token="--fw-primary-action">
+            <strong>Primary CTA</strong><span data-plate-hex>#0E0E0E</span>
+          </div>
+          <div class="ex-swatch-col" style="--sw:var(--fw-accent)" data-plate-token="--fw-accent">
+            <strong>Accent</strong><span data-plate-hex>#BD3D16</span>
+          </div>
+          <div class="ex-swatch-col" style="--sw:var(--fw-status-ok)" data-plate-token="--fw-status-ok">
+            <strong>Nominal</strong><span data-plate-hex>#1C6B48</span>
+          </div>
+          <div class="ex-swatch-col" style="--sw:var(--fw-status-danger)" data-plate-token="--fw-status-danger">
+            <strong>Alert</strong><span data-plate-hex>#B02A2A</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT III: Unboxed Typographic Ladder -->
+    <section class="ex-act" aria-labelledby="act-type">
+      <div class="fw-container">
+        <div class="ex-act__head">
+          <h2 class="fw-h2" id="act-type" data-t="actType">字体比例阶梯</h2>
+          <span class="fw-index" id="ex-type-spec-display">Cormorant Garamond · 84px · 400 · -2.6px</span>
+        </div>
+
+        <div class="ex-type-ladder">
+          <div class="ex-type-row">
+            <span class="fw-index">Display</span>
+            <div class="fw-display" id="ex-type-sample-display" style="font-size:clamp(2.25rem, 1.5rem + 2.5vw, 4.1rem)">削减冗余，只留锋芒。</div>
+            <span class="fw-index">84 / 1.01</span>
+          </div>
+          <div class="ex-type-row">
+            <span class="fw-index">Heading</span>
+            <div class="fw-h2">Native to the metal. Private by architecture.</div>
+            <span class="fw-index">44 / 1.08</span>
+          </div>
+          <div class="ex-type-row">
+            <span class="fw-index">Body</span>
+            <div style="font-size:1rem;max-inline-size:52ch;color:var(--fw-ink-secondary)">Zero accounts, zero background telemetry, offline Ed25519 licenses built for macOS 14+.</div>
+            <span class="fw-index">16 / 1.58</span>
+          </div>
+          <div class="ex-type-row">
+            <span class="fw-index">Tabular Mono</span>
+            <div class="fw-mono" style="font-size:1.125rem;letter-spacing:-0.01em">0123456789 · 120.0 Hz · 0.31 ms · 43.6 MB/s · ×0.4317</div>
+            <span class="fw-index">18 / 1.40</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT IV: Unboxed Adaptive Component System -->
+    <section class="ex-act" aria-labelledby="act-comp">
+      <div class="fw-container">
+        <div class="ex-act__head">
+          <h2 class="fw-h2" id="act-comp" data-t="actComp">自适应组件系统</h2>
+          <span class="fw-index">components.css · FresnelComponents.swift</span>
+        </div>
+
+        <div class="ex-comp-rows">
+          <div class="ex-comp-row">
+            <div class="ex-comp-row__label">
+              <span class="fw-index">01</span>
+              <span class="fw-h3" data-t="rowActions">按钮与键帽</span>
+            </div>
+            <div class="ex-comp-row__content">
+              <button class="fw-btn fw-btn--primary" type="button" data-t="btnPrimary">下载 macOS 版</button>
+              <button class="fw-btn fw-btn--secondary" type="button" data-t="btnSecondary">查看规格</button>
+              <button class="fw-btn fw-btn--ghost" type="button" data-t="btnGhost">取消</button>
+              <button class="fw-btn fw-btn--danger" type="button" data-t="btnDanger">粉碎密库</button>
+              <span class="fw-kbd">⌘K</span>
+              <span class="fw-kbd">⇧⌘T</span>
+              <span class="fw-kbd">⌃⌥S</span>
+            </div>
+          </div>
+
+          <div class="ex-comp-row">
+            <div class="ex-comp-row__label">
+              <span class="fw-index">02</span>
+              <span class="fw-h3" data-t="rowControls">切换、滑块与输入</span>
+            </div>
+            <div class="ex-comp-row__content">
+              <div class="fw-seg" data-fw-seg="true" role="tablist">
+                <button class="fw-seg__btn" type="button" role="tab" aria-selected="true">Timeline</button>
+                <button class="fw-seg__btn" type="button" role="tab" aria-selected="false">Spectrum</button>
+                <button class="fw-seg__btn" type="button" role="tab" aria-selected="false">Terminal</button>
+              </div>
+              <input class="fw-switch" type="checkbox" role="switch" checked aria-label="Toggle active">
+              <input class="fw-switch" type="checkbox" role="switch" aria-label="Toggle inactive">
+              <div class="fw-slider" style="min-inline-size:180px;flex:1;max-inline-size:240px">
+                <div class="fw-slider__head">
+                  <span class="fw-index">Gain</span>
+                  <span class="fw-slider__val" id="comp-gain-val">68 %</span>
+                </div>
+                <input class="fw-range" type="range" min="0" max="100" value="68" data-output="comp-gain-val" data-unit="%">
+              </div>
+              <input class="fw-input fw-mono" style="max-inline-size:240px" type="text" value="https://nas.local/jsonrpc" aria-label="Endpoint">
+            </div>
+          </div>
+
+          <div class="ex-comp-row">
+            <div class="ex-comp-row__label">
+              <span class="fw-index">03</span>
+              <span class="fw-h3" data-t="rowSignals">状态、遥测与涂黑</span>
+            </div>
+            <div class="ex-comp-row__content">
+              <div class="fw-readout">
+                <span class="fw-readout__label">Frame Rate</span>
+                <span class="fw-readout__val" style="color:var(--fw-accent)">120<span class="fw-readout__unit">Hz</span></span>
+              </div>
+              <span class="fw-beacon" data-tone="ok" data-live="true"><span class="fw-beacon__dot"></span>Locked</span>
+              <span class="fw-badge" data-tone="ok">SHA-256</span>
+              <span class="fw-badge" data-tone="warn">Queued</span>
+              <button class="fw-redact" type="button" data-state="redacted" data-token="[ENTITY_01]" data-original="Fresnel Optics AG">Fresnel Optics AG</button>
+              <div class="fw-track" data-tone="accent" style="inline-size:140px"><div class="fw-track__fill" style="--fw-progress:72%"></div></div>
+            </div>
+          </div>
+
+          <div class="ex-comp-row" style="align-items:start">
+            <div class="ex-comp-row__label">
+              <span class="fw-index">04</span>
+              <span class="fw-h3" data-t="rowPricing">明暗翻转定价卡</span>
+            </div>
+            <div class="ex-pricing">
+              <div class="fw-surface ex-tier">
+                <span class="fw-index">Personal</span>
+                <div class="ex-tier__price">$39</div>
+                <p class="ex-tier__sub">Perpetual offline Ed25519 · 2 Macs · 1 year updates</p>
+                <div style="margin-block-start:auto"><button class="fw-btn fw-btn--secondary" type="button">Order Personal</button></div>
+              </div>
+              <div class="ex-tier ex-tier--inverse">
+                <span class="fw-index">Team · 5 Seats</span>
+                <div class="ex-tier__price">$199</div>
+                <p class="ex-tier__sub">Air-gapped lab certificates · Transferable seats · PO ready</p>
+                <div style="margin-block-start:auto"><button class="fw-btn ex-tier__btn-inv" type="button">Order Team Pack</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT V: Polarity-Flipped Dark Monograph DESIGN.md Spec Band -->
+    <section class="ex-spec-band" id="spec-band" aria-labelledby="act-spec">
+      <div class="fw-container">
+        <div class="ex-spec-band__head">
+          <div>
+            <span class="fw-index" id="ex-spec-filepath" style="color:#8b8d94">design-system/fresnelworks/DESIGN.md</span>
+            <h2 class="fw-h2" id="act-spec" style="color:#f7f6f2;margin-block-start:6px" data-t="actSpec">完整 DESIGN.md 规范</h2>
+          </div>
+          <button class="fw-btn" style="background:#f7f6f2;color:#0a0a0b" type="button" data-copy-spec data-fw-copy="" data-copied="Copied" data-t="copySpec">复制 DESIGN.md</button>
+        </div>
+
+        <pre class="ex-spec-band__code" id="ex-spec-code"></pre>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="fw-dialog" id="ex-spec-dialog" aria-labelledby="ex-dialog-h">
+    <div class="ex-dialog__head">
+      <strong class="fw-mono" id="ex-dialog-h" style="font-size:0.875rem">DESIGN.md</strong>
+      <span class="fw-kbd">ESC</span>
+    </div>
+    <pre class="ex-dialog__pre" id="ex-dialog-code"></pre>
+    <div class="ex-dialog__foot">
+      <button class="fw-btn fw-btn--primary fw-btn--sm" type="button" data-copy-spec data-fw-copy="" data-copied="Copied" data-t="copySpec">复制 DESIGN.md</button>
+      <button class="fw-btn fw-btn--ghost fw-btn--sm" type="button" data-fw-dialog-close data-t="close">关闭</button>
+    </div>
+  </dialog>
+
+  <footer class="ex-footer">
+    <div class="fw-container ex-footer__in">
+      <span>&copy; 2026 FresnelWorks · 菲涅尔工坊</span>
+      <span class="fw-mono">4 Canonical DESIGN.md · SwiftUI FresnelKit · Web CSS · WinUI 3</span>
+    </div>
+  </footer>
+
+  <script src="/assets/ds/components.js" defer></script>
+  <script src="/design-system/exhibition.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,436 @@
+/* GENERATED FROM design-system/tokens.json — DO NOT EDIT DIRECTLY */
+/* Fresnel Optics Design System v2.0.0 */
+
+@layer reset, tokens, themes, components, utilities;
+
+@layer tokens {
+  :root {
+    --in-oklab: ;
+    --fw-space-0: 0;
+    --fw-space-1: 0.25rem;
+    --fw-space-2: 0.5rem;
+    --fw-space-3: 0.75rem;
+    --fw-space-4: 1rem;
+    --fw-space-5: 1.25rem;
+    --fw-space-6: 1.5rem;
+    --fw-space-8: 2rem;
+    --fw-space-10: 2.5rem;
+    --fw-space-12: 3rem;
+    --fw-space-16: 4rem;
+    --fw-space-20: 5rem;
+    --fw-space-24: 6rem;
+    --fw-space-32: 8rem;
+
+    --fw-dur-instant: 90ms;
+    --fw-ease-instant: cubic-bezier(0.2, 0, 0, 1);
+    --fw-dur-detent: 160ms;
+    --fw-ease-detent: cubic-bezier(0.22, 1, 0.36, 1);
+    --fw-dur-shutter: 260ms;
+    --fw-ease-shutter: cubic-bezier(0.16, 1, 0.3, 1);
+    --fw-dur-flow: 380ms;
+    --fw-ease-flow: cubic-bezier(0.22, 1, 0.36, 1);
+    --fw-t-micro: 0.6875rem;
+    --fw-t-meta: 0.75rem;
+    --fw-t-sm: 0.8125rem;
+    --fw-t-body: 0.9375rem;
+    --fw-t-lead: 1.0625rem;
+    --fw-t-h3: clamp(1.125rem, 1rem + 0.4vw, 1.375rem);
+    --fw-t-h2: clamp(1.625rem, 1.25rem + 1.3vw, 2.35rem);
+    --fw-t-h1: clamp(2.125rem, 1.5rem + 2.4vw, 3.65rem);
+  }
+
+  @supports (background: linear-gradient(in oklab, white, black)) {
+    :root { --in-oklab: in oklab; }
+  }
+}
+
+@layer themes {
+  :root, [data-product="studio"] {
+    --fw-font-display: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+    --fw-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+    --fw-font-mono: "IBM Plex Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --fw-display-weight: 500;
+    --fw-display-tracking: -0.038em;
+    --fw-r-micro: 2px;
+    --fw-r-control: 999px;
+    --fw-r-surface: 0px;
+    --fw-r-modal: 8px;
+    --fw-border-w: 1px;
+    color-scheme: light;
+    --fw-canvas: #FFFFFF;
+    --fw-surface: #F4F4F6;
+    --fw-raised: #FFFFFF;
+    --fw-well: #E8E8EC;
+    --fw-ink: #09090B;
+    --fw-ink-secondary: #52525B;
+    --fw-ink-tertiary: #71717A;
+    --fw-hairline: rgba(9, 9, 11, 0.09);
+    --fw-hairline-strong: rgba(9, 9, 11, 0.24);
+    --fw-bevel-top: rgba(255, 255, 255, 0.92);
+    --fw-selection: rgba(9, 9, 11, 0.055);
+    --fw-primary-action: #09090B;
+    --fw-primary-action-hover: #242429;
+    --fw-primary-action-ink: #FFFFFF;
+    --fw-accent: #09090B;
+    --fw-accent-hover: #242429;
+    --fw-accent-soft: rgba(9, 9, 11, 0.075);
+    --fw-accent-ink: #FFFFFF;
+    --fw-status-ok: #157A4C;
+    --fw-status-warn: #9C6109;
+    --fw-status-danger: #C91F28;
+    --fw-signal1: #09090B;
+    --fw-signal2: #F07C24;
+    --fw-signal3: #C91F28;
+    --fw-signal4: #1456E8;
+  }
+
+  :root[data-theme="light"], [data-product="studio"][data-theme="light"], [data-theme="light"] [data-product="studio"]:not([data-theme]) {
+    color-scheme: light;
+    --fw-canvas: #FFFFFF;
+    --fw-surface: #F4F4F6;
+    --fw-raised: #FFFFFF;
+    --fw-well: #E8E8EC;
+    --fw-ink: #09090B;
+    --fw-ink-secondary: #52525B;
+    --fw-ink-tertiary: #71717A;
+    --fw-hairline: rgba(9, 9, 11, 0.09);
+    --fw-hairline-strong: rgba(9, 9, 11, 0.24);
+    --fw-bevel-top: rgba(255, 255, 255, 0.92);
+    --fw-selection: rgba(9, 9, 11, 0.055);
+    --fw-primary-action: #09090B;
+    --fw-primary-action-hover: #242429;
+    --fw-primary-action-ink: #FFFFFF;
+    --fw-accent: #09090B;
+    --fw-accent-hover: #242429;
+    --fw-accent-soft: rgba(9, 9, 11, 0.075);
+    --fw-accent-ink: #FFFFFF;
+    --fw-status-ok: #157A4C;
+    --fw-status-warn: #9C6109;
+    --fw-status-danger: #C91F28;
+    --fw-signal1: #09090B;
+    --fw-signal2: #F07C24;
+    --fw-signal3: #C91F28;
+    --fw-signal4: #1456E8;
+  }
+
+  :root[data-theme="dark"], [data-product="studio"][data-theme="dark"], [data-theme="dark"] [data-product="studio"]:not([data-theme]) {
+    color-scheme: dark;
+    --fw-canvas: #09090B;
+    --fw-surface: #131316;
+    --fw-raised: #1C1C21;
+    --fw-well: #050507;
+    --fw-ink: #FAFAFA;
+    --fw-ink-secondary: #A1A1AA;
+    --fw-ink-tertiary: #71717A;
+    --fw-hairline: rgba(250, 250, 250, 0.10);
+    --fw-hairline-strong: rgba(250, 250, 250, 0.24);
+    --fw-bevel-top: rgba(255, 255, 255, 0.07);
+    --fw-selection: rgba(250, 250, 250, 0.07);
+    --fw-primary-action: #FAFAFA;
+    --fw-primary-action-hover: #E4E4E7;
+    --fw-primary-action-ink: #09090B;
+    --fw-accent: #FAFAFA;
+    --fw-accent-hover: #E4E4E7;
+    --fw-accent-soft: rgba(250, 250, 250, 0.11);
+    --fw-accent-ink: #09090B;
+    --fw-status-ok: #3EC284;
+    --fw-status-warn: #E5A43B;
+    --fw-status-danger: #F2484E;
+    --fw-signal1: #FAFAFA;
+    --fw-signal2: #F07C24;
+    --fw-signal3: #F2484E;
+    --fw-signal4: #4E8BFF;
+  }
+
+  [data-product="muxbench"] {
+    --fw-font-display: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+    --fw-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+    --fw-font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --fw-display-weight: 500;
+    --fw-display-tracking: -0.038em;
+    --fw-r-micro: 3px;
+    --fw-r-control: 6px;
+    --fw-r-surface: 12px;
+    --fw-r-modal: 16px;
+    --fw-border-w: 1px;
+    color-scheme: dark;
+    --fw-canvas: #050607;
+    --fw-surface: #0C0D10;
+    --fw-raised: #14171D;
+    --fw-well: #030405;
+    --fw-ink: #F5F6F8;
+    --fw-ink-secondary: #9BA2B0;
+    --fw-ink-tertiary: #68707F;
+    --fw-hairline: rgba(245, 246, 248, 0.10);
+    --fw-hairline-strong: rgba(245, 246, 248, 0.21);
+    --fw-bevel-top: rgba(255, 255, 255, 0.085);
+    --fw-selection: rgba(245, 246, 248, 0.075);
+    --fw-primary-action: #F5F6F8;
+    --fw-primary-action-hover: #DFE3EA;
+    --fw-primary-action-ink: #050607;
+    --fw-accent: #F07C24;
+    --fw-accent-hover: #FF8F3A;
+    --fw-accent-soft: rgba(240, 124, 36, 0.14);
+    --fw-accent-ink: #050607;
+    --fw-status-ok: #2EC27E;
+    --fw-status-warn: #EAB338;
+    --fw-status-danger: #F0525E;
+    --fw-signal1: #39BCE3;
+    --fw-signal2: #F07C24;
+    --fw-signal3: #2EC27E;
+    --fw-signal4: #EAB338;
+  }
+
+  [data-product="muxbench"][data-theme="light"], [data-theme="light"] [data-product="muxbench"]:not([data-theme]) {
+    color-scheme: light;
+    --fw-canvas: #EAEDF1;
+    --fw-surface: #F6F7F9;
+    --fw-raised: #FFFFFF;
+    --fw-well: #DDE2E9;
+    --fw-ink: #0E1116;
+    --fw-ink-secondary: #4D5563;
+    --fw-ink-tertiary: #6D7686;
+    --fw-hairline: rgba(14, 17, 22, 0.11);
+    --fw-hairline-strong: rgba(14, 17, 22, 0.24);
+    --fw-bevel-top: rgba(255, 255, 255, 0.92);
+    --fw-selection: rgba(14, 17, 22, 0.06);
+    --fw-primary-action: #0E1116;
+    --fw-primary-action-hover: #242A35;
+    --fw-primary-action-ink: #FFFFFF;
+    --fw-accent: #B44806;
+    --fw-accent-hover: #983B04;
+    --fw-accent-soft: rgba(180, 72, 6, 0.10);
+    --fw-accent-ink: #FFFFFF;
+    --fw-status-ok: #168252;
+    --fw-status-warn: #9A6B04;
+    --fw-status-danger: #C22D3D;
+    --fw-signal1: #0B7FA8;
+    --fw-signal2: #B44806;
+    --fw-signal3: #168252;
+    --fw-signal4: #9A6B04;
+  }
+
+  [data-product="muxbench"][data-theme="dark"], [data-theme="dark"] [data-product="muxbench"]:not([data-theme]) {
+    color-scheme: dark;
+    --fw-canvas: #050607;
+    --fw-surface: #0C0D10;
+    --fw-raised: #14171D;
+    --fw-well: #030405;
+    --fw-ink: #F5F6F8;
+    --fw-ink-secondary: #9BA2B0;
+    --fw-ink-tertiary: #68707F;
+    --fw-hairline: rgba(245, 246, 248, 0.10);
+    --fw-hairline-strong: rgba(245, 246, 248, 0.21);
+    --fw-bevel-top: rgba(255, 255, 255, 0.085);
+    --fw-selection: rgba(245, 246, 248, 0.075);
+    --fw-primary-action: #F5F6F8;
+    --fw-primary-action-hover: #DFE3EA;
+    --fw-primary-action-ink: #050607;
+    --fw-accent: #F07C24;
+    --fw-accent-hover: #FF8F3A;
+    --fw-accent-soft: rgba(240, 124, 36, 0.14);
+    --fw-accent-ink: #050607;
+    --fw-status-ok: #2EC27E;
+    --fw-status-warn: #EAB338;
+    --fw-status-danger: #F0525E;
+    --fw-signal1: #39BCE3;
+    --fw-signal2: #F07C24;
+    --fw-signal3: #2EC27E;
+    --fw-signal4: #EAB338;
+  }
+
+  [data-product="veildesk"] {
+    --fw-font-display: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+    --fw-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+    --fw-font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --fw-display-weight: 500;
+    --fw-display-tracking: -0.038em;
+    --fw-r-micro: 3px;
+    --fw-r-control: 8px;
+    --fw-r-surface: 14px;
+    --fw-r-modal: 18px;
+    --fw-border-w: 1px;
+    color-scheme: dark;
+    --fw-canvas: #070E1C;
+    --fw-surface: #0F1B33;
+    --fw-raised: #162647;
+    --fw-well: #040811;
+    --fw-ink: #F5F8FF;
+    --fw-ink-secondary: #9FB0CC;
+    --fw-ink-tertiary: #6D80A3;
+    --fw-hairline: rgba(255, 255, 255, 0.12);
+    --fw-hairline-strong: rgba(255, 255, 255, 0.24);
+    --fw-bevel-top: rgba(255, 255, 255, 0.20);
+    --fw-selection: rgba(255, 255, 255, 0.08);
+    --fw-primary-action: #FFFFFF;
+    --fw-primary-action-hover: #E4ECFA;
+    --fw-primary-action-ink: #060B16;
+    --fw-accent: #6CA4FF;
+    --fw-accent-hover: #8CB9FF;
+    --fw-accent-soft: rgba(108, 164, 255, 0.14);
+    --fw-accent-ink: #060E1F;
+    --fw-status-ok: #3DD192;
+    --fw-status-warn: #E8B24A;
+    --fw-status-danger: #F05E68;
+    --fw-signal1: #6CA4FF;
+    --fw-signal2: #FFFFFF;
+    --fw-signal3: #3DD192;
+    --fw-signal4: #9FB0CC;
+  }
+
+  [data-product="veildesk"][data-theme="light"], [data-theme="light"] [data-product="veildesk"]:not([data-theme]) {
+    color-scheme: light;
+    --fw-canvas: #F4F7FB;
+    --fw-surface: #FFFFFF;
+    --fw-raised: #FFFFFF;
+    --fw-well: #E6ECF5;
+    --fw-ink: #081226;
+    --fw-ink-secondary: #475878;
+    --fw-ink-tertiary: #687A9B;
+    --fw-hairline: rgba(8, 18, 38, 0.10);
+    --fw-hairline-strong: rgba(8, 18, 38, 0.22);
+    --fw-bevel-top: rgba(255, 255, 255, 0.94);
+    --fw-selection: rgba(11, 34, 77, 0.065);
+    --fw-primary-action: #0B224D;
+    --fw-primary-action-hover: #14346E;
+    --fw-primary-action-ink: #FFFFFF;
+    --fw-accent: #18469A;
+    --fw-accent-hover: #11357A;
+    --fw-accent-soft: rgba(24, 70, 154, 0.095);
+    --fw-accent-ink: #FFFFFF;
+    --fw-status-ok: #127A52;
+    --fw-status-warn: #9C6208;
+    --fw-status-danger: #C22B38;
+    --fw-signal1: #18469A;
+    --fw-signal2: #0B224D;
+    --fw-signal3: #127A52;
+    --fw-signal4: #475878;
+  }
+
+  [data-product="veildesk"][data-theme="dark"], [data-theme="dark"] [data-product="veildesk"]:not([data-theme]) {
+    color-scheme: dark;
+    --fw-canvas: #070E1C;
+    --fw-surface: #0F1B33;
+    --fw-raised: #162647;
+    --fw-well: #040811;
+    --fw-ink: #F5F8FF;
+    --fw-ink-secondary: #9FB0CC;
+    --fw-ink-tertiary: #6D80A3;
+    --fw-hairline: rgba(255, 255, 255, 0.12);
+    --fw-hairline-strong: rgba(255, 255, 255, 0.24);
+    --fw-bevel-top: rgba(255, 255, 255, 0.20);
+    --fw-selection: rgba(255, 255, 255, 0.08);
+    --fw-primary-action: #FFFFFF;
+    --fw-primary-action-hover: #E4ECFA;
+    --fw-primary-action-ink: #060B16;
+    --fw-accent: #6CA4FF;
+    --fw-accent-hover: #8CB9FF;
+    --fw-accent-soft: rgba(108, 164, 255, 0.14);
+    --fw-accent-ink: #060E1F;
+    --fw-status-ok: #3DD192;
+    --fw-status-warn: #E8B24A;
+    --fw-status-danger: #F05E68;
+    --fw-signal1: #6CA4FF;
+    --fw-signal2: #FFFFFF;
+    --fw-signal3: #3DD192;
+    --fw-signal4: #9FB0CC;
+  }
+
+  [data-product="aria2flow"] {
+    --fw-font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+    --fw-font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+    --fw-font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --fw-display-weight: 600;
+    --fw-display-tracking: -0.036em;
+    --fw-r-micro: 6px;
+    --fw-r-control: 999px;
+    --fw-r-surface: 22px;
+    --fw-r-modal: 28px;
+    --fw-border-w: 0px;
+    color-scheme: light;
+    --fw-canvas: #F5F6F8;
+    --fw-surface: #FFFFFF;
+    --fw-raised: #FFFFFF;
+    --fw-well: #ECEFF4;
+    --fw-ink: #121620;
+    --fw-ink-secondary: #545F73;
+    --fw-ink-tertiary: #768298;
+    --fw-hairline: rgba(18, 22, 32, 0.075);
+    --fw-hairline-strong: rgba(18, 22, 32, 0.15);
+    --fw-bevel-top: rgba(255, 255, 255, 0.96);
+    --fw-selection: rgba(20, 86, 232, 0.08);
+    --fw-primary-action: #1456E8;
+    --fw-primary-action-hover: #0D45C7;
+    --fw-primary-action-ink: #FFFFFF;
+    --fw-accent: #1456E8;
+    --fw-accent-hover: #0D45C7;
+    --fw-accent-soft: rgba(20, 86, 232, 0.09);
+    --fw-accent-ink: #FFFFFF;
+    --fw-status-ok: #12805B;
+    --fw-status-warn: #C27312;
+    --fw-status-danger: #D13040;
+    --fw-signal1: #1456E8;
+    --fw-signal2: #151618;
+    --fw-signal3: #12805B;
+    --fw-signal4: #C27312;
+  }
+
+  [data-product="aria2flow"][data-theme="light"], [data-theme="light"] [data-product="aria2flow"]:not([data-theme]) {
+    color-scheme: light;
+    --fw-canvas: #F5F6F8;
+    --fw-surface: #FFFFFF;
+    --fw-raised: #FFFFFF;
+    --fw-well: #ECEFF4;
+    --fw-ink: #121620;
+    --fw-ink-secondary: #545F73;
+    --fw-ink-tertiary: #768298;
+    --fw-hairline: rgba(18, 22, 32, 0.075);
+    --fw-hairline-strong: rgba(18, 22, 32, 0.15);
+    --fw-bevel-top: rgba(255, 255, 255, 0.96);
+    --fw-selection: rgba(20, 86, 232, 0.08);
+    --fw-primary-action: #1456E8;
+    --fw-primary-action-hover: #0D45C7;
+    --fw-primary-action-ink: #FFFFFF;
+    --fw-accent: #1456E8;
+    --fw-accent-hover: #0D45C7;
+    --fw-accent-soft: rgba(20, 86, 232, 0.09);
+    --fw-accent-ink: #FFFFFF;
+    --fw-status-ok: #12805B;
+    --fw-status-warn: #C27312;
+    --fw-status-danger: #D13040;
+    --fw-signal1: #1456E8;
+    --fw-signal2: #151618;
+    --fw-signal3: #12805B;
+    --fw-signal4: #C27312;
+  }
+
+  [data-product="aria2flow"][data-theme="dark"], [data-theme="dark"] [data-product="aria2flow"]:not([data-theme]) {
+    color-scheme: dark;
+    --fw-canvas: #0F1218;
+    --fw-surface: #171C25;
+    --fw-raised: #202734;
+    --fw-well: #0B0E13;
+    --fw-ink: #F2F5FA;
+    --fw-ink-secondary: #95A1B6;
+    --fw-ink-tertiary: #6B778D;
+    --fw-hairline: rgba(242, 245, 250, 0.09);
+    --fw-hairline-strong: rgba(242, 245, 250, 0.18);
+    --fw-bevel-top: rgba(255, 255, 255, 0.08);
+    --fw-selection: rgba(78, 139, 255, 0.14);
+    --fw-primary-action: #4E8BFF;
+    --fw-primary-action-hover: #6CA0FF;
+    --fw-primary-action-ink: #081124;
+    --fw-accent: #4E8BFF;
+    --fw-accent-hover: #6CA0FF;
+    --fw-accent-soft: rgba(78, 139, 255, 0.14);
+    --fw-accent-ink: #081124;
+    --fw-status-ok: #3DC48C;
+    --fw-status-warn: #E69F3E;
+    --fw-status-danger: #EF6270;
+    --fw-signal1: #4E8BFF;
+    --fw-signal2: #F2F5FA;
+    --fw-signal3: #3DC48C;
+    --fw-signal4: #E69F3E;
+  }
+
+}

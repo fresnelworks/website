@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN" data-i18n-default-lang="zh-CN">
+<html lang="zh-CN" data-i18n-default-lang="zh-CN" data-product="muxbench" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#090a0c">
+  <meta name="theme-color" content="#050607">
   <title>汇测 — 原生 macOS 硬件遥测工作台与纯 VT100 串口终端</title>
   <meta name="description" content="面向 Apple Silicon 的原生 macOS 14+ 硬件遥测工作台与纯 VT100 串口终端。内置免驱 USB-UART、120 Hz Metal 示波器、C 结构体与 CAN .dbc 解码、vDSP FFT、Modbus 与本地 MCP 网关。">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -28,6 +28,10 @@
   <meta name="twitter:image" content="https://fresnelworks.com/muxbench/share.jpg">
   <link rel="icon" type="image/svg+xml" href="/muxbench/favicon.svg">
   <link rel="manifest" href="/muxbench/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/ds/tokens.css">
   <link rel="stylesheet" href="/muxbench/assets/muxbench-editorial.css">
   <link rel="stylesheet" href="/assets/i18n/i18n.css">
   <script type="application/ld+json">
@@ -100,7 +104,7 @@
             <polygon points="12,10 52,10 44,20 12,20" fill="currentColor"/>
             <polygon points="12,27 41,27 34,36 12,36" fill="currentColor"/>
             <polygon points="12,43 24,43 24,50 17,56 12,56" fill="currentColor"/>
-            <polygon points="45,27 52,27 45,36 38,36" fill="#e57a2e"/>
+            <polygon points="45,27 52,27 45,36 38,36" fill="#f07c24"/>
           </svg>
           <span data-i18n="common.studioName">菲涅尔工坊</span>
         </a>
@@ -183,10 +187,10 @@
               <img src="/muxbench/assets/screen-dashboard.jpg" alt="汇测 3D 姿态仪表盘与带应答闭环控制界面" width="1420" height="892" fetchpriority="high">
             </div>
             <div class="mb-stage__panel" data-slide-panel hidden>
-              <img src="/muxbench/assets/screen-pure-terminal.jpg" alt="汇测纯 VT100 终端模式运行 Zephyr RTOS Shell" width="1420" height="892" loading="lazy">
+              <img src="/muxbench/assets/screen-pure-terminal.jpg" alt="汇测纯 VT100 终端模式运行 Zephyr RTOS Shell" width="1420" height="892" loading="lazy" fetchpriority="low">
             </div>
             <div class="mb-stage__panel" data-slide-panel hidden>
-              <img src="/muxbench/assets/screen-timeline.jpg" alt="汇测多总线时间轴与 120 Hz Metal 示波器" width="1420" height="892" loading="lazy">
+              <img src="/muxbench/assets/screen-timeline.jpg" alt="汇测多总线时间轴与 120 Hz Metal 示波器" width="1420" height="892" loading="lazy" fetchpriority="low">
             </div>
           </div>
 

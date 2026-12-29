@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Aria2Flow Updates</title>
+    <link>https://fresnelworks.com/aria2flow</link>
+    <description>Signed release feed for Aria2Flow by FresnelWorks.</description>
+    <language>en</language>
+    <item>
+      <title>Aria2Flow 1.0.0</title>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <sparkle:version>10</sparkle:version>
+      <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:releaseNotesLink>https://github.com/fresnelworks/Aria2Flow/releases/tag/v1.0.0</sparkle:releaseNotesLink>
+      <enclosure url="https://downloads.fresnelworks.com/aria2flow/Aria2Flow-1.0.0-arm64.dmg" length="8882637" type="application/x-apple-diskimage" />
+    </item>
+  </channel>
+</rss>

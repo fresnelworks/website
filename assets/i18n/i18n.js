@@ -4,7 +4,7 @@
 
   const STORAGE_KEY = "fw_lang";
   const LOCALE_BASE = "/assets/i18n/locales/";
-  const LOCALE_VER = "8";
+  const LOCALE_VER = "9";
   const LANGUAGES = [
     { code: "en", label: "English", short: "EN", htmlLang: "en" },
     { code: "zh-CN", label: "简体中文", short: "简中", htmlLang: "zh-CN" },

@@ -43,8 +43,8 @@
     "muxDesc": "macOS 네이티브 하드웨어 텔레메트리 워크벤치 및 VT100 시리얼 터미널",
     "veilDesc": "완전 오프라인 가역 문서·PDF·스크린샷 비식별화 워크벤치",
     "ariaDesc": "로컬 및 원격 aria2 서버용 네이티브 macOS 클라이언트",
-    "muxMeta": "macOS · Apple Silicon",
-    "veilMeta": "macOS · Win 개발 중",
+    "muxMeta": "macOS · $39부터",
+    "veilMeta": "macOS · $49부터",
     "ariaMeta": "macOS · 무료"
   },
   "about": {

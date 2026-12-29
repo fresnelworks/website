@@ -43,8 +43,8 @@
     "muxDesc": "macOS ネイティブのハードウェアテレメトリ＆VT100 シリアル端末",
     "veilDesc": "完全オフラインの可逆ドキュメント・PDF・スクリーンショット匿名化ワークベンチ",
     "ariaDesc": "ローカル＆リモート aria2 向けネイティブ macOS クライアント",
-    "muxMeta": "macOS · Apple Silicon",
-    "veilMeta": "macOS · Win 開発中",
+    "muxMeta": "macOS · $39〜",
+    "veilMeta": "macOS · $49〜",
     "ariaMeta": "macOS · 無料"
   },
   "about": {

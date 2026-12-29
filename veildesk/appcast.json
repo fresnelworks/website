@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "build": "10",
+  "published_at": "2026-12-29T00:00:00Z",
+  "notes_en": "VeilDesk 1.0.0: Zero-network reversible document, PDF & screenshot redaction with offline Ed25519 licensing and unified FresnelWorks About window.",
+  "notes_zh": "VeilDesk 1.0.0：零联网可逆文档/PDF/截图脱敏工作台，新增离线 Ed25519 授权与菲涅尔工坊统一关于窗口。",
+  "download_url": "https://downloads.fresnelworks.com/veildesk/VeilDesk-1.0.0-arm64.dmg",
+  "sha256": "8e7f4c65537dcddac6d6e2c276f0aef65fb6801ba9621b466f1d4b5523d0830e",
+  "min_macos_version": "14.0"
+}

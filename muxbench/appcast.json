@@ -1,0 +1,10 @@
+{
+  "version": "0.6.0",
+  "build": "6",
+  "publishedAt": "2026-12-29T00:00:00Z",
+  "minSystemVersion": "14.0",
+  "downloadURL": "https://downloads.fresnelworks.com/muxbench/MuxBench-0.6.0-arm64.dmg",
+  "sha256": "007888746c7c786776b41d67be4114541d7fc9a114460e27a1d16355dd108357",
+  "releaseNotes": "MuxBench 0.6.0: Unified FresnelWorks branding, custom About window, hardware telemetry workbench for UART, BLE, CAN/DBC, Modbus, and FFT.",
+  "releaseNotesURL": "https://fresnelworks.com/muxbench/download/#changelog"
+}

@@ -1,10 +1,11 @@
 {
-  "version": "1.0.0",
-  "build": "10",
-  "published_at": "2026-12-29T00:00:00Z",
-  "notes_en": "VeilDesk 1.0.0: Zero-network reversible document, PDF & screenshot redaction with offline Ed25519 licensing and unified FresnelWorks About window.",
-  "notes_zh": "VeilDesk 1.0.0：零联网可逆文档/PDF/截图脱敏工作台，新增离线 Ed25519 授权与菲涅尔工坊统一关于窗口。",
-  "download_url": "https://downloads.fresnelworks.com/veildesk/VeilDesk-1.0.0-arm64.dmg",
-  "sha256": "8e7f4c65537dcddac6d6e2c276f0aef65fb6801ba9621b466f1d4b5523d0830e",
+  "version": "1.0.1",
+  "build": "11",
+  "published_at": "2026-12-29T16:33:43Z",
+  "notes_en": "VeilDesk 1.0.1: Signed Sparkle 2 auto-updates, cleaner settings and plain-language copy, persistent local LLM endpoint, unified update checks, and archived case indicator.",
+  "notes_zh": "VeilDesk 1.0.1：启用 Sparkle 2 签名自动更新，优化设置页与用户向文案，本地 LLM 地址持久化，统一更新检查入口并显示已归档案件提示。",
+  "download_url": "https://downloads.fresnelworks.com/veildesk/VeilDesk-1.0.1-arm64.dmg",
+  "sha256": "ec6a457680fdc832c0cb473eb583ecd94436d0d6381f8f4f56c1d15319a0da0f",
+  "size_bytes": 12438085,
   "min_macos_version": "14.0"
 }

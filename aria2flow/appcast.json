@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
-  "build": "10",
-  "url": "https://downloads.fresnelworks.com/aria2flow/Aria2Flow-1.0.0-arm64.dmg",
-  "sha256": "c8276f63c1336549515e3562860b7699921a5a74423c78f3db94dbef9fb3e1dc",
-  "notes_url": "https://github.com/fresnelworks/Aria2Flow/releases/tag/v1.0.0"
+  "version": "1.0.1",
+  "build": "11",
+  "url": "https://downloads.fresnelworks.com/aria2flow/Aria2Flow-1.0.1-arm64.dmg",
+  "sha256": "227cf05e2729c88cd50c8e1a65859fe8325a630a4a0b41a42a7378e8477924a4",
+  "notes_url": "https://github.com/fresnelworks/Aria2Flow/releases/tag/v1.0.1"
 }

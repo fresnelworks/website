@@ -1,10 +1,11 @@
 {
-  "version": "0.6.0",
-  "build": "6",
-  "publishedAt": "2026-12-29T00:00:00Z",
+  "version": "0.6.1",
+  "build": "7",
+  "publishedAt": "2026-12-29T16:33:43Z",
   "minSystemVersion": "14.0",
-  "downloadURL": "https://downloads.fresnelworks.com/muxbench/MuxBench-0.6.0-arm64.dmg",
-  "sha256": "007888746c7c786776b41d67be4114541d7fc9a114460e27a1d16355dd108357",
-  "releaseNotes": "MuxBench 0.6.0: Unified FresnelWorks branding, custom About window, hardware telemetry workbench for UART, BLE, CAN/DBC, Modbus, and FFT.",
+  "downloadURL": "https://downloads.fresnelworks.com/muxbench/MuxBench-0.6.1-arm64.dmg",
+  "sha256": "1e459d6699efad32148d8387c9c9fc9f74636669a17bcdd3e1b06649378f70e4",
+  "sizeBytes": 22479776,
+  "releaseNotes": "MuxBench 0.6.1: Accurate Offline Capture & FFT idle states, strict offline Sparkle enforcement, responsive empty-state layout, localized toasts and menus.",
   "releaseNotesURL": "https://fresnelworks.com/muxbench/download/#changelog"
 }

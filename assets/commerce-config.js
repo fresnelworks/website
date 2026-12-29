@@ -9,27 +9,20 @@
  */
 window.FresnelCommerceConfig = {
   // Active checkout provider: "mailto" | "creem" | "paddle"
-  provider: "mailto",
+  provider: "creem",
 
   // Primary MoR — Creem (creem.io): 3.9% + $0.40 flat, Alipay/WeChat Pay/Cards/Apple Pay, China CNY payouts
-  // Paste your Live Creem Payment Links (https://www.creem.io/payment/prod_...) and flip provider to "creem"
-  // once Creem store verification completes.
-  //
-  // Test-mode Payment Links (FresnelWorks Creem store, test card 4111 1111 1111 1111):
-  //   muxbench:personal -> https://www.creem.io/test/payment/prod_KzRNxOutCaJ5hIIL0COpe
-  //   muxbench:team     -> https://www.creem.io/test/payment/prod_5BRDw9V4ljlzrSvzHybfWY
-  //   veildesk:personal -> https://www.creem.io/test/payment/prod_3NzeqZlNIF115rI0T6ASq2
-  //   veildesk:team     -> https://www.creem.io/test/payment/prod_4pZRSqXtg985fjKlMhag4i
+  // Live USD Payment Links (FresnelWorks Creem store, https://creem.io/fresnelworks)
   creem: {
     checkouts: {
-      "muxbench:personal": "",    // Live USD ($39) Creem Payment Link
-      "muxbench:personal:zh": "", // Optional regional Creem Payment Link for Chinese visitors
-      "muxbench:team": "",        // Live USD ($199) Creem Payment Link
-      "muxbench:team:zh": "",     // Optional regional Team Pack Creem Payment Link
-      "veildesk:personal": "",    // Live USD ($49) Creem Payment Link
-      "veildesk:personal:zh": "", // Optional regional Creem Payment Link for Chinese visitors
-      "veildesk:team": "",        // Live USD ($249) Creem Payment Link
-      "veildesk:team:zh": "",     // Optional regional Creem Payment Link for Chinese visitors
+      "muxbench:personal": "https://www.creem.io/payment/prod_4nhb9hwdAMuWVlk4hPSDhj",
+      "muxbench:personal:zh": "https://www.creem.io/payment/prod_4nhb9hwdAMuWVlk4hPSDhj",
+      "muxbench:team": "https://www.creem.io/payment/prod_5JGbOLUDHdvfrVdijpfQne",
+      "muxbench:team:zh": "https://www.creem.io/payment/prod_5JGbOLUDHdvfrVdijpfQne",
+      "veildesk:personal": "https://www.creem.io/payment/prod_4YUec6hYdu0nzlpHlpMqdE",
+      "veildesk:personal:zh": "https://www.creem.io/payment/prod_4YUec6hYdu0nzlpHlpMqdE",
+      "veildesk:team": "https://www.creem.io/payment/prod_4TtWbjYatKUaIC56U97dF",
+      "veildesk:team:zh": "https://www.creem.io/payment/prod_4TtWbjYatKUaIC56U97dF",
     },
   },
 
@@ -45,9 +38,9 @@ window.FresnelCommerceConfig = {
     },
   },
 
-  // Direct Apple-notarized DMG URLs (leave empty to keep pre-release email request fallback)
+  // Direct Apple-notarized DMG URLs hosted on Cloudflare R2
   downloads: {
-    muxbench: "", // e.g. "https://downloads.fresnelworks.com/muxbench/MuxBench-0.6.0-arm64.dmg"
-    veildesk: "", // e.g. "https://downloads.fresnelworks.com/veildesk/VeilDesk-0.1.0-arm64.dmg"
+    muxbench: "https://downloads.fresnelworks.com/muxbench/MuxBench-0.6.0-arm64.dmg",
+    veildesk: "https://downloads.fresnelworks.com/veildesk/VeilDesk-1.0.0-arm64.dmg",
   },
 };

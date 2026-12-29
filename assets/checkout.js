@@ -144,15 +144,21 @@
   }
 
   function bindDownloadElement(el, product) {
-    if (!el || el.dataset.fwDownloadBound === "true") return;
+    if (!el) return;
     const url = cfg.downloads && (cfg.downloads[product] || "").trim();
     if (!url) return;
 
     el.dataset.fwDownloadBound = "true";
     el.setAttribute("href", url);
     el.setAttribute("download", "");
-    const liveLabel = isChinesePage() ? el.dataset.liveLabelZh : el.dataset.liveLabelEn;
-    if (liveLabel) el.textContent = liveLabel;
+    if (!el.hasAttribute("data-i18n")) {
+      const liveLabel = isChinesePage() ? el.dataset.liveLabelZh : el.dataset.liveLabelEn;
+      if (liveLabel) {
+        const span = el.querySelector("span");
+        if (span) span.textContent = liveLabel;
+        else el.textContent = liveLabel;
+      }
+    }
   }
 
   function wirePage() {

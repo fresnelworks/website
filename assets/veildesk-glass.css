@@ -45,11 +45,6 @@ body {
   margin: 0;
   min-block-size: 100dvh;
   background-color: var(--vd-canvas);
-  background-image:
-    radial-gradient(1040px 640px at 18% 0%, rgba(26, 76, 168, 0.34), transparent 66%),
-    radial-gradient(820px 560px at 84% 4%, rgba(255, 255, 255, 0.055), transparent 60%),
-    radial-gradient(960px 680px at 50% 42%, rgba(16, 48, 114, 0.24), transparent 68%);
-  background-repeat: no-repeat;
   color: var(--vd-ink);
   font-family: var(--vd-font-sans);
   font-size: 0.9375rem;
@@ -205,14 +200,14 @@ button { font: inherit; color: inherit; }
 }
 .vd-btn--dark:hover { background: #14223d; }
 
-/* Shared Optical Glass Surface (zero scroll-flicker compositing; real backdrop-filter reserved for refracted stages) */
+/* Shared Optical Glass Surface (featherlight elevation, crisp 1px rim, zero heavy glow) */
 .vd-glass {
-  background-color: rgba(13, 25, 48, 0.76);
-  background-image: linear-gradient(148deg, rgba(255, 255, 255, 0.09) 0%, rgba(24, 48, 92, 0.24) 44%, rgba(7, 14, 28, 0.36) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: rgba(13, 25, 48, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
-    inset 0 1px 0 var(--vd-bevel),
-    0 24px 54px -26px rgba(1, 5, 16, 0.76);
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 1px 2px rgba(1, 5, 16, 0.28),
+    0 10px 24px -16px rgba(1, 5, 16, 0.45);
 }
 
 .vd-index {
@@ -256,34 +251,25 @@ button { font: inherit; color: inherit; }
 }
 
 /* ==========================================================================
-   Band 1: Monumental Deep-Navy Hero + Interactive Frosted Redaction Chamber
+   Band 1: Deep-Navy Asymmetric Hero + Interactive Frosted Redaction Chamber
    ========================================================================== */
 .vd-hero {
   position: relative;
-  padding-block: clamp(3.75rem, 8.5vh, 6rem) clamp(3.5rem, 7vh, 5.25rem);
-  background:
-    radial-gradient(ellipse 74% 56% at 50% 64%, rgba(30, 92, 210, 0.30) 0%, rgba(16, 50, 120, 0.12) 48%, transparent 74%),
-    radial-gradient(ellipse 46% 34% at 24% 48%, rgba(255, 255, 255, 0.065) 0%, transparent 70%);
+  padding-block: clamp(3rem, 7vh, 5rem) clamp(3.25rem, 6.5vh, 4.75rem);
 }
 .vd-hero__head {
   position: relative;
   z-index: 2;
-  text-align: center;
-  max-inline-size: 54rem;
-  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(240px, 0.62fr);
+  align-items: end;
+  gap: 28px 44px;
 }
-.vd-hero__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-block-end: 1rem;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.065);
-  border: 1px solid var(--vd-line);
-  font-family: var(--vd-font-mono);
-  font-size: 0.71875rem;
-  color: var(--vd-ink-soft);
+@media (max-width: 900px) {
+  .vd-hero__head { grid-template-columns: 1fr; gap: 24px; }
+}
+.vd-hero__copy {
+  max-inline-size: 46rem;
 }
 .vd-hero__dot {
   inline-size: 7px;
@@ -293,50 +279,73 @@ button { font: inherit; color: inherit; }
 }
 .vd-h1 {
   margin: 0;
-  font-size: clamp(2.15rem, 1.45rem + 2.4vw, 3.65rem);
+  font-size: clamp(2.15rem, 1.45rem + 2.2vw, 3.4rem);
   font-weight: 500;
-  line-height: 1.05;
+  line-height: 1.06;
   letter-spacing: -0.038em;
   color: var(--vd-ink);
   text-wrap: balance;
 }
 .vd-lead {
-  margin: 1.2rem auto 0;
-  max-inline-size: 58ch;
-  font-size: 1rem;
+  margin: 1.05rem 0 0;
+  max-inline-size: 56ch;
+  font-size: 0.96875rem;
   line-height: 1.68;
   color: var(--vd-muted);
   text-wrap: pretty;
 }
 .vd-hero__cta {
-  margin-block-start: 1.85rem;
+  margin-block-start: 1.65rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
   gap: 10px;
+}
+.vd-hero__facts {
+  margin: 0;
+  padding: 0;
+  border-block-start: 1px solid var(--vd-line);
+  display: grid;
+}
+.vd-hero__facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block: 10px;
+  border-block-end: 1px solid var(--vd-line);
+  font-family: var(--vd-font-mono);
+  font-size: 0.75rem;
+}
+.vd-hero__facts dt {
+  color: var(--vd-faint);
+}
+.vd-hero__facts dd {
+  margin: 0;
+  color: var(--vd-ink-soft);
+  text-align: end;
 }
 
 /* Hero Frosted Optical Glass Workbench Stage */
 .vd-stage-wrap {
   position: relative;
   isolation: isolate;
-  margin-block-start: clamp(2.75rem, 5.5vh, 4.25rem);
+  margin-block-start: clamp(2.25rem, 4.5vh, 3.25rem);
 }
 
 .vd-stage {
   position: relative;
   z-index: 1;
-  border-radius: 18px;
+  border-radius: 16px;
   overflow: hidden;
-  background-color: rgba(13, 25, 49, 0.56);
-  background-image: linear-gradient(152deg, rgba(255, 255, 255, 0.105) 0%, rgba(255, 255, 255, 0.025) 36%, transparent 66%);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background-color: rgba(13, 25, 49, 0.72);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 32px 76px -28px rgba(0, 0, 0, 0.84);
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 12px 28px -18px rgba(0, 0, 0, 0.5);
 }
 
 .vd-stage__bar {
@@ -546,7 +555,7 @@ button { font: inherit; color: inherit; }
    Band 2: Frosted Data Room Workbench
    ========================================================================== */
 .vd-room {
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
 }
 .vd-room__bar {
@@ -576,11 +585,10 @@ button { font: inherit; color: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 12px 14px;
-  border-radius: 11px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  padding: 11px 14px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
 }
 .vd-file-row strong {
   display: block;
@@ -611,7 +619,7 @@ button { font: inherit; color: inherit; }
   }
 }
 .vd-vault-table {
-  border-radius: 12px;
+  border-radius: 8px;
   border: 1px solid var(--vd-line);
   background: rgba(3, 6, 12, 0.78);
   padding: 14px 16px;
@@ -633,18 +641,19 @@ button { font: inherit; color: inherit; }
 .vd-vault-pair span { color: var(--vd-ink-soft); text-align: end; }
 
 /* ==========================================================================
-   Band 3: 2x2 Frosted Optical Glass Capability Bento
+   Band 3: Content-Driven 2-Column Capabilities (Natural Height Rhythm)
    ========================================================================== */
 .vd-bento {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px;
+  align-items: start;
+  gap: 20px;
 }
 @media (max-width: 860px) { .vd-bento { grid-template-columns: 1fr; } }
 
 .vd-card {
-  border-radius: 16px;
-  padding: 26px;
+  border-radius: 14px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -664,9 +673,8 @@ button { font: inherit; color: inherit; }
 }
 
 .vd-specimen {
-  margin-block-start: auto;
-  padding: 16px;
-  border-radius: 12px;
+  padding: 14px 16px;
+  border-radius: 8px;
   background: rgba(3, 6, 12, 0.62);
   border: 1px solid var(--vd-line);
   display: grid;
@@ -718,24 +726,56 @@ button { font: inherit; color: inherit; }
   font-family: var(--vd-font-sans);
   font-size: 0.8125rem;
   color: var(--vd-ink-soft);
+  cursor: pointer;
 }
-.vd-pill-on {
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-end;
+.vd-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
   inline-size: 34px;
   block-size: 19px;
-  padding: 2px;
+  margin: 0;
   border-radius: 4px;
-  background: var(--vd-sapphire);
+  border: 1px solid var(--vd-line-strong);
+  background: rgba(255, 255, 255, 0.08);
+  cursor: pointer;
   flex: none;
+  transition: background-color 140ms ease, border-color 140ms ease;
 }
-.vd-pill-on::after {
+.vd-switch::after {
   content: "";
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 2px;
   inline-size: 13px;
   block-size: 13px;
   border-radius: 2px;
+  background: var(--vd-muted);
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+.vd-switch:checked {
+  background: var(--vd-sapphire);
+  border-color: var(--vd-sapphire);
+}
+.vd-switch:checked::after {
+  transform: translateX(15px);
   background: var(--vd-on-white);
+}
+.vd-scale-preview {
+  margin-block-start: 4px;
+  padding-block-start: 9px;
+  border-block-start: 1px solid var(--vd-line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-family: var(--vd-font-mono);
+  font-size: 0.71875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--vd-faint);
+}
+.vd-scale-preview b {
+  color: var(--vd-sapphire);
+  font-weight: 500;
 }
 
 /* ==========================================================================
@@ -764,11 +804,6 @@ button { font: inherit; color: inherit; }
 /* ==========================================================================
    Band 5: Polarity-Flipped Pricing Pair (Frosted Deep Navy + Stark Pure White)
    ========================================================================== */
-#pricing {
-  background:
-    radial-gradient(ellipse 64% 58% at 28% 58%, rgba(30, 92, 210, 0.24) 0%, rgba(14, 44, 108, 0.09) 50%, transparent 74%);
-}
-
 .vd-pricing-wrap {
   position: relative;
   isolation: isolate;
@@ -782,16 +817,15 @@ button { font: inherit; color: inherit; }
   gap: 24px;
 }
 .vd-pricing > .vd-glass {
-  background-color: rgba(14, 27, 52, 0.56);
-  background-image: linear-gradient(152deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.02) 40%, transparent 72%);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  background-color: rgba(14, 27, 52, 0.74);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
 }
 @media (max-width: 820px) { .vd-pricing { grid-template-columns: 1fr; } }
 
 .vd-plan {
-  border-radius: 16px;
-  padding: 34px;
+  border-radius: 14px;
+  padding: 32px;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -860,7 +894,7 @@ button { font: inherit; color: inherit; }
   background: #ffffff;
   color: var(--vd-on-white);
   border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 28px 64px -26px rgba(0, 0, 0, 0.65);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.24), 0 10px 24px -16px rgba(0, 0, 0, 0.38);
 }
 .vd-plan.vd-plan--white h3,
 .vd-plan.vd-plan--white .vd-plan__price {
@@ -1077,7 +1111,7 @@ button { font: inherit; color: inherit; }
 .vd-app-showcase {
   margin-block-start: clamp(1.5rem, 3vh, 2.25rem);
   overflow: hidden;
-  border-radius: var(--vd-r-lg);
+  border-radius: 14px;
 }
 .vd-app-showcase__bar {
   display: flex;
@@ -1111,9 +1145,9 @@ button { font: inherit; color: inherit; }
   display: block;
   inline-size: 100%;
   block-size: auto;
-  border-radius: 10px;
+  border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.82);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 24px -16px rgba(0, 0, 0, 0.45);
 }
 
 @media (max-width: 520px) {

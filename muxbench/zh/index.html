@@ -144,18 +144,26 @@
   </header>
 
   <main id="top">
-    <!-- Band 1: Sculptural Centered Editorial Hero -->
+    <!-- Band 1: Asymmetric Hardware Instrument Hero -->
     <section class="mb-hero">
       <div class="mb-wrap">
         <div class="mb-hero__head">
-          <h1 class="mb-h1" data-i18n="muxbench.hero.h1">面向 macOS 的硬件遥测工作台。</h1>
-          <p class="mb-lead" data-i18n="muxbench.hero.lead">
-            原生内置免驱串口、纯 VT100 终端、120 Hz Metal 示波器、CAN .dbc 解码与 vDSP 频谱分析——共用同一实时连接，告别反复断口与临时脚本。
-          </p>
-          <div class="mb-hero__cta">
-            <a class="mb-btn mb-btn--primary" href="/muxbench/zh/download/" data-i18n="muxbench.hero.ctaPrimary">下载 14 天免费试用</a>
-            <a class="mb-btn mb-btn--ghost" href="/muxbench/zh/examples/" data-i18n="muxbench.hero.ctaSecondary">浏览示例库 →</a>
+          <div class="mb-hero__copy">
+            <h1 class="mb-h1" data-i18n="muxbench.hero.h1">面向 macOS 的硬件遥测工作台。</h1>
+            <p class="mb-lead" data-i18n="muxbench.hero.lead">
+              原生内置免驱串口、纯 VT100 终端、120 Hz Metal 示波器、CAN .dbc 解码与 vDSP 频谱分析——共用同一实时连接，告别反复断口与临时脚本。
+            </p>
+            <div class="mb-hero__cta">
+              <a class="mb-btn mb-btn--primary" href="/muxbench/zh/download/" data-i18n="muxbench.hero.ctaPrimary">下载 14 天免费试用</a>
+              <a class="mb-btn mb-btn--ghost" href="/muxbench/zh/examples/" data-i18n="muxbench.hero.ctaSecondary">浏览示例库 →</a>
+            </div>
           </div>
+
+          <dl class="mb-hero__facts" aria-label="运行规格">
+            <div><dt>运行平台</dt><dd>macOS 14+ · Apple Silicon</dd></div>
+            <div><dt>免驱串口</dt><dd>IOKit FTDI · CH34x · CP210x</dd></div>
+            <div><dt>波形引擎</dt><dd>Metal 4× MSAA · 120 Hz</dd></div>
+          </dl>
         </div>
 
         <div class="mb-stage" data-showcase>
@@ -462,6 +470,7 @@
               <img src="/muxbench/assets/scenarios/photo-f126863690-960.jpg" alt="嵌入式板级上电与示波器联调" width="960" height="540" loading="lazy">
             </div>
             <div class="mb-scene__body">
+              <span class="mb-scene__spec">UART 115200 / 921600 8N1 · ⇧⌘D 烧录让口</span>
               <h3 data-i18n="muxbench.scenarios.s1Title">板级上电与功率联调</h3>
               <p data-i18n="muxbench.scenarios.s1Body">免装内核驱动直连 FTDI 与 CH34x 开发板，在纯终端查看启动日志，按 ⇧⌘D 秒级让口烧录新固件。</p>
             </div>
@@ -472,6 +481,7 @@
               <img src="/muxbench/assets/scenarios/photo-f132339799-960.jpg" alt="工业机械臂与机器人关节测试" width="960" height="540" loading="lazy">
             </div>
             <div class="mb-scene__body">
+              <span class="mb-scene__spec">CAN-FD .dbc · 120 Hz FOC · Token ACK</span>
               <h3 data-i18n="muxbench.scenarios.s2Title">机器人关节与 FOC 电机调参</h3>
               <p data-i18n="muxbench.scenarios.s2Body">在 120 Hz 波形下实时调试电流环与速度环，同步解码 CAN-FD .dbc 信号并以闭环应答校验力矩指令。</p>
             </div>
@@ -482,6 +492,7 @@
               <img src="/muxbench/assets/scenarios/photo-f69306462-960.jpg" alt="无人机飞控试飞与振动分析" width="960" height="540" loading="lazy">
             </div>
             <div class="mb-scene__body">
+              <span class="mb-scene__spec">批处理 IMU · 1 kHz → 4096 点 vDSP FFT</span>
               <h3 data-i18n="muxbench.scenarios.s3Title">无人机飞控与 IMU 振动分析</h3>
               <p data-i18n="muxbench.scenarios.s3Body">按 dt_ms 精确还原打包回传的高频 IMU 时间轴，在实时频谱瀑布图中一眼定位电机共振谐波。</p>
             </div>
@@ -492,6 +503,7 @@
               <img src="/muxbench/assets/scenarios/photo-f176622840-960.jpg" alt="低功耗蓝牙与无线传感开发板" width="960" height="540" loading="lazy">
             </div>
             <div class="mb-scene__body">
+              <span class="mb-scene__spec">CoreBluetooth GATT · 单调时钟对齐</span>
               <h3 data-i18n="muxbench.scenarios.s4Title">低功耗蓝牙与无线传感节点</h3>
               <p data-i18n="muxbench.scenarios.s4Body">通过 CoreBluetooth 订阅 BLE Notify 特征，将无线节点遥测与台面 USB 串口日志对齐在同一时间轴。</p>
             </div>

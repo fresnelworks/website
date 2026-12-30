@@ -187,6 +187,6 @@ Primary actions use stark **pure white (`#f5f6f8`) with black ink (`#050607`)** 
 - Pair every mode switch with its native macOS shortcut keycap (`⇧⌘T`, `⇧⌘D`, `⌘1`).
 
 ### Don't
-- Never put amber/orange radial spotlight glows behind hero headlines.
-- Never use soft bubbly `20px+` button pills or pastel colors.
+- Never put amber/orange radial spotlight glows behind hero headlines or heavy dark drop shadows on the obsidian canvas (rely on the 4-step anodized surface ladder and `1px` seams).
+- Never use soft bubbly `20px+` button pills, pastel colors, or artificially balanced marketing card grids.
 - Never use color decoratively outside signal traces, hardware triggers, and semantic LEDs.

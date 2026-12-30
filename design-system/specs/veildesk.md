@@ -115,11 +115,11 @@ components:
     padding: 11px 20px
   frosted-panel:
     backgroundColor: "{colors.surface-glass}"
-    backdropFilter: "blur(24px) saturate(160%)"
+    backdropFilter: "blur(20px) saturate(150%)"
     borderColor: "{colors.hairline}"
     insetTopBevel: "{colors.bevel-top}"
     rounded: "{rounded.lg}"
-    shadow: "0 24px 64px -24px rgba(0, 0, 0, 0.75)"
+    shadow: "0 1px 2px rgba(0, 0, 0, 0.28), 0 10px 24px -16px rgba(0, 0, 0, 0.45)"
   redaction-bar:
     backgroundColor: "{colors.surface-white}"
     rounded: "{rounded.bar}"
@@ -158,5 +158,6 @@ Unlike MuxBench's opaque matte obsidian-and-amber instrument or Aria2Flow's brig
 
 ### Don't
 - Never use warm beige, yellow paper, bank green, crimson, or violet glows.
-- Never place frosted glass over busy grid lines or rainbow gradients.
+- Never place frosted glass over busy grid lines, rainbow gradients, or stacked radial background spotlights.
 - Never use muddy grey borders on dark glass — always use crisp translucent white hairlines (`rgba(255,255,255,0.12–0.24)`).
+- Never embed non-interactive decorative switches or mismatched financial scaling figures in demo specimens.

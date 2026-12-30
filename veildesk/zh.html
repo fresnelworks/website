@@ -109,7 +109,7 @@
 
       <div class="vd-actions">
         <div class="fw-lang" data-lang-switcher></div>
-        <a class="vd-btn vd-btn--primary vd-btn--sm vd-cta-desktop" href="https://downloads.fresnelworks.com/veildesk/VeilDesk-1.0.1-arm64.dmg" download data-download-product="veildesk" data-i18n="common.download">下载</a>
+        <a class="vd-btn vd-btn--primary vd-btn--sm vd-cta-desktop" href="https://downloads.fresnelworks.com/veildesk/VeilDesk-1.0.2-arm64.dmg" download data-download-product="veildesk" data-i18n="common.download">下载</a>
         <button class="vd-menu-btn" type="button" data-menu-toggle aria-expanded="false" data-i18n-attr="aria-label:common.toggleMenu" aria-label="菜单">
           <svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         </button>
@@ -132,16 +132,20 @@
     <section class="vd-hero" aria-labelledby="hero-h">
       <div class="vd-wrap">
         <div class="vd-hero__head">
-          <div class="vd-hero__eyebrow">
-            <span class="vd-hero__dot" aria-hidden="true"></span>
-            <span>断网运行 · MACOS 14+ · RUST 核心 · 0 字节外泄</span>
+          <div class="vd-hero__copy">
+            <h1 class="vd-h1" id="hero-h" data-i18n="veildesk.hero.h1">本地脱敏合同、财报与扫描 PDF</h1>
+            <p class="vd-lead" data-i18n="veildesk.hero.lead">发给 AI 之前，在本地完成公司与人名替换、财报金额等比缩放（保留全部 Excel 公式）以及扫描件 PDF、截图与 DICOM 离线 OCR 烧毁；拿到 Claude、ChatGPT 或 DeepSeek 的修改意见后，一键容错还原并生成 Word 原生修订红线。</p>
+            <div class="vd-hero__cta">
+              <a class="vd-btn vd-btn--primary" href="https://downloads.fresnelworks.com/veildesk/VeilDesk-1.0.2-arm64.dmg" download data-download-product="veildesk" data-live-label-en="Download macOS (.dmg)" data-live-label-zh="下载 macOS 原生版 (.dmg)" data-i18n="veildesk.hero.ctaPrimary">下载 macOS 原生版 (.dmg)</a>
+              <a class="vd-btn vd-btn--glass" href="#workbench" data-i18n="veildesk.hero.ctaSecondary">查看工作台演示</a>
+            </div>
           </div>
-          <h1 class="vd-h1" id="hero-h" data-i18n="veildesk.hero.h1">本地脱敏合同、财报与扫描 PDF</h1>
-          <p class="vd-lead" data-i18n="veildesk.hero.lead">发给 AI 之前，在本地完成公司与人名替换、财报金额等比缩放（保留全部 Excel 公式）以及扫描件 PDF、截图与 DICOM 离线 OCR 烧毁；拿到 Claude、ChatGPT 或 DeepSeek 的修改意见后，一键容错还原并生成 Word 原生修订红线。</p>
-          <div class="vd-hero__cta">
-            <a class="vd-btn vd-btn--primary" href="https://downloads.fresnelworks.com/veildesk/VeilDesk-1.0.1-arm64.dmg" download data-download-product="veildesk" data-live-label-en="Download macOS (.dmg)" data-live-label-zh="下载 macOS 原生版 (.dmg)" data-i18n="veildesk.hero.ctaPrimary">下载 macOS 原生版 (.dmg)</a>
-            <a class="vd-btn vd-btn--glass" href="#workbench" data-i18n="veildesk.hero.ctaSecondary">查看工作台演示</a>
-          </div>
+
+          <dl class="vd-hero__facts" aria-label="运行规格">
+            <div><dt>运行环境</dt><dd>macOS 14+ · Apple Silicon</dd></div>
+            <div><dt>脱敏内核</dt><dd>Rust · 0 外部网络库</dd></div>
+            <div><dt>本地密库</dt><dd>Argon2id + AES-256-GCM</dd></div>
+          </dl>
         </div>
 
         <div class="vd-stage-wrap">
@@ -193,12 +197,12 @@
                     <b class="is-scaled" data-xl-scaled="90万元" data-xl-original="180万元">90万元</b>
                   </div>
                   <div class="vd-xl-row">
-                    <span>净利润</span>
-                    <b class="is-scaled" data-xl-scaled="185万元" data-xl-original="370万元">185万元</b>
+                    <span>FY26 营收</span>
+                    <b class="is-scaled" data-xl-scaled="410万元" data-xl-original="820万元">410万元</b>
                   </div>
                   <div class="vd-xl-row">
-                    <span>毛利率</span>
-                    <b>64.2%（公式不变）</b>
+                    <span>调整后 EBITDA (25.0%)</span>
+                    <b class="is-scaled" data-xl-scaled="102.5万元" data-xl-original="205万元">102.5万元</b>
                   </div>
                 </div>
               </div>
@@ -329,8 +333,8 @@
             <h3 data-i18n="veildesk.features.f2Title">AI 改乱了代号，也能照常换回原名</h3>
             <p data-i18n="veildesk.features.f2Body">哪怕 AI 给代号加了粗、换了括号或改了大小写，都能认出来；它顺手算出的新合计数，也会按原比例换算回去。</p>
             <div class="vd-specimen">
-              <div class="vd-diff-line vd-diff-line--in">AI 修改稿：<code>**Company 1**</code> 预留 <code>100万元</code>，由 <code>Person-1</code> 签字</div>
-              <div class="vd-diff-line vd-diff-line--out">原位还原：<mark>海川仪器科技（苏州）有限公司</mark> 预留 <mark>200万元</mark>，由 <mark>赵文涛</mark> 签字</div>
+              <div class="vd-diff-line vd-diff-line--in">AI 修改稿：<code>**Company 1**</code> 托管金 <code>90万元</code>，由 <code>Person-1</code> 签字</div>
+              <div class="vd-diff-line vd-diff-line--out">原位还原：<mark>海川仪器科技（苏州）有限公司</mark> 托管金 <mark>180万元</mark>，由 <mark>赵文涛</mark> 签字</div>
               <div class="vd-spec-row" style="padding-top:4px"><span style="color:var(--vd-muted)">Word 原生修订红线</span><span class="vd-badge vd-badge--ok">100% 识别还原</span></div>
             </div>
           </article>
@@ -338,11 +342,24 @@
           <article class="vd-glass vd-card">
             <h3 data-i18n="veildesk.features.f3Title">财报按比例缩放，毛利率和增速不变</h3>
             <p data-i18n="veildesk.features.f3Body">整张表和配套文档共用同一个本地缩放系数。AI 照样能查勾稽、算毛利，却不知道公司的真实体量。</p>
-            <div class="vd-specimen">
-              <div class="vd-toggle-row"><span>金额等比缩放（×0.4317）</span><span class="vd-pill-on" aria-hidden="true"></span></div>
-              <div class="vd-toggle-row"><span>跳过年份（1990–2035）和比例数值</span><span class="vd-pill-on" aria-hidden="true"></span></div>
-              <div class="vd-toggle-row"><span>不改写 Excel SUM 与毛利率公式</span><span class="vd-pill-on" aria-hidden="true"></span></div>
-              <div class="vd-toggle-row"><span>清理作者属性并预警隐藏工作表</span><span class="vd-pill-on" aria-hidden="true"></span></div>
+            <div class="vd-specimen" data-vd-scale-demo data-factor="0.5000" data-currency="CNY">
+              <label class="vd-toggle-row">
+                <span>金额等比缩放（×0.5000）</span>
+                <input class="vd-switch" type="checkbox" switch checked data-scale-opt="scale">
+              </label>
+              <label class="vd-toggle-row">
+                <span>跳过年份（1990–2035）和比例数值</span>
+                <input class="vd-switch" type="checkbox" switch checked data-scale-opt="skipYears">
+              </label>
+              <label class="vd-toggle-row">
+                <span>不改写 Excel =SUM 与利润率公式</span>
+                <input class="vd-switch" type="checkbox" switch checked data-scale-opt="keepFormulas">
+              </label>
+              <div class="vd-scale-preview" aria-live="polite">
+                <span>B2 <b data-scale-out="rev">410万元</b></span>
+                <span>A1 <b data-scale-out="year">2026</b></span>
+                <span>C2 <b data-scale-out="formula">=B2*0.25 (25.0%)</b></span>
+              </div>
             </div>
           </article>
 
@@ -486,7 +503,7 @@
           <h2 id="close-h" data-i18n="veildesk.closing.h2">把客户文件留在自己电脑上</h2>
           <p data-i18n="veildesk.closing.lead">macOS 14+ 原生版现已正式发布，一次性买断 $49 起，全程断网离线可用，支持 14 天无理由退款。</p>
         </div>
-        <a class="vd-btn vd-btn--primary" href="https://downloads.fresnelworks.com/veildesk/VeilDesk-1.0.1-arm64.dmg" download data-download-product="veildesk" data-live-label-en="Download VeilDesk (.dmg)" data-live-label-zh="下载隐案 (.dmg)" data-i18n="veildesk.closing.cta">下载隐案 macOS 版 (.dmg)</a>
+        <a class="vd-btn vd-btn--primary" href="https://downloads.fresnelworks.com/veildesk/VeilDesk-1.0.2-arm64.dmg" download data-download-product="veildesk" data-live-label-en="Download VeilDesk (.dmg)" data-live-label-zh="下载隐案 (.dmg)" data-i18n="veildesk.closing.cta">下载隐案 macOS 版 (.dmg)</a>
       </div>
 
       <div class="vd-footer__grid">

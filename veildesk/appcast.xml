@@ -6,13 +6,13 @@
     <description>Signed release feed for VeilDesk by FresnelWorks.</description>
     <language>en</language>
     <item>
-      <title>VeilDesk 1.0.1</title>
-      <pubDate>Tue, 29 Dec 2026 16:33:43 +0000</pubDate>
-      <sparkle:version>11</sparkle:version>
-      <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
+      <title>VeilDesk 1.0.2</title>
+      <pubDate>Wed, 30 Dec 2026 11:31:07 +0000</pubDate>
+      <sparkle:version>12</sparkle:version>
+      <sparkle:shortVersionString>1.0.2</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
       <sparkle:releaseNotesLink>https://fresnelworks.com/veildesk/</sparkle:releaseNotesLink>
-      <enclosure url="https://downloads.fresnelworks.com/veildesk/VeilDesk-1.0.1-arm64.zip" length="15298056" type="application/octet-stream" sparkle:edSignature="IyHizSi6yyU5YS3baBm3/kVEkn3m1kmQocwUUsSg+ZPLXJhZZ/i1ESBM7DINZcG6zmrpOraiE7CETkj+SaxaAg==" />
+      <enclosure url="https://downloads.fresnelworks.com/veildesk/VeilDesk-1.0.2-arm64.zip" length="15298723" type="application/octet-stream" sparkle:edSignature="vRURgYb3EiAfUt+EAmWWNpiOJRuVoJt0W/c4T0XWFKLpVaNYO7dNJRXwv0Xx4pokrN8LvLiORoHqHHJCua9pAQ==" />
     </item>
   </channel>
 </rss>

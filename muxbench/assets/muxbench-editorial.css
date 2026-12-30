@@ -197,54 +197,86 @@ button { font: inherit; color: inherit; }
   border-color: rgba(245, 246, 248, 0.36);
 }
 
-/* Band 1: Monumental Hardware Instrument Hero */
+/* Band 1: Asymmetric Hardware Instrument Hero */
 .mb-hero {
-  padding-block: clamp(3.75rem, 8.5vh, 6rem) clamp(3.25rem, 6vh, 4.75rem);
+  padding-block: clamp(3rem, 7vh, 5rem) clamp(3rem, 5.5vh, 4.5rem);
 }
 .mb-hero__head {
-  text-align: center;
-  max-inline-size: 56rem;
-  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(240px, 0.62fr);
+  align-items: end;
+  gap: 28px 44px;
+}
+@media (max-width: 900px) {
+  .mb-hero__head { grid-template-columns: 1fr; gap: 24px; }
+}
+.mb-hero__copy {
+  max-inline-size: 46rem;
 }
 .mb-h1 {
   margin: 0;
-  font-size: clamp(2.15rem, 1.45rem + 2.4vw, 3.65rem);
+  font-size: clamp(2.15rem, 1.45rem + 2.2vw, 3.4rem);
   font-weight: 500;
-  line-height: 1.05;
+  line-height: 1.06;
   letter-spacing: -0.038em;
   color: var(--mb-ink);
   text-wrap: balance;
 }
 .mb-lead {
-  margin: 1.2rem auto 0;
+  margin: 1.05rem 0 0;
   max-inline-size: 54ch;
-  font-size: 1rem;
+  font-size: 0.96875rem;
   line-height: 1.65;
   color: var(--mb-muted);
   text-wrap: pretty;
 }
 .mb-hero__cta {
-  margin-block-start: 1.85rem;
+  margin-block-start: 1.65rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
   gap: 10px;
+}
+.mb-hero__facts {
+  margin: 0;
+  padding: 0;
+  border-block-start: 1px solid var(--mb-line);
+  display: grid;
+}
+.mb-hero__facts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block: 10px;
+  border-block-end: 1px solid var(--mb-line);
+  font-family: var(--mb-font-mono);
+  font-size: 0.75rem;
+}
+.mb-hero__facts dt {
+  color: var(--mb-faint);
+}
+.mb-hero__facts dd {
+  margin: 0;
+  color: var(--mb-ink-soft);
+  text-align: end;
 }
 
 /* Hero Machined Instrument Stage */
 .mb-stage {
-  margin-block-start: clamp(2.75rem, 5.5vh, 4rem);
+  margin-block-start: clamp(2.25rem, 4.5vh, 3.25rem);
 }
 .mb-stage__tabs {
   display: flex;
-  justify-content: center;
-  margin-block-end: 16px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block-end: 12px;
 }
 .mb-seg {
   display: inline-flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 2px;
   padding: 3px;
   border-radius: 8px;
@@ -276,9 +308,7 @@ button { font: inherit; color: inherit; }
   border-radius: 12px;
   border: 1px solid var(--mb-line-strong);
   background: var(--mb-well);
-  box-shadow:
-    inset 0 1px 0 var(--mb-bevel),
-    0 42px 96px -34px rgba(0, 0, 0, 0.96);
+  box-shadow: inset 0 1px 0 var(--mb-bevel);
   aspect-ratio: 1420 / 892;
 }
 .mb-stage__panel { inline-size: 100%; block-size: 100%; }
@@ -484,9 +514,7 @@ button { font: inherit; color: inherit; }
   border: 1px solid var(--mb-line-strong);
   background: var(--mb-well);
   overflow: hidden;
-  box-shadow:
-    inset 0 1px 0 var(--mb-bevel),
-    0 34px 80px -30px rgba(0, 0, 0, 0.94);
+  box-shadow: inset 0 1px 0 var(--mb-bevel);
 }
 .mb-gallery__img-wrap { aspect-ratio: 1420 / 892; background: var(--mb-well); }
 .mb-gallery__img-wrap img {
@@ -514,11 +542,12 @@ button { font: inherit; color: inherit; }
 }
 .mb-gallery__link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-/* Band 4: 2x2 Hardware Bench Photography Grid */
+/* Band 4: Asymmetric Hardware Bench Scenarios (non-clickable articles, no fake lift) */
 .mb-scenarios {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr);
+  align-items: start;
+  gap: 20px;
 }
 @media (max-width: 767px) { .mb-scenarios { grid-template-columns: 1fr; } }
 .mb-scene {
@@ -529,9 +558,7 @@ button { font: inherit; color: inherit; }
   box-shadow: inset 0 1px 0 var(--mb-bevel);
   display: flex;
   flex-direction: column;
-  transition: border-color 180ms ease, transform 180ms ease;
 }
-.mb-scene:hover { border-color: var(--mb-line-strong); transform: translateY(-2px); }
 .mb-scene__media {
   aspect-ratio: 16 / 9;
   overflow: hidden;
@@ -541,13 +568,17 @@ button { font: inherit; color: inherit; }
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  transition: transform 360ms ease;
 }
-.mb-scene:hover .mb-scene__media img { transform: scale(1.03); }
 .mb-scene__body {
-  padding: 20px 22px 22px;
+  padding: 18px 20px 20px;
   display: grid;
   gap: 8px;
+}
+.mb-scene__spec {
+  font-family: var(--mb-font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--mb-amber);
 }
 .mb-scene h3 {
   margin: 0;

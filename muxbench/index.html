@@ -145,18 +145,26 @@
   </header>
 
   <main id="top">
-    <!-- Band 1: Sculptural Centered Editorial Hero -->
+    <!-- Band 1: Asymmetric Hardware Instrument Hero -->
     <section class="mb-hero">
       <div class="mb-wrap">
         <div class="mb-hero__head">
-          <h1 class="mb-h1" data-i18n="muxbench.hero.h1">Hardware telemetry, engineered for macOS.</h1>
-          <p class="mb-lead" data-i18n="muxbench.hero.lead">
-            Built-in driverless USB-UART, VT100 terminal, 120 Hz Metal oscilloscope, CAN .dbc decoding, and vDSP FFT—aligned on one native connection.
-          </p>
-          <div class="mb-hero__cta">
-            <a class="mb-btn mb-btn--primary" href="/muxbench/download/" data-i18n="muxbench.hero.ctaPrimary">Download 14-Day Free Trial</a>
-            <a class="mb-btn mb-btn--ghost" href="/muxbench/examples/" data-i18n="muxbench.hero.ctaSecondary">Browse Examples →</a>
+          <div class="mb-hero__copy">
+            <h1 class="mb-h1" data-i18n="muxbench.hero.h1">Hardware telemetry, engineered for macOS.</h1>
+            <p class="mb-lead" data-i18n="muxbench.hero.lead">
+              Built-in driverless USB-UART, VT100 terminal, 120 Hz Metal oscilloscope, CAN .dbc decoding, and vDSP FFT—aligned on one native connection.
+            </p>
+            <div class="mb-hero__cta">
+              <a class="mb-btn mb-btn--primary" href="/muxbench/download/" data-i18n="muxbench.hero.ctaPrimary">Download 14-Day Free Trial</a>
+              <a class="mb-btn mb-btn--ghost" href="/muxbench/examples/" data-i18n="muxbench.hero.ctaSecondary">Browse Examples →</a>
+            </div>
           </div>
+
+          <dl class="mb-hero__facts" aria-label="Hardware bench specifications">
+            <div><dt>Platform</dt><dd>macOS 14+ · Apple Silicon</dd></div>
+            <div><dt>USB Bridges</dt><dd>IOKit FTDI · CH34x · CP210x</dd></div>
+            <div><dt>Scope Engine</dt><dd>Metal 4× MSAA · 120 Hz</dd></div>
+          </dl>
         </div>
 
         <div class="mb-stage" data-showcase>
@@ -463,6 +471,7 @@
               <img src="/muxbench/assets/scenarios/photo-f126863690-960.jpg" alt="Embedded board bring-up on oscilloscope bench" width="960" height="540" loading="lazy">
             </div>
             <div class="mb-scene__body">
+              <span class="mb-scene__spec">UART 115200 / 921600 8N1 · ⇧⌘D Flash Yield</span>
               <h3 data-i18n="muxbench.scenarios.s1Title">Board Bring-Up &amp; Power Rails</h3>
               <p data-i18n="muxbench.scenarios.s1Body">Plug in FTDI or CH34x boards without installing kexts, watch boot logs in Pure Terminal, and yield the port with ⇧⌘D to re-flash immediately.</p>
             </div>
@@ -473,6 +482,7 @@
               <img src="/muxbench/assets/scenarios/photo-f132339799-960.jpg" alt="Robotics actuator and servo arm" width="960" height="540" loading="lazy">
             </div>
             <div class="mb-scene__body">
+              <span class="mb-scene__spec">CAN-FD .dbc · 120 Hz FOC · Token ACK</span>
               <h3 data-i18n="muxbench.scenarios.s2Title">Robotics &amp; FOC Servo Tuning</h3>
               <p data-i18n="muxbench.scenarios.s2Body">Tune current and velocity loops at 120 Hz while decoding CAN-FD .dbc frames and verifying every torque setpoint with closed-loop ACK feedback.</p>
             </div>
@@ -483,6 +493,7 @@
               <img src="/muxbench/assets/scenarios/photo-f69306462-960.jpg" alt="UAV quadcopter drone in flight" width="960" height="540" loading="lazy">
             </div>
             <div class="mb-scene__body">
+              <span class="mb-scene__spec">Batched IMU · 1 kHz → 4096-pt vDSP FFT</span>
               <h3 data-i18n="muxbench.scenarios.s3Title">UAV Flight &amp; IMU Vibration</h3>
               <p data-i18n="muxbench.scenarios.s3Body">Unpack batched wireless IMU packets back onto an exact timeline to pinpoint motor resonance harmonics in the real-time waterfall spectrum.</p>
             </div>
@@ -493,6 +504,7 @@
               <img src="/muxbench/assets/scenarios/photo-f176622840-960.jpg" alt="Wireless BLE sensor development board" width="960" height="540" loading="lazy">
             </div>
             <div class="mb-scene__body">
+              <span class="mb-scene__spec">CoreBluetooth GATT · Unified Clock</span>
               <h3 data-i18n="muxbench.scenarios.s4Title">BLE &amp; Wireless Sensor Nodes</h3>
               <p data-i18n="muxbench.scenarios.s4Body">Subscribe to CoreBluetooth GATT notifications and align wireless telemetry on the exact same clock as your benchtop USB serial console.</p>
             </div>

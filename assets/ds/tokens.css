@@ -342,11 +342,11 @@
     --fw-font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     --fw-display-weight: 600;
     --fw-display-tracking: -0.036em;
-    --fw-r-micro: 6px;
+    --fw-r-micro: 4px;
     --fw-r-control: 999px;
-    --fw-r-surface: 22px;
-    --fw-r-modal: 28px;
-    --fw-border-w: 0px;
+    --fw-r-surface: 16px;
+    --fw-r-modal: 20px;
+    --fw-border-w: 1px;
     color-scheme: light;
     --fw-canvas: #F5F6F8;
     --fw-surface: #FFFFFF;

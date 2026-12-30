@@ -4,8 +4,8 @@
   "publishedAt": "2026-12-29T16:33:43Z",
   "minSystemVersion": "14.0",
   "downloadURL": "https://downloads.fresnelworks.com/muxbench/MuxBench-0.6.1-arm64.dmg",
-  "sha256": "1e459d6699efad32148d8387c9c9fc9f74636669a17bcdd3e1b06649378f70e4",
-  "sizeBytes": 22479776,
+  "sha256": "03020692a252bb668f271772a14ad49170f477693418fdcf8508b1d403110b5d",
+  "sizeBytes": 22531750,
   "releaseNotes": "MuxBench 0.6.1: Accurate Offline Capture & FFT idle states, strict offline Sparkle enforcement, responsive empty-state layout, localized toasts and menus.",
   "releaseNotesURL": "https://fresnelworks.com/muxbench/download/#changelog"
 }

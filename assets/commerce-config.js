@@ -40,7 +40,7 @@ window.FresnelCommerceConfig = {
 
   // Direct Apple-notarized DMG URLs hosted on Cloudflare R2
   downloads: {
-    muxbench: "https://downloads.fresnelworks.com/muxbench/MuxBench-0.6.0-arm64.dmg",
-    veildesk: "https://downloads.fresnelworks.com/veildesk/VeilDesk-1.0.0-arm64.dmg",
+    muxbench: "https://downloads.fresnelworks.com/muxbench/MuxBench-0.6.1-arm64.dmg",
+    veildesk: "https://downloads.fresnelworks.com/veildesk/VeilDesk-1.0.1-arm64.dmg",
   },
 };

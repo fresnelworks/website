@@ -366,6 +366,89 @@
       </div>
     </section>
 
+    <!-- Band 3.5: 浏览器内交互式 120 Hz 示波器与 C 结构体十六进制解码预览 -->
+    <section class="mb-sec" id="live-demo">
+      <div class="mb-wrap">
+        <div class="mb-sec__head">
+          <h2 class="mb-sec__h2">现在就在浏览器里体验 120 Hz 示波器与 C 结构体解码。</h2>
+          <p class="mb-sec__sub">拖拽平移、缩放时基、放置 Δt 光标并点击任意二进制帧查看字段偏移——与汇测内置的 FOC 电机样例一致。</p>
+        </div>
+
+        <div class="mb-live-scope" data-foc-scope>
+          <div class="mb-scope-bar">
+            <div class="mb-scope-bar__id">
+              <span class="mb-scope-led" aria-hidden="true"></span>
+              <span>浏览器实时预览 · 120 HZ FOC 录波与 C 结构体解码器</span>
+            </div>
+            <div class="mb-scope-bar__readout" data-scope-readout>A=1.000s · B=1.217s · Δt=216.7 ms (4.6 Hz)</div>
+          </div>
+
+          <div class="mb-scope-controls">
+            <div class="mb-scope-channels">
+              <button type="button" class="mb-ch-btn" data-ch-toggle="rpm" aria-pressed="true">
+                <span class="mb-ch-btn__dot" style="background:#39bce3"></span>
+                <span>rpm</span>
+                <span class="mb-ch-btn__unit">RPM</span>
+              </button>
+              <button type="button" class="mb-ch-btn" data-ch-toggle="iq" aria-pressed="true">
+                <span class="mb-ch-btn__dot" style="background:#f07c24"></span>
+                <span>iq_ma</span>
+                <span class="mb-ch-btn__unit">mA</span>
+              </button>
+              <button type="button" class="mb-ch-btn" data-ch-toggle="vbus" aria-pressed="true">
+                <span class="mb-ch-btn__dot" style="background:#2ec27e"></span>
+                <span>vbus</span>
+                <span class="mb-ch-btn__unit">V</span>
+              </button>
+            </div>
+            <div class="mb-scope-zoom">
+              <button type="button" data-scope-zoom="out" aria-label="缩小">&minus;</button>
+              <button type="button" data-scope-zoom="in" aria-label="放大">+</button>
+              <button type="button" data-scope-zoom="reset">重置</button>
+            </div>
+          </div>
+
+          <div class="mb-scope-viewport">
+            <canvas class="mb-scope-canvas" data-scope-canvas aria-label="120 Hz FOC 电机阶跃响应示波器画布"></canvas>
+            <p class="mb-scope-hint">拖拽平移 · +/− 缩放 · Shift+点击 放置 A / B 光标测 Δt 与频率 · 点击下方二进制帧实时解码 C 结构体字段</p>
+          </div>
+
+          <div class="mb-scope-inspector">
+            <div class="mb-scope-frames">
+              <div class="mb-scope-pane-head">
+                <span>已捕获二进制帧（点击检视）</span>
+              </div>
+              <div class="mb-frame-list" data-scope-frames></div>
+            </div>
+            <div>
+              <div class="mb-scope-pane-head">
+                <span>C 结构体字段解码</span>
+                <span class="mb-scope-pane-head__crc" data-struct-crc>CRC-16/CCITT 0x0041</span>
+              </div>
+              <div class="mb-struct-fields">
+                <div class="mb-struct-row">
+                  <span class="mb-struct-row__name">sync_hdr [0..1]</span>
+                  <span class="mb-struct-row__val">0xAA 55 (len=7)</span>
+                </div>
+                <div class="mb-struct-row">
+                  <span class="mb-struct-row__name">uint16_t rpm [3..4]</span>
+                  <span class="mb-struct-row__val mb-struct-row__val--cyan" data-struct-rpm>1800 RPM</span>
+                </div>
+                <div class="mb-struct-row">
+                  <span class="mb-struct-row__name">int16_t iq_ma [5..6]</span>
+                  <span class="mb-struct-row__val mb-struct-row__val--amber" data-struct-iq>1424 mA</span>
+                </div>
+                <div class="mb-struct-row">
+                  <span class="mb-struct-row__name">uint16_t vbus [7..8]</span>
+                  <span class="mb-struct-row__val mb-struct-row__val--emerald" data-struct-vbus>23.6 V</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Band 4: 2x2 Editorial Scenario Photography -->
     <section class="mb-sec" id="scenarios">
       <div class="mb-wrap">
@@ -528,6 +611,7 @@
   <script src="/assets/i18n/vendor/i18nextBrowserLanguageDetector.min.js" defer></script>
   <script src="/assets/i18n/i18n.js" defer></script>
   <script src="/assets/studio.js" defer></script>
+  <script src="/muxbench/assets/muxbench-interactive.js" defer></script>
   <script src="/assets/commerce-config.js" defer></script>
   <script src="/assets/checkout.js" defer></script>
 </body>

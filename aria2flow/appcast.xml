@@ -12,7 +12,7 @@
       <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
       <sparkle:releaseNotesLink>https://github.com/fresnelworks/Aria2Flow/releases/tag/v1.0.1</sparkle:releaseNotesLink>
-      <enclosure url="https://downloads.fresnelworks.com/aria2flow/Aria2Flow-1.0.1-arm64.zip" length="8144198" type="application/octet-stream" sparkle:edSignature="G4788Ue0BIHrYKLoaFOurfsdMIx/NU18rzT7csKzvrfw+V01y6P98WLvw6dHyRJmeIqbg4K8Zwc64tP7QLjaDg==" />
+      <enclosure url="https://downloads.fresnelworks.com/aria2flow/Aria2Flow-1.0.1-arm64.zip" length="10276923" type="application/octet-stream" sparkle:edSignature="DVrU7+1KzrmpEbUxrv/TQ7G1P0Y6M7EKSOdimBz2gtOmKk7pY9+eE1DTxEJRzlFkfWSXhxLEGuLVtgijJGpADA==" />
     </item>
   </channel>
 </rss>

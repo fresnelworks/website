@@ -1073,6 +1073,49 @@ button { font: inherit; color: inherit; }
 }
 .vd-footer__legal a:hover { color: var(--vd-ink); }
 
+/* Real macOS App Screenshot Showcase */
+.vd-app-showcase {
+  margin-block-start: clamp(1.5rem, 3vh, 2.25rem);
+  overflow: hidden;
+  border-radius: var(--vd-r-lg);
+}
+.vd-app-showcase__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--vd-line);
+  background: rgba(3, 6, 12, 0.34);
+}
+.vd-app-showcase__cap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.vd-app-showcase__cap strong {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--vd-ink);
+}
+.vd-app-showcase__cap span {
+  font-size: 0.78125rem;
+  color: var(--vd-muted);
+}
+.vd-app-showcase__frame {
+  padding: clamp(0.75rem, 1.8vw, 1.25rem);
+  background: rgba(3, 6, 12, 0.42);
+}
+.vd-app-showcase__panel img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.82);
+}
+
 @media (max-width: 520px) {
   .vd-stage__bar { padding: 10px 12px; }
   .vd-seg__btn { padding-inline: 9px; font-size: 0.71875rem; }

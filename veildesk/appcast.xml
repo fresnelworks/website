@@ -12,7 +12,7 @@
       <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
       <sparkle:releaseNotesLink>https://fresnelworks.com/veildesk/</sparkle:releaseNotesLink>
-      <enclosure url="https://downloads.fresnelworks.com/veildesk/VeilDesk-1.0.1-arm64.zip" length="12372512" type="application/octet-stream" sparkle:edSignature="M+I24oIcXjkUy6O+GPKLfmS+PeyoN7EnFQ4b3ajfgfevdTIi7h4ZSqqpbr3qQZ4XP+5BEOlgKXN29JMNBbtUDg==" />
+      <enclosure url="https://downloads.fresnelworks.com/veildesk/VeilDesk-1.0.1-arm64.zip" length="15298056" type="application/octet-stream" sparkle:edSignature="IyHizSi6yyU5YS3baBm3/kVEkn3m1kmQocwUUsSg+ZPLXJhZZ/i1ESBM7DINZcG6zmrpOraiE7CETkj+SaxaAg==" />
     </item>
   </channel>
 </rss>

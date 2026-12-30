@@ -367,6 +367,89 @@
       </div>
     </section>
 
+    <!-- Band 3.5: Interactive Live Browser Oscilloscope & C-Struct Hex Inspector -->
+    <section class="mb-sec" id="live-demo">
+      <div class="mb-wrap">
+        <div class="mb-sec__head">
+          <h2 class="mb-sec__h2">Try the 120 Hz scope &amp; C-struct decoder right here.</h2>
+          <p class="mb-sec__sub">Pan, zoom, place Δt cursors, and click captured binary frames to inspect bit-exact fields—identical to the bundled FOC sample inside MuxBench.</p>
+        </div>
+
+        <div class="mb-live-scope" data-foc-scope>
+          <div class="mb-scope-bar">
+            <div class="mb-scope-bar__id">
+              <span class="mb-scope-led" aria-hidden="true"></span>
+              <span>LIVE BROWSER PREVIEW · 120 HZ FOC CAPTURE &amp; C-STRUCT HEX INSPECTOR</span>
+            </div>
+            <div class="mb-scope-bar__readout" data-scope-readout>A=1.000s · B=1.217s · Δt=216.7 ms (4.6 Hz)</div>
+          </div>
+
+          <div class="mb-scope-controls">
+            <div class="mb-scope-channels">
+              <button type="button" class="mb-ch-btn" data-ch-toggle="rpm" aria-pressed="true">
+                <span class="mb-ch-btn__dot" style="background:#39bce3"></span>
+                <span>rpm</span>
+                <span class="mb-ch-btn__unit">RPM</span>
+              </button>
+              <button type="button" class="mb-ch-btn" data-ch-toggle="iq" aria-pressed="true">
+                <span class="mb-ch-btn__dot" style="background:#f07c24"></span>
+                <span>iq_ma</span>
+                <span class="mb-ch-btn__unit">mA</span>
+              </button>
+              <button type="button" class="mb-ch-btn" data-ch-toggle="vbus" aria-pressed="true">
+                <span class="mb-ch-btn__dot" style="background:#2ec27e"></span>
+                <span>vbus</span>
+                <span class="mb-ch-btn__unit">V</span>
+              </button>
+            </div>
+            <div class="mb-scope-zoom">
+              <button type="button" data-scope-zoom="out" aria-label="Zoom out">&minus;</button>
+              <button type="button" data-scope-zoom="in" aria-label="Zoom in">+</button>
+              <button type="button" data-scope-zoom="reset">Reset</button>
+            </div>
+          </div>
+
+          <div class="mb-scope-viewport">
+            <canvas class="mb-scope-canvas" data-scope-canvas aria-label="120 Hz FOC motor step response waveform canvas"></canvas>
+            <p class="mb-scope-hint">Drag to pan · +/− to zoom · Shift+Click to place Cursor A / B for Δt &amp; Hz · Click any captured binary frame below to decode struct fields</p>
+          </div>
+
+          <div class="mb-scope-inspector">
+            <div class="mb-scope-frames">
+              <div class="mb-scope-pane-head">
+                <span>Captured Binary Frames (Click to Inspect)</span>
+              </div>
+              <div class="mb-frame-list" data-scope-frames></div>
+            </div>
+            <div>
+              <div class="mb-scope-pane-head">
+                <span>Decoded C Struct Fields</span>
+                <span class="mb-scope-pane-head__crc" data-struct-crc>CRC-16/CCITT 0x0041</span>
+              </div>
+              <div class="mb-struct-fields">
+                <div class="mb-struct-row">
+                  <span class="mb-struct-row__name">sync_hdr [0..1]</span>
+                  <span class="mb-struct-row__val">0xAA 55 (len=7)</span>
+                </div>
+                <div class="mb-struct-row">
+                  <span class="mb-struct-row__name">uint16_t rpm [3..4]</span>
+                  <span class="mb-struct-row__val mb-struct-row__val--cyan" data-struct-rpm>1800 RPM</span>
+                </div>
+                <div class="mb-struct-row">
+                  <span class="mb-struct-row__name">int16_t iq_ma [5..6]</span>
+                  <span class="mb-struct-row__val mb-struct-row__val--amber" data-struct-iq>1424 mA</span>
+                </div>
+                <div class="mb-struct-row">
+                  <span class="mb-struct-row__name">uint16_t vbus [7..8]</span>
+                  <span class="mb-struct-row__val mb-struct-row__val--emerald" data-struct-vbus>23.6 V</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Band 4: 2x2 Editorial Scenario Photography -->
     <section class="mb-sec" id="scenarios">
       <div class="mb-wrap">
@@ -529,6 +612,7 @@
   <script src="/assets/i18n/vendor/i18nextBrowserLanguageDetector.min.js" defer></script>
   <script src="/assets/i18n/i18n.js" defer></script>
   <script src="/assets/studio.js" defer></script>
+  <script src="/muxbench/assets/muxbench-interactive.js" defer></script>
   <script src="/assets/commerce-config.js" defer></script>
   <script src="/assets/checkout.js" defer></script>
 </body>

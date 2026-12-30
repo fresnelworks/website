@@ -12,7 +12,7 @@
       <sparkle:shortVersionString>0.6.1</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
       <sparkle:releaseNotesLink>https://fresnelworks.com/muxbench/download/#changelog</sparkle:releaseNotesLink>
-      <enclosure url="https://downloads.fresnelworks.com/muxbench/MuxBench-0.6.1-arm64.zip" length="21658035" type="application/octet-stream" sparkle:edSignature="+gVErN2CsnBvSbNa5VWS6C85+Uqp/8+c/eBUeiPN5KfY9i8d6SRHA+ea6uOBpFuoYRPRFw+R+trPonueH80gDg==" />
+      <enclosure url="https://downloads.fresnelworks.com/muxbench/MuxBench-0.6.1-arm64.zip" length="21654121" type="application/octet-stream" sparkle:edSignature="hiEwSA9Bw1hy7075ulfUIOH0zlrVKa5z/VlRswC1VEG2dWB+X0LFyUrOHe7gqidTy7M7pXOzru+19lWgozUIAQ==" />
     </item>
   </channel>
 </rss>

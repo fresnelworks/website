@@ -6,13 +6,13 @@
     <description>Signed release feed for Aria2Flow by FresnelWorks.</description>
     <language>en</language>
     <item>
-      <title>Aria2Flow 1.0.1</title>
-      <pubDate>Tue, 29 Dec 2026 16:33:43 +0000</pubDate>
-      <sparkle:version>11</sparkle:version>
-      <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
+      <title>Aria2Flow 1.0.2</title>
+      <pubDate>Thu, 31 Dec 2026 17:35:27 +0000</pubDate>
+      <sparkle:version>12</sparkle:version>
+      <sparkle:shortVersionString>1.0.2</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <sparkle:releaseNotesLink>https://github.com/fresnelworks/Aria2Flow/releases/tag/v1.0.1</sparkle:releaseNotesLink>
-      <enclosure url="https://downloads.fresnelworks.com/aria2flow/Aria2Flow-1.0.1-arm64.zip" length="10276923" type="application/octet-stream" sparkle:edSignature="DVrU7+1KzrmpEbUxrv/TQ7G1P0Y6M7EKSOdimBz2gtOmKk7pY9+eE1DTxEJRzlFkfWSXhxLEGuLVtgijJGpADA==" />
+      <sparkle:releaseNotesLink>https://github.com/fresnelworks/Aria2Flow/releases/tag/v1.0.2</sparkle:releaseNotesLink>
+      <enclosure url="https://downloads.fresnelworks.com/aria2flow/Aria2Flow-1.0.2-arm64.zip" length="8179008" type="application/octet-stream" sparkle:edSignature="1VU59bRWlb9C/DI+2fl3eIU4p4iXx6c17POE3nutUNupC2RwpCgUb34NE4s3Xcw5PRE380H6exiv8GGtk8sxAg==" />
     </item>
   </channel>
 </rss>
